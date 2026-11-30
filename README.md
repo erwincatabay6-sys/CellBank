@@ -15,14 +15,22 @@ Front desk staff can log a device and print an intake receipt. Technicians can r
 
 ## Screenshots
 
-**Device repair history** shows previous visits for the same device and flags recurring problems, such as a charging issue reported across three visits.
+### Customer repair history
 
-![Device history with a recurring charging issue and a table of previous repairs](tests/browser/device-details-review/device-desktop-light.png)
+Staff can review a customer’s previous repairs, including the device, reported issue, and status of each job.
 
-**Repair reports** show intake volume, status counts, and the individual jobs included in the selected period.
+![Customer repair history showing completed, received, and in-progress repairs](docs/screenshots/customer-repair-history.png)
 
-![Reports page showing monthly repair volume, status distribution, and filtered repair records](tests/browser/reports-review/reports-after-desktop.png)
+### Repair reports
 
-Both screenshots use sample records from the browser tests.
+Date filters let staff review intake volume, payments received, and the number of repairs at each stage.
+
+![Repair reports with a monthly intake chart and repair counts by status](docs/screenshots/repair-reports.png)
+
+### Financial summary
+
+Payment status cards distinguish paid, partially paid, and unpaid repairs from jobs still awaiting an agreed price.
+
+![Four payment status cards from the financial summary](docs/screenshots/payment-status.png)
 
 [Backend repository](https://github.com/erwincatabay6-sys/backend-cb)
