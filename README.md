@@ -1,8 +1,8 @@
 # Cellbank Repair Management System · Frontend
 
-Cellbank helps Zeeshan Cellphone Accessories in Alaminos City track cellphone and laptop repairs from intake to release. This repository contains the web interface used by front desk staff, technicians, and administrators, along with the public repair tracking page.
+Cellbank is a full-stack capstone project for managing cellphone and laptop repairs. This React application gives shop staff a shared record of each repair and lets customers check its progress online with a tracking code.
 
-At intake, front desk staff record the device and reported problem and can print a receipt with a tracking code. Technicians can review a device’s previous visits and update their assigned repairs. Customers can use their code to check progress, while administrators can review repair volume, payments, and staff activity.
+Front desk staff can log a device and print an intake receipt. Technicians can review previous visits for the same device and update their assigned repairs. Administrators can use the reports to see which jobs are still open and which have outstanding balances.
 
 ## Tech stack
 
