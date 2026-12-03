@@ -1,9 +1,13 @@
+import { useState } from "react";
+import { ReceiptText } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 import StatusBadge from "../../../components/StatusBadge.jsx";
+import IntakeReceiptDialog from "./IntakeReceiptDialog.jsx";
 
 function RepairTable({ repairs = [], canOpen = true }) {
   const navigate = useNavigate();
+  const [receipt, setReceipt] = useState(null);
 
   if (repairs.length === 0) {
     return (
@@ -21,9 +25,9 @@ function RepairTable({ repairs = [], canOpen = true }) {
       aria-label="Repair records"
       tabIndex={0}
     >
-      <table className="repair-table">
-        <thead>
-          <tr>
+      <table className="repair-table" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
             <th scope="col">Reference</th>
             <th scope="col">Customer</th>
             <th scope="col">Device</th>
@@ -32,44 +36,85 @@ function RepairTable({ repairs = [], canOpen = true }) {
           </tr>
         </thead>
 
-        <tbody>
-          {repairs.map((repair) => (
-            <tr
-              key={repair.id}
-              className={canOpen ? "repair-row" : undefined}
-              onClick={
-                canOpen ? () => navigate(`/repairs/${repair.id}`) : undefined
-              }
-            >
-              <td>
-                {canOpen ? (
-                  <button
-                    className="repair-reference-button"
-                    type="button"
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      navigate(`/repairs/${repair.id}`);
-                    }}
-                    aria-label={`Open repair ${repair.reference}`}
-                  >
-                    {repair.reference}
-                  </button>
-                ) : (
-                  repair.reference
-                )}
-              </td>
+        <tbody role="rowgroup">
+          {repairs.map((repair) => {
+            const hasTrackingCode =
+              typeof repair.trackingCode === "string" && Boolean(repair.trackingCode.trim());
 
-              <td>{repair.customer}</td>
-              <td>{repair.device}</td>
-              <td>{repair.technician ?? "Unassigned"}</td>
+            return (
+              <tr
+                key={repair.id}
+                role="row"
+                className={canOpen ? "repair-row" : undefined}
+                onClick={
+                  canOpen ? () => navigate(`/repairs/${repair.id}`) : undefined
+                }
+              >
+                <td className="repair-list-reference" role="cell">
+                  {canOpen ? (
+                    <button
+                      className="repair-reference-button"
+                      type="button"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        navigate(`/repairs/${repair.id}`);
+                      }}
+                      aria-label={`Open repair ${repair.reference}`}
+                    >
+                      {repair.reference}
+                    </button>
+                  ) : (
+                    repair.reference
+                  )}
+                </td>
 
-              <td>
-                <StatusBadge status={repair.status} />
-              </td>
-            </tr>
-          ))}
+                <td role="cell">
+                  <span className="repair-list-mobile-label" aria-hidden="true">Customer</span>
+                  {repair.customer}
+                </td>
+                <td role="cell">
+                  <span className="repair-list-mobile-label" aria-hidden="true">Device</span>
+                  {repair.device}
+                </td>
+                <td role="cell">
+                  <span className="repair-list-mobile-label" aria-hidden="true">Technician</span>
+                  {repair.technician ?? "Unassigned"}
+                </td>
+
+                <td className="repair-list-status" role="cell">
+                  <div className="repair-list-status-actions">
+                    <StatusBadge status={repair.status} />
+                    {canOpen && (
+                      <button
+                        className="icon-button repair-list-receipt"
+                        type="button"
+                        aria-label={`Intake receipt for ${repair.reference}`}
+                        aria-haspopup="dialog"
+                        disabled={!hasTrackingCode}
+                        title={hasTrackingCode ? "Intake receipt" : "No tracking code is recorded for this repair"}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          setReceipt({ repair, trigger: event.currentTarget });
+                        }}
+                      >
+                        <ReceiptText size={18} aria-hidden="true" />
+                      </button>
+                    )}
+                  </div>
+                </td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
+      {receipt && (
+        <IntakeReceiptDialog
+          repair={receipt.repair}
+          device={receipt.repair.receiptDevice}
+          trigger={receipt.trigger}
+          onClose={() => setReceipt(null)}
+        />
+      )}
     </div>
   );
 }

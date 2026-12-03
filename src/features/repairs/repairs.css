@@ -1970,3 +1970,93 @@
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
+
+.repair-list-status-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+}
+
+.repair-list-status-actions .status-badge {
+  white-space: normal;
+}
+
+.repair-list-receipt {
+  flex: 0 0 auto;
+  min-width: 36px;
+  min-height: 36px;
+}
+
+.repair-list-receipt:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.repair-list-mobile-label {
+  display: none;
+}
+
+@media screen and (max-width: 650px) {
+  .repair-list-page .repair-table {
+    display: block;
+    min-width: 0;
+  }
+
+  .repair-list-page .repair-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .repair-list-page .repair-table tbody {
+    display: block;
+  }
+
+  .repair-list-page .repair-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 8px;
+    padding: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .repair-list-page .repair-table tbody td {
+    grid-column: 1 / -1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .repair-list-page .repair-table .repair-list-reference {
+    grid-area: 1 / 1;
+  }
+
+  .repair-list-page .repair-table .repair-list-status {
+    grid-area: 1 / 2;
+  }
+
+  .repair-list-reference .repair-reference-button {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: left;
+    min-height: 44px;
+  }
+
+  .repair-list-mobile-label {
+    display: inline-block;
+    min-width: 5.5rem;
+    color: var(--text-secondary);
+  }
+
+  .repair-list-receipt {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
