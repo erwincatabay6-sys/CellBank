@@ -86,6 +86,8 @@ async def main():
     await p.get_by_role('button',name='Close status update details').click()
     await p.goto(BASE+'/track?code=K7MP-4X9R')
     await expect(p.locator('.tracking-customer-update')).to_have_count(1)
+    await expect(p.get_by_text('Additional note:', exact=True)).to_have_count(1)
+    await expect(p.locator('.tracking-customer-update > strong')).to_have_text('Additional note:')
     await expect(p.locator('.tracking-customer-update')).to_contain_text(UPDATE)
     assert NOTE not in await p.locator('body').inner_text()
     assert await p.locator('.tracking-customer-update b').count()==0
