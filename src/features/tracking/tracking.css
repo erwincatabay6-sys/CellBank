@@ -233,3 +233,7 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+.tracking-customer-update > strong {
+  display: block;
+}

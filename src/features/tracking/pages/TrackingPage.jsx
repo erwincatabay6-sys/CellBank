@@ -239,7 +239,10 @@ function TrackingPage() {
 
                       <p>{entry.description}</p>
                       {typeof entry.customerUpdate === "string" && entry.customerUpdate.trim() && (
-                        <p className="tracking-customer-update">{entry.customerUpdate}</p>
+                        <p className="tracking-customer-update">
+                          <strong>Additional note:</strong>
+                          {entry.customerUpdate}
+                        </p>
                       )}
                     </div>
                   </article>
