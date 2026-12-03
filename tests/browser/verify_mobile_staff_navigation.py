@@ -114,7 +114,7 @@ async def main():
             menu = page.get_by_role("button", name="Open navigation menu")
             heading = page.get_by_role("heading", name="Account Settings")
             await assert_in_view(heading, width, height)
-            choose_image = page.get_by_role("button", name="Choose Image")
+            choose_image = page.get_by_role("button", name="Change photo")
             await assert_in_view(choose_image, width, height)
             assert (await heading.bounding_box())["y"] < 90
             await expect(menu).to_have_attribute("aria-expanded", "false")
@@ -174,7 +174,7 @@ async def main():
             await expect(drawer).to_have_count(0)
             await page.reload()
             await expect(menu).to_have_attribute("aria-expanded", "false")
-            await assert_in_view(page.get_by_role("button", name="Choose Image"), width, height)
+            await assert_in_view(page.get_by_role("button", name="Change photo"), width, height)
             await page.close()
             print(f"PASS Account and drawer flows at {width}×{height} ({theme})", flush=True)
 
@@ -256,7 +256,7 @@ async def main():
             "/technicians/1": ".technician-detail-header",
             "/reports": ".report-summary-strip",
             "/administration": ".staff-table-wrapper",
-            "/account": ".account-settings-grid",
+            "/account": ".account-settings-column",
         }
         for width, height, theme in [(360, 800, "light"), (390, 844, "dark")]:
             page = await setup(width, height, theme)

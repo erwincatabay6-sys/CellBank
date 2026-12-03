@@ -1,17 +1,53 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 
 import FieldFeedback from "../../../components/FieldFeedback.jsx";
 import { useFeedback } from "../../feedback/FeedbackProvider.jsx";
 import useFeedbackState from "../../../hooks/useFeedbackState.js";
 import FeedbackNotice from "../../../components/FeedbackNotice.jsx";
 
-import { Eye, EyeOff, LockKeyhole } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
 
 import { useAuth } from "../../auth/context/AuthContext.jsx";
 
 import PendingAction from "../../../components/PendingAction.jsx";
 
-function PasswordSettings() {
+export default function PasswordSettings() {
+  const [editing, setEditing] = useState(false);
+  const changeButton = useRef(null);
+
+  function closeEditor() {
+    setEditing(false);
+    changeButton.current?.focus();
+  }
+
+  return (
+    <div className="account-password-section">
+      <div className="account-action-row">
+        <strong>Password</strong>
+        <button
+          ref={changeButton}
+          className="secondary-repair-button"
+          type="button"
+          aria-expanded={editing}
+          aria-controls="account-password-editor"
+          onClick={() => setEditing(true)}
+        >
+          Change password
+        </button>
+      </div>
+      <div id="account-password-editor" hidden={!editing}>
+        {editing && <PasswordForm onCancel={closeEditor} />}
+      </div>
+    </div>
+  );
+}
+
+function PasswordForm({ onCancel }) {
+  const currentPasswordInput = useRef(null);
+
+  useLayoutEffect(() => {
+    currentPasswordInput.current?.focus();
+  }, []);
   const { publish } = useFeedback();
   // -----------------------------
   // PASSWORD STATE
@@ -98,6 +134,7 @@ function PasswordSettings() {
 
     try {
       await changePassword(currentPassword, newPassword);
+      resetForm();
       publish({
         variant: "success",
         title: "Password changed",
@@ -127,188 +164,150 @@ function PasswordSettings() {
   }
 
   return (
-    <section className="page-content">
-      {/* =========================
-                HEADER
-            ========================== */}
-      <div className="workspace-section-header">
-        <div>
-          <h3>Change Password</h3>
+    <form className="account-settings-form" onSubmit={handleSubmit}>
+      <div className="repair-form-group">
+        <label htmlFor="current-password">Current Password</label>
 
-          <p className="workspace-section-description">
-            Update the password used to access your Cellbank account.
-          </p>
-        </div>
-      </div>
-
-      <div className="account-security-heading">
-        <LockKeyhole size={22} />
-
-        <div>
-          <strong>Account Password</strong>
-
-          <p>Use a strong password that you do not reuse elsewhere.</p>
-        </div>
-      </div>
-
-      <form className="account-settings-form" onSubmit={handleSubmit}>
-        {/* =========================
-                    CURRENT PASSWORD
-                ========================== */}
-        <div className="repair-form-group">
-          <label htmlFor="current-password">Current Password</label>
-
-          <div className="account-password-input">
-            <input
-              aria-invalid={messageField === "current-password"}
-              aria-describedby={
-                messageField === "current-password"
-                  ? "current-password-feedback"
-                  : undefined
-              }
-              id="current-password"
-              type={showCurrentPassword ? "text" : "password"}
-              value={currentPassword}
-              disabled={saving}
-              onChange={(event) => setCurrentPassword(event.target.value)}
-              autoComplete="current-password"
-              required
-            />
-
-            <button
-              type="button"
-              aria-label={
-                showCurrentPassword
-                  ? "Hide current password"
-                  : "Show current password"
-              }
-              onClick={() => setShowCurrentPassword(!showCurrentPassword)}
-            >
-              {showCurrentPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-            </button>
-          </div>
-          <FieldFeedback
+        <div className="account-password-input">
+          <input
+            aria-invalid={messageField === "current-password"}
+            aria-describedby={
+              messageField === "current-password"
+                ? "current-password-feedback"
+                : undefined
+            }
+            ref={currentPasswordInput}
             id="current-password"
-            field={messageField}
-            message={message}
-          />
-        </div>
-
-        {/* =========================
-                    NEW PASSWORD
-                ========================== */}
-        <div className="repair-form-group">
-          <label htmlFor="new-password">New Password</label>
-
-          <div className="account-password-input">
-            <input
-              aria-invalid={messageField === "new-password"}
-              aria-describedby={
-                messageField === "new-password"
-                  ? "new-password-feedback"
-                  : undefined
-              }
-              id="new-password"
-              type={showNewPassword ? "text" : "password"}
-              value={newPassword}
-              disabled={saving}
-              onChange={(event) => setNewPassword(event.target.value)}
-              minLength={8}
-              autoComplete="new-password"
-              required
-            />
-
-            <button
-              type="button"
-              aria-label={
-                showNewPassword ? "Hide new password" : "Show new password"
-              }
-              onClick={() => setShowNewPassword(!showNewPassword)}
-            >
-              {showNewPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-            </button>
-          </div>
-          <FieldFeedback
-            id="new-password"
-            field={messageField}
-            message={message}
-          />
-
-          <small className="account-field-hint">Minimum of 8 characters.</small>
-        </div>
-
-        {/* =========================
-                    CONFIRM PASSWORD
-                ========================== */}
-        <div className="repair-form-group">
-          <label htmlFor="confirm-password">Confirm New Password</label>
-
-          <div className="account-password-input">
-            <input
-              aria-invalid={messageField === "confirm-password"}
-              aria-describedby={
-                messageField === "confirm-password"
-                  ? "confirm-password-feedback"
-                  : undefined
-              }
-              id="confirm-password"
-              type={showConfirmPassword ? "text" : "password"}
-              value={confirmPassword}
-              disabled={saving}
-              onChange={(event) => setConfirmPassword(event.target.value)}
-              autoComplete="new-password"
-              required
-            />
-
-            <button
-              type="button"
-              aria-label={
-                showConfirmPassword
-                  ? "Hide confirmed password"
-                  : "Show confirmed password"
-              }
-              onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-            >
-              {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-            </button>
-          </div>
-          <FieldFeedback
-            id="confirm-password"
-            field={messageField}
-            message={message}
-          />
-        </div>
-
-        {/* =========================
-                    MESSAGE
-                ========================== */}
-        {message && messageInline && !messageField && (
-          <FeedbackNotice
-            title="Check your password"
-            className="account-form-message"
-            role="alert"
-            resetKey={[message, messageVersion]}
-          >
-            {message}
-          </FeedbackNotice>
-        )}
-
-        {/* =========================
-                    ACTION
-                ========================== */}
-        <div className="finding-form-actions">
-          <button
-            className="create-repair-button"
-            type="submit"
+            type={showCurrentPassword ? "text" : "password"}
+            value={currentPassword}
             disabled={saving}
-            aria-busy={saving}
+            onChange={(event) => setCurrentPassword(event.target.value)}
+            autoComplete="current-password"
+            required
+          />
+
+          <button
+            type="button"
+            aria-label={
+              showCurrentPassword
+                ? "Hide current password"
+                : "Show current password"
+            }
+            onClick={() => setShowCurrentPassword(!showCurrentPassword)}
           >
-            <PendingAction pending={saving} label="Change Password" pendingLabel="Changing password" />
+            {showCurrentPassword ? <EyeOff size={18} /> : <Eye size={18} />}
           </button>
         </div>
-      </form>
-    </section>
+        <FieldFeedback
+          id="current-password"
+          field={messageField}
+          message={message}
+        />
+      </div>
+
+      <div className="repair-form-group">
+        <label htmlFor="new-password">New Password</label>
+
+        <div className="account-password-input">
+          <input
+            aria-invalid={messageField === "new-password"}
+            aria-describedby={
+              messageField === "new-password"
+                ? "new-password-feedback"
+                : undefined
+            }
+            id="new-password"
+            type={showNewPassword ? "text" : "password"}
+            value={newPassword}
+            disabled={saving}
+            onChange={(event) => setNewPassword(event.target.value)}
+            minLength={8}
+            autoComplete="new-password"
+            required
+          />
+
+          <button
+            type="button"
+            aria-label={
+              showNewPassword ? "Hide new password" : "Show new password"
+            }
+            onClick={() => setShowNewPassword(!showNewPassword)}
+          >
+            {showNewPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+          </button>
+        </div>
+        <FieldFeedback
+          id="new-password"
+          field={messageField}
+          message={message}
+        />
+
+        <small className="account-field-hint">Minimum of 8 characters.</small>
+      </div>
+
+      <div className="repair-form-group">
+        <label htmlFor="confirm-password">Confirm New Password</label>
+
+        <div className="account-password-input">
+          <input
+            aria-invalid={messageField === "confirm-password"}
+            aria-describedby={
+              messageField === "confirm-password"
+                ? "confirm-password-feedback"
+                : undefined
+            }
+            id="confirm-password"
+            type={showConfirmPassword ? "text" : "password"}
+            value={confirmPassword}
+            disabled={saving}
+            onChange={(event) => setConfirmPassword(event.target.value)}
+            autoComplete="new-password"
+            required
+          />
+
+          <button
+            type="button"
+            aria-label={
+              showConfirmPassword
+                ? "Hide confirmed password"
+                : "Show confirmed password"
+            }
+            onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+          >
+            {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+          </button>
+        </div>
+        <FieldFeedback
+          id="confirm-password"
+          field={messageField}
+          message={message}
+        />
+      </div>
+
+      {message && messageInline && !messageField && (
+        <FeedbackNotice
+          title="Check your password"
+          className="account-form-message"
+          role="alert"
+          resetKey={[message, messageVersion]}
+        >
+          {message}
+        </FeedbackNotice>
+      )}
+
+      <div className="account-form-actions">
+        <button className="secondary-repair-button" type="button" disabled={saving} onClick={onCancel}>
+          Cancel
+        </button>
+        <button
+          className="create-repair-button"
+          type="submit"
+          disabled={saving}
+          aria-busy={saving}
+        >
+          <PendingAction pending={saving} label="Save password" pendingLabel="Changing password" />
+        </button>
+      </div>
+    </form>
   );
 }
-
-export default PasswordSettings;

@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 
 import FieldFeedback from "../../../components/FieldFeedback.jsx";
 import PendingAction from "../../../components/PendingAction.jsx";
@@ -14,7 +14,10 @@ function ProfileSettings({ user }) {
   // PROFILE STATE
   // -----------------------------
 
+  const [editing, setEditing] = useState(false);
   const [fullName, setFullName] = useState(user.name);
+  const editButton = useRef(null);
+  const nameInput = useRef(null);
   const pictureInput = useRef(null);
 
   const profileImage = user.profileImageUrl;
@@ -32,11 +35,31 @@ function ProfileSettings({ user }) {
   const { updateProfile, uploadProfileImage } = useAuth();
 
   const [saving, setSaving] = useState(false);
-  const [message, setMessage] = useFeedbackState("", {
+  const [, setMessage] = useFeedbackState("", {
     toast: { variant: "success", title: "Profile updated" },
   });
   const [error, setError, errorVersion, errorInline, errorField] =
     useFeedbackState("");
+  useLayoutEffect(() => {
+    if (editing) nameInput.current?.focus();
+  }, [editing]);
+
+  function closeEditor() {
+    setEditing(false);
+    setError("");
+    editButton.current?.focus();
+  }
+
+  function toggleEditor() {
+    if (editing) {
+      closeEditor();
+    } else {
+      setFullName(user.name);
+      setError("");
+      setEditing(true);
+    }
+  }
+
   // -----------------------------
   // PROFILE IMAGE
   // -----------------------------
@@ -111,9 +134,8 @@ function ProfileSettings({ user }) {
     setSaving(true);
 
     try {
-      const updatedUser = await updateProfile(name);
-
-      setFullName(updatedUser.name);
+      await updateProfile(name);
+      closeEditor();
       setMessage("Full name updated successfully.");
     } catch (error) {
       setError(
@@ -132,142 +154,127 @@ function ProfileSettings({ user }) {
     }
   }
 
+  const isActive = user.status === "ACTIVE";
+
   return (
     <section className="page-content">
-      {/* =========================
-                HEADER
-            ========================== */}
       <div className="workspace-section-header">
-        <div>
-          <h3>Profile</h3>
-
-          <p className="workspace-section-description">
-            Update your profile picture and personal information.
-          </p>
-        </div>
+        <h3>Profile</h3>
       </div>
 
-      <form className="account-settings-form" onSubmit={handleSubmit}>
-        {/* =========================
-                    PROFILE PICTURE
-                ========================== */}
-        <div className="profile-picture-section">
+      <div className="account-profile-row">
+        <div className="account-profile-photo">
           <div className="profile-picture-preview">
             {profileImage ? (
               <img src={profileImage} alt="Profile" />
             ) : (
-              <UserCircle size={72} />
+              <UserCircle size={42} aria-hidden="true" />
             )}
           </div>
 
-          <div>
-            <strong>Profile Picture</strong>
-
-            <p>Choose an image for your staff profile.</p>
-
-            <button
-              className="secondary-repair-button"
-              type="button"
-              onClick={() => pictureInput.current?.click()}
-              disabled={uploadingImage}
-              aria-busy={uploadingImage}
-              aria-describedby={imageErrorField ? "profile-picture-feedback" : undefined}
-            >
-              <PendingAction pending={uploadingImage} label="Choose Image" pendingLabel="Uploading photo" icon={<Camera size={18} aria-hidden="true" />} />
-            </button>
-
-            <input
-              id="profile-picture"
-              ref={pictureInput}
-              aria-invalid={imageErrorField === "profile-picture"}
-              aria-describedby={
-                imageErrorField ? "profile-picture-feedback" : undefined
-              }
-              type="file"
-              accept="image/jpeg,image/png"
-              onChange={handleProfileImageChange}
-              disabled={uploadingImage}
-              hidden
-            />
-          </div>
-        </div>
-
-
-        <span className="loading-announcement" role="status">
-          {uploadingImage ? "Uploading photo" : ""}
-        </span>
-
-        <FieldFeedback
-          id="profile-picture"
-          field={imageErrorField}
-          message={imageError}
-        />
-
-        {imageError && imageErrorInline && !imageErrorField && (
-          <FeedbackNotice
-            title="Check your profile picture"
-            className="account-form-message"
-            role="alert"
-            resetKey={[imageError, imageErrorVersion]}
+          <button
+            className="secondary-repair-button"
+            type="button"
+            onClick={() => pictureInput.current?.click()}
+            disabled={uploadingImage}
+            aria-busy={uploadingImage}
+            aria-describedby={imageErrorField ? "profile-picture-feedback" : undefined}
           >
-            {imageError}
-          </FeedbackNotice>
-        )}
-
-        {/* =========================
-                    PERSONAL INFORMATION
-                ========================== */}
-        <div className="repair-form-group">
-          <label htmlFor="account-full-name">Full Name</label>
+            <PendingAction pending={uploadingImage} label="Change photo" pendingLabel="Uploading photo" icon={<Camera size={18} aria-hidden="true" />} />
+          </button>
 
           <input
-            aria-invalid={errorField === "account-full-name"}
-            aria-describedby={
-              errorField === "account-full-name"
-                ? "account-full-name-feedback"
-                : undefined
-            }
-            id="account-full-name"
-            type="text"
-            value={fullName}
-            onChange={(event) => setFullName(event.target.value)}
-            maxLength={120}
-            disabled={saving}
-            required
-          />
-          <FieldFeedback
-            id="account-full-name"
-            field={errorField}
-            message={error}
+            id="profile-picture"
+            ref={pictureInput}
+            type="file"
+            accept="image/jpeg,image/png"
+            onChange={handleProfileImageChange}
+            disabled={uploadingImage}
+            hidden
           />
         </div>
 
-        {/* =========================
-                    SAVE ACTION
-                ========================== */}
+        <div className="account-profile-identity">
+          <strong>{user.name}</strong>
+          <span className={`account-status ${isActive ? "active" : ""}`}>
+            {isActive ? "Active" : "Inactive"}
+          </span>
+        </div>
 
-        {error && errorInline && !errorField && (
-          <FeedbackNotice
-            title="Check your name"
-            className="account-form-message"
-            role="alert"
-            resetKey={[error, errorVersion]}
-          >
-            {error}
-          </FeedbackNotice>
+        <button
+          ref={editButton}
+          className="secondary-repair-button"
+          type="button"
+          aria-expanded={editing}
+          aria-controls="account-name-editor"
+          aria-disabled={saving || undefined}
+          onClick={() => { if (!saving) toggleEditor(); }}
+        >
+          Edit name
+        </button>
+      </div>
+
+      <span className="loading-announcement" role="status">
+        {uploadingImage ? "Uploading photo" : ""}
+      </span>
+      <FieldFeedback
+        id="profile-picture"
+        field={imageErrorField}
+        message={imageError}
+      />
+      {imageError && imageErrorInline && !imageErrorField && (
+        <FeedbackNotice
+          title="Check your profile picture"
+          className="account-form-message"
+          role="alert"
+          resetKey={[imageError, imageErrorVersion]}
+        >
+          {imageError}
+        </FeedbackNotice>
+      )}
+
+      <div id="account-name-editor" hidden={!editing}>
+        {editing && (
+          <form className="account-settings-form" onSubmit={handleSubmit}>
+            <div className="repair-form-group">
+              <label htmlFor="account-full-name">Full name</label>
+              <input
+                ref={nameInput}
+                aria-invalid={errorField === "account-full-name"}
+                aria-describedby={errorField === "account-full-name" ? "account-full-name-feedback" : undefined}
+                id="account-full-name"
+                type="text"
+                value={fullName}
+                onChange={(event) => setFullName(event.target.value)}
+                maxLength={120}
+                disabled={saving}
+                required
+              />
+              <FieldFeedback id="account-full-name" field={errorField} message={error} />
+            </div>
+
+            {error && errorInline && !errorField && (
+              <FeedbackNotice
+                title="Check your name"
+                className="account-form-message"
+                role="alert"
+                resetKey={[error, errorVersion]}
+              >
+                {error}
+              </FeedbackNotice>
+            )}
+
+            <div className="account-form-actions">
+              <button className="secondary-repair-button" type="button" disabled={saving} onClick={closeEditor}>
+                Cancel
+              </button>
+              <button className="create-repair-button" type="submit" disabled={saving} aria-busy={saving}>
+                <PendingAction pending={saving} label="Save" pendingLabel="Saving name" />
+              </button>
+            </div>
+          </form>
         )}
-
-        <div className="finding-form-actions">
-          <button
-            className="create-repair-button"
-            type="submit"
-            disabled={saving}
-            aria-busy={saving}
-          >
-            <PendingAction pending={saving} label="Save Full Name" pendingLabel="Saving name" />
-          </button>
-        </div>
-      </form>
+      </div>
     </section>
   );
 }

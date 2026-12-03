@@ -1,5 +1,4 @@
 import { useRef, useState } from "react";
-import { MailCheck } from "lucide-react";
 
 import {
   confirmPendingEmailChange,
@@ -81,21 +80,19 @@ export default function EmailVerificationSettings({ user }) {
   }
 
   return (
-    <section className="page-content account-panel">
-      <div className="workspace-section-header">
-        <div>
-          <h3 ref={headingRef} tabIndex={-1}>Email Verification</h3>
-          <p className="workspace-section-description">Manage your staff email and recovery address.</p>
-        </div>
-      </div>
-      <div className="email-verification-card">
-        <div className="email-verification-icon"><MailCheck size={28} aria-hidden="true" /></div>
-        <div className="email-verification-details">
-          <span>Registered Email</span>
-          <strong>{user.email}</strong>
-          <div className="email-verification-status"><span className="verified">Verified</span></div>
-          <p>This email stays active for account recovery until you confirm a replacement.</p>
-          {status?.pending && <p>A replacement email is waiting for your confirmation.</p>}
+    <div className="account-email-section">
+      <div className="account-action-row">
+        <div className="account-email-details">
+          <h4 ref={headingRef} tabIndex={-1}>Registered email</h4>
+          <div className="account-email-address">
+            <strong>{user.email}</strong>
+            <span className={`account-status ${user.emailVerified ? "active" : ""}`}>
+              {user.emailVerified ? "Verified" : "Unverified"}
+            </span>
+          </div>
+          {status?.pending && (
+            <p>Your registered email stays active until you confirm the replacement.</p>
+          )}
         </div>
         {(status?.pending || trigger) && (
           <button type="button" className="secondary-repair-button" aria-haspopup="dialog" onClick={openDialog}>
@@ -130,6 +127,6 @@ export default function EmailVerificationSettings({ user }) {
           onClose={() => setTrigger(null)}
         />
       )}
-    </section>
+    </div>
   );
 }
