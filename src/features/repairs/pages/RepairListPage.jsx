@@ -159,6 +159,7 @@ function RepairList({ user }) {
       device: device
         ? `${device.brand} ${device.model}`
         : `Device #${repair.deviceId}`,
+      receiptDevice: device,
       technicianId: repair.assignedTechnicianId,
       technician:
         repair.assignedTechnicianId == null
