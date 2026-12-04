@@ -16,6 +16,9 @@ import ReportLineChart from "../components/ReportLineChart.jsx";
 import ReportDetailsTabs from "../components/ReportDetailsTabs.jsx";
 import ReportsSkeleton from "../components/ReportsSkeleton.jsx";
 import ReportColumnChart from "../components/ReportColumnChart.jsx";
+import RepairProfitChart from "../components/RepairProfitChart.jsx";
+import DailyRepairReport from "../components/DailyRepairReport.jsx";
+import { formatReportDate, getManilaDate } from "../utils/dailyRepairProfit.js";
 import buildPaymentChart from "../utils/buildPaymentChart.js";
 import "../reports.css";
 
@@ -40,23 +43,17 @@ function toChartData(points) {
   }));
 }
 
-const dateFormatter = new Intl.DateTimeFormat("en-PH", {
-  dateStyle: "medium",
-  timeZone: "UTC",
-});
-
 const moneyFormatter = new Intl.NumberFormat("en-PH", {
   style: "currency",
   currency: "PHP",
 });
 
 function formatPeriod(startDate, endDate) {
-  const format = (value) => dateFormatter.format(new Date(`${value}T00:00:00Z`));
   if (startDate && endDate) {
-    return startDate === endDate ? format(startDate) : `${format(startDate)} – ${format(endDate)}`;
+    return startDate === endDate ? formatReportDate(startDate) : `${formatReportDate(startDate)} – ${formatReportDate(endDate)}`;
   }
-  if (startDate) return `From ${format(startDate)}`;
-  if (endDate) return `Through ${format(endDate)}`;
+  if (startDate) return `From ${formatReportDate(startDate)}`;
+  if (endDate) return `Through ${formatReportDate(endDate)}`;
   return "All Time";
 }
 
@@ -76,6 +73,7 @@ function ReportsContent({ user }) {
 
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
+  const [selectedProfitDate, setSelectedProfitDate] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("ALL");
   const [technicianFilter, setTechnicianFilter] = useState("ALL");
@@ -191,6 +189,13 @@ function ReportsContent({ user }) {
 
   const periodRepairs = report?.repairRecords ?? [];
   const financialRecords = report?.financialRecords ?? [];
+  const dailyProfit = Array.isArray(report?.dailyRepairProfit)
+    ? new Map(report.dailyRepairProfit.map((day) => [day.date, day]))
+    : null;
+  const latestProfitDate = dailyProfit
+    ? [...dailyProfit.keys()].reduce((latest, date) => date > latest ? date : latest, "")
+    : "";
+  const profitDate = selectedProfitDate || latestProfitDate || endDate || startDate || getManilaDate();
   const technicianActivity = report?.technicianActivity ?? [];
 
   const repairVolumeData = toChartData(report?.repairVolume ?? []);
@@ -232,6 +237,14 @@ function ReportsContent({ user }) {
   function handleClearPeriod() {
     setStartDate("");
     setEndDate("");
+    setSelectedProfitDate("");
+  }
+
+  function handleToday() {
+    const today = getManilaDate();
+    setStartDate(today);
+    setEndDate(today);
+    setSelectedProfitDate(today);
   }
 
   if (!canView) {
@@ -266,7 +279,10 @@ function ReportsContent({ user }) {
                 aria-describedby={
                   hasInvalidDateRange ? "report-date-error" : undefined
                 }
-                onChange={(event) => setStartDate(event.target.value)}
+                onChange={(event) => {
+                  setStartDate(event.target.value);
+                  setSelectedProfitDate("");
+                }}
               />
             </div>
           </label>
@@ -282,20 +298,25 @@ function ReportsContent({ user }) {
                 aria-describedby={
                   hasInvalidDateRange ? "report-date-error" : undefined
                 }
-                onChange={(event) => setEndDate(event.target.value)}
+                onChange={(event) => {
+                  setEndDate(event.target.value);
+                  setSelectedProfitDate("");
+                }}
               />
             </div>
           </label>
 
-          <button
-            className="secondary-repair-button report-reset-button"
-            type="button"
-            onClick={handleClearPeriod}
-            disabled={!startDate && !endDate}
-          >
-            <RotateCcw size={17} />
-            <span>All Time</span>
-          </button>
+          <div className="report-period-actions">
+            <button className="secondary-repair-button report-reset-button" type="button" onClick={handleToday}>
+              <CalendarDays size={17} aria-hidden="true" />
+              Today
+            </button>
+            <button className="secondary-repair-button report-reset-button" type="button"
+              onClick={handleClearPeriod} disabled={!startDate && !endDate && !selectedProfitDate}>
+              <RotateCcw size={17} aria-hidden="true" />
+              All Time
+            </button>
+          </div>
         </div>
 
         {hasInvalidDateRange && (
@@ -506,23 +527,43 @@ function ReportsContent({ user }) {
                       </div>
                     </div>
 
-                    <article className="report-chart-card report-payment-chart-card">
-                      <div className="report-chart-header">
-                        <h4>Payments Received by Month — {paymentChart.periodLabel}</h4>
+                    <div className="report-financial-charts">
+                      <article className="report-chart-card">
+                        <div className="report-chart-header">
+                          <h4>Payments Received by Month — {paymentChart.periodLabel}</h4>
 
-                        <p>
-                          {!startDate && !endDate
-                            ? "Monthly payments for the current year. All Time totals above include every year."
-                            : "Monthly payments within the selected date filters; boundary months may cover only part of the month."}{" "}
-                          Months without recorded payments show ₱0.
-                        </p>
-                      </div>
+                          <p>
+                            {!startDate && !endDate
+                              ? "Monthly payments for the current year. All Time totals above include every year."
+                              : "Monthly payments within the selected date filters; boundary months may cover only part of the month."}{" "}
+                            Months without recorded payments show ₱0.
+                          </p>
+                        </div>
 
-                      <ReportColumnChart
-                        data={paymentChart.data}
-                        ariaLabel={`Monthly payments received: ${paymentChart.periodLabel}`}
+                        <ReportColumnChart
+                          data={paymentChart.data}
+                          ariaLabel={`Monthly payments received: ${paymentChart.periodLabel}`}
+                        />
+                      </article>
+                      <RepairProfitChart
+                        summary={report.repairProfitSummary}
+                        daysByDate={dailyProfit}
+                        date={profitDate}
+                        startDate={startDate}
+                        endDate={endDate}
+                        onSelectDate={setSelectedProfitDate}
                       />
-                    </article>
+                    </div>
+
+                    <DailyRepairReport
+                      date={profitDate}
+                      day={dailyProfit?.get(profitDate)}
+                      available={Boolean(dailyProfit)}
+                      startDate={startDate}
+                      endDate={endDate}
+                      onSelectDate={setSelectedProfitDate}
+                      onRepairClick={handleRepairClick}
+                    />
                   </section>
 
                   <section className="page-content">
