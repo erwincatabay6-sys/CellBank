@@ -79,14 +79,12 @@ function DashboardContent({ user }) {
 
         if (
           isAdmin &&
-          (!result.financialSnapshot ||
-            ![
-              result.financialSnapshot.totalAgreedValue,
-              result.financialSnapshot.totalCollected,
-              result.financialSnapshot.outstandingBalance,
-            ].every(
-              (value) => typeof value === "number" && Number.isFinite(value),
-            ))
+          result.financialSnapshot &&
+          ![
+            result.financialSnapshot.totalAgreedValue,
+            result.financialSnapshot.totalCollected,
+            result.financialSnapshot.outstandingBalance,
+          ].every(Number.isFinite)
         ) {
           throw new Error("The server returned invalid financial data.");
         }
@@ -288,6 +286,7 @@ function DashboardContent({ user }) {
                     totalAgreedValue={financial.totalAgreedValue}
                     totalCollected={financial.totalCollected}
                     outstandingBalance={financial.outstandingBalance}
+                    repairProfitSummary={financial.repairProfitSummary}
                   />
                 </section>
               )}

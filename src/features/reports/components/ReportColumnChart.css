@@ -27,3 +27,36 @@
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
+.report-chart-day {
+  cursor: pointer;
+}
+
+.report-chart-day-target {
+  fill: transparent;
+}
+
+.report-chart-day:focus-visible {
+  outline: none;
+}
+
+.report-chart-day:focus-visible .report-chart-day-target {
+  stroke: var(--focus-ring);
+  stroke-width: 2px;
+}
+
+.report-chart-day:hover .report-column-bar {
+  fill: var(--primary-dark);
+}
+
+.report-chart-day-selection {
+  fill: var(--primary-soft);
+}
+
+.report-chart-day[aria-pressed="true"] .report-chart-x-label:last-child {
+  fill: var(--primary-dark);
+  font-weight: 700;
+}
+
+.report-chart-zero {
+  fill: var(--text-secondary);
+}

@@ -1,12 +1,8 @@
-import ReportChartData from "./ReportChartData.jsx";
+import { useEffect } from "react";
+
+import { formatRepairProfit } from "../../../utils/repairProfit.js";
 import useReportChartWidth from "../utils/useReportChartWidth.js";
 import "./ReportColumnChart.css";
-
-const currencyFormatter = new Intl.NumberFormat("en-PH", {
-  style: "currency",
-  currency: "PHP",
-  maximumFractionDigits: 2,
-});
 
 const axisFormatter = new Intl.NumberFormat("en-PH", {
   style: "currency",
@@ -15,7 +11,7 @@ const axisFormatter = new Intl.NumberFormat("en-PH", {
   maximumFractionDigits: 1,
 });
 
-export default function ReportColumnChart({ data, ariaLabel }) {
+export default function ReportColumnChart({ data, ariaLabel, selectedKey, onSelect }) {
   if (data.length === 0) {
     return (
       <div className="report-chart-empty">
@@ -24,138 +20,131 @@ export default function ReportColumnChart({ data, ariaLabel }) {
     );
   }
 
-  return <ColumnPlot data={data} ariaLabel={ariaLabel} />;
+  return <ColumnPlot data={data} ariaLabel={ariaLabel} selectedKey={selectedKey} onSelect={onSelect} />;
 }
 
-function ColumnPlot({ data, ariaLabel }) {
-  const { ref, width } = useReportChartWidth(Math.max(270, data.length * 67 + 73));
+function ColumnPlot({ data, ariaLabel, selectedKey, onSelect }) {
+  const selectable = Boolean(onSelect);
+  const minSlotWidth = selectable ? 54 : data.some((item) => item.label.length > 3) ? 67 : 44;
+  const { ref, width } = useReportChartWidth(Math.max(270, data.length * minSlotWidth + 73));
   const height = 215;
-
-  const padding = {
-    top: 24,
-    right: 10,
-    bottom: 33,
-    left: 61,
-  };
-
+  const padding = { top: 24, right: 10, bottom: 33, left: 61 };
   const plotWidth = width - padding.left - padding.right;
   const plotHeight = height - padding.top - padding.bottom;
+  const { min, max } = data.reduce(({ min, max }, { value }) => (
+    Number.isFinite(value)
+      ? { min: Math.min(min, value), max: Math.max(max, value) }
+      : { min, max }
+  ), { min: 0, max: 0 });
 
-  const maxValue = data.reduce(
-    (maximum, item) => Math.max(maximum, item.value),
-    0,
-  );
-
-  const paddedMax = Math.max(maxValue * 1.2, 100);
-  const magnitude = 10 ** Math.floor(Math.log10(paddedMax / 4));
-  const tickStep = Math.ceil(paddedMax / 4 / magnitude) * magnitude;
-  const yMax = tickStep * 4;
-
+  const paddedRange = Math.max((max - min) * 1.2, 100);
+  const magnitude = 10 ** Math.floor(Math.log10(paddedRange / 4));
+  const step = Math.ceil(paddedRange / 4 / magnitude) * magnitude;
+  const firstTick = -Math.ceil(-min * 1.15 / step);
+  const lastTick = Math.max(firstTick + 4, Math.ceil(max * 1.15 / step));
+  const yAt = (value) => padding.top + (lastTick - value / step) * plotHeight / (lastTick - firstTick);
+  const baseline = yAt(0);
   const slotWidth = plotWidth / data.length;
   const barWidth = Math.min(slotWidth * 0.6, 65);
-  const baseline = padding.top + plotHeight;
+
+  useEffect(() => {
+    const wrapper = ref.current;
+    const selected = wrapper?.querySelector('[aria-pressed="true"]');
+    if (!selected) return;
+    const { left, right } = selected.getBoundingClientRect();
+    const bounds = wrapper.getBoundingClientRect();
+    if (left < bounds.left) wrapper.scrollLeft -= bounds.left - left;
+    else if (right > bounds.right) wrapper.scrollLeft += right - bounds.right;
+  }, [ref, selectedKey, width]);
 
   return (
-    <>
-      <div
-        ref={ref}
-        className="report-column-chart-wrapper"
-        role="region"
-        aria-label={ariaLabel}
-        tabIndex={0}
+    <div
+      ref={ref}
+      className="report-column-chart-wrapper"
+      role="region"
+      aria-label={ariaLabel}
+      tabIndex={selectable ? undefined : 0}
+    >
+      <svg
+        className="report-column-chart"
+        viewBox={`0 0 ${width} ${height}`}
+        style={{ width }}
+        aria-hidden={!selectable}
       >
-        <svg
-          className="report-column-chart"
-          viewBox={`0 0 ${width} ${height}`}
-          style={{ width }}
-          aria-hidden="true"
-        >
-          {[0, 1, 2, 3, 4].map((index) => {
-            const value = tickStep * index;
-            const y = baseline - (value / yMax) * plotHeight;
+        {Array.from({ length: lastTick - firstTick + 1 }, (_, index) => {
+          const value = step * (firstTick + index);
+          const y = yAt(value);
 
-            return (
-              <g key={index}>
-                <line
-                  className="report-chart-grid-line"
-                  x1={padding.left}
-                  x2={width - padding.right}
-                  y1={y}
-                  y2={y}
-                />
+          return (
+            <g key={index} aria-hidden="true">
+              <line className="report-chart-grid-line"
+                x1={padding.left} x2={width - padding.right} y1={y} y2={y} />
+              <text className="report-chart-axis-label"
+                x={padding.left - 12} y={y + 4} textAnchor="end">
+                {axisFormatter.format(value)}
+              </text>
+            </g>
+          );
+        })}
 
-                <text
-                  className="report-chart-axis-label"
-                  x={padding.left - 12}
-                  y={y + 4}
-                  textAnchor="end"
-                >
-                  {axisFormatter.format(value)}
-                </text>
-              </g>
-            );
-          })}
+        {data.map((item, index) => {
+          const centerX = padding.left + slotWidth * (index + 0.5);
+          const known = Number.isFinite(item.value);
+          const y = known ? yAt(item.value) : baseline;
+          const formatted = formatRepairProfit(item.value);
+          const label = `${item.fullLabel ?? item.label}: ${formatted}`;
+          const selected = selectable && selectedKey === item.key;
 
-          {data.map((item, index) => {
-            const centerX =
-              padding.left + slotWidth * index + slotWidth / 2;
-
-            const barHeight = (item.value / yMax) * plotHeight;
-            const y = baseline - barHeight;
-
-            return (
-              <g key={item.key}>
-                <title>
-                  {item.label}: {currencyFormatter.format(item.value)}
-                </title>
-
-                <rect
-                  className="report-column-bar"
-                  x={centerX - barWidth / 2}
-                  y={y}
-                  width={barWidth}
-                  height={barHeight}
-                  rx={4}
-                />
-
-                {item.value > 0 && (
-                  <text
-                    className="report-column-value"
-                    x={centerX}
-                    y={y - 10}
-                    textAnchor="middle"
-                  >
-                    {axisFormatter.format(item.value)}
+          return (
+            <g key={item.key}
+              className={selectable ? "report-chart-day" : undefined}
+              role={selectable ? "button" : undefined}
+              tabIndex={selectable ? 0 : undefined}
+              aria-label={selectable ? label : undefined}
+              aria-pressed={selectable ? selected : undefined}
+              onClick={selectable ? () => onSelect(item.key) : undefined}
+              onKeyDown={selectable ? (event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  onSelect(item.key);
+                }
+              } : undefined}>
+              <title>{label}</title>
+              {selectable && (
+                <rect className="report-chart-day-target"
+                  x={centerX - slotWidth / 2 + 1} y={1}
+                  width={slotWidth - 2} height={height - 2} rx={4} />
+              )}
+              {known && item.value !== 0 && (
+                <>
+                  <rect className="report-column-bar" x={centerX - barWidth / 2}
+                    y={Math.min(y, baseline)} width={barWidth} height={Math.abs(baseline - y)} rx={4} />
+                  <text className="report-column-value" x={centerX}
+                    y={item.value > 0 ? y - 9 : y + 13} textAnchor="middle">
+                    {selectable && formatted.length <= 9 ? formatted : axisFormatter.format(item.value)}
                   </text>
-                )}
+                </>
+              )}
+              {selectable && known && item.value === 0 && (
+                <circle className="report-chart-zero" cx={centerX} cy={baseline} r={2.5} />
+              )}
+              {selectable && !known && (
+                <text className="report-chart-x-label" x={centerX} y={baseline - 6} textAnchor="middle">N/A</text>
+              )}
+              {selected && (
+                <rect className="report-chart-day-selection" x={centerX - 25}
+                  y={height - 28} width={50} height={20} rx={8} />
+              )}
+              <text className="report-chart-x-label" x={centerX} y={height - 14} textAnchor="middle">
+                {item.label}
+              </text>
+            </g>
+          );
+        })}
 
-                <text
-                  className="report-chart-x-label"
-                  x={centerX}
-                  y={baseline + 21}
-                  textAnchor="middle"
-                >
-                  {item.label}
-                </text>
-              </g>
-            );
-          })}
-
-          <line
-            className="report-chart-axis-line"
-            x1={padding.left}
-            x2={width - padding.right}
-            y1={baseline}
-            y2={baseline}
-          />
-        </svg>
-      </div>
-      <ReportChartData
-        data={data}
-        label={ariaLabel}
-        valueLabel="Payments received"
-        formatValue={(value) => currencyFormatter.format(value)}
-      />
-    </>
+        <line className="report-chart-axis-line" aria-hidden="true"
+          x1={padding.left} x2={width - padding.right} y1={baseline} y2={baseline} />
+      </svg>
+    </div>
   );
 }
