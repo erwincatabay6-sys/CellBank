@@ -80,7 +80,7 @@ export default function DashboardSkeleton({
             {isAdmin && (
               <SkeletonSection>
                 <SkeletonCards
-                  count={3}
+                  count={4}
                   gridClass="dashboard-financial-grid"
                   cardClass="dashboard-financial-card"
                 />

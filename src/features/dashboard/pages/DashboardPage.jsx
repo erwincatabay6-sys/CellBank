@@ -288,6 +288,7 @@ function DashboardContent({ user }) {
                     totalAgreedValue={financial.totalAgreedValue}
                     totalCollected={financial.totalCollected}
                     outstandingBalance={financial.outstandingBalance}
+                    repairProfitSummary={financial.repairProfitSummary}
                   />
                 </section>
               )}

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import FeedbackNotice from "../../../components/FeedbackNotice.jsx";
+import RepairProfitSummary from "../../../components/RepairProfitSummary.jsx";
 import StatusBadge from "../../../components/StatusBadge.jsx";
 
 import { CalendarDays, RotateCcw, Search } from "lucide-react";
@@ -43,6 +44,13 @@ function toChartData(points) {
 const dateFormatter = new Intl.DateTimeFormat("en-PH", {
   dateStyle: "medium",
   timeZone: "UTC",
+});
+
+const manilaDateFormatter = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Manila",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
 });
 
 const moneyFormatter = new Intl.NumberFormat("en-PH", {
@@ -234,6 +242,15 @@ function ReportsContent({ user }) {
     setEndDate("");
   }
 
+  function handleToday() {
+    const { year, month, day } = Object.fromEntries(
+      manilaDateFormatter.formatToParts(new Date()).map(({ type, value }) => [type, value]),
+    );
+    const today = `${year}-${month}-${day}`;
+    setStartDate(today);
+    setEndDate(today);
+  }
+
   if (!canView) {
     return (
       <section className="page-header">
@@ -287,15 +304,25 @@ function ReportsContent({ user }) {
             </div>
           </label>
 
-          <button
-            className="secondary-repair-button report-reset-button"
-            type="button"
-            onClick={handleClearPeriod}
-            disabled={!startDate && !endDate}
-          >
-            <RotateCcw size={17} />
-            <span>All Time</span>
-          </button>
+          <div className="report-period-actions">
+            <button
+              className="secondary-repair-button report-reset-button"
+              type="button"
+              onClick={handleToday}
+            >
+              <CalendarDays size={17} aria-hidden="true" />
+              <span>Today</span>
+            </button>
+            <button
+              className="secondary-repair-button report-reset-button"
+              type="button"
+              onClick={handleClearPeriod}
+              disabled={!startDate && !endDate}
+            >
+              <RotateCcw size={17} aria-hidden="true" />
+              <span>All Time</span>
+            </button>
+          </div>
         </div>
 
         {hasInvalidDateRange && (
@@ -484,6 +511,12 @@ function ReportsContent({ user }) {
                       <div>
                         <span>Outstanding Balance</span>
                         <strong>{moneyFormatter.format(totalOutstandingBalance)}</strong>
+                      </div>
+                      <div className="report-repair-profit">
+                        <RepairProfitSummary
+                          summary={report.repairProfitSummary}
+                          description="Agreed price minus recorded parts costs for repairs completed in the selected period."
+                        />
                       </div>
                     </div>
 

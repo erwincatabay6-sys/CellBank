@@ -1,7 +1,10 @@
+import RepairProfitSummary from "../../../components/RepairProfitSummary.jsx";
+
 function DashboardFinancialSnapshot({
   totalAgreedValue,
   totalCollected,
   outstandingBalance,
+  repairProfitSummary,
 }) {
   return (
     <div className="dashboard-financial-grid">
@@ -21,6 +24,10 @@ function DashboardFinancialSnapshot({
         <span>Outstanding Balance</span>
 
         <strong>₱{outstandingBalance.toFixed(2)}</strong>
+      </div>
+
+      <div className="dashboard-financial-card">
+        <RepairProfitSummary summary={repairProfitSummary} />
       </div>
     </div>
   );

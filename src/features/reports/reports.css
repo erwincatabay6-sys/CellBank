@@ -150,6 +150,15 @@
   font-size: 1.25rem;
 }
 
+.report-repair-profit {
+  grid-column: 1 / -1;
+}
+
+.report-repair-profit .repair-profit-heading {
+  flex-direction: column;
+  gap: 6px;
+}
+
 @media (max-width: 900px) {
   .financial-summary-grid,
   .financial-status-grid {
@@ -222,6 +231,12 @@
   flex-wrap: wrap;
 
   gap: 14px;
+}
+
+.report-period-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .report-date-field {
