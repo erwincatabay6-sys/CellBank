@@ -15,7 +15,7 @@ import FinancialReportTable from "../components/FinancialReportTable.jsx";
 import ReportLineChart from "../components/ReportLineChart.jsx";
 import ReportDetailsTabs from "../components/ReportDetailsTabs.jsx";
 import ReportsSkeleton from "../components/ReportsSkeleton.jsx";
-import ReportColumnChart from "../components/ReportColumnChart.jsx";
+import PaymentsReceivedChart from "../components/PaymentsReceivedChart.jsx";
 import RepairProfitChart from "../components/RepairProfitChart.jsx";
 import DailyRepairReport from "../components/DailyRepairReport.jsx";
 import { formatReportDate, getManilaDate } from "../utils/dailyRepairProfit.js";
@@ -528,23 +528,7 @@ function ReportsContent({ user }) {
                     </div>
 
                     <div className="report-financial-charts">
-                      <article className="report-chart-card">
-                        <div className="report-chart-header">
-                          <h4>Payments Received by Month — {paymentChart.periodLabel}</h4>
-
-                          <p>
-                            {!startDate && !endDate
-                              ? "Monthly payments for the current year. All Time totals above include every year."
-                              : "Monthly payments within the selected date filters; boundary months may cover only part of the month."}{" "}
-                            Months without recorded payments show ₱0.
-                          </p>
-                        </div>
-
-                        <ReportColumnChart
-                          data={paymentChart.data}
-                          ariaLabel={`Monthly payments received: ${paymentChart.periodLabel}`}
-                        />
-                      </article>
+                      <PaymentsReceivedChart {...paymentChart} isAllTime={!startDate && !endDate} />
                       <RepairProfitChart
                         summary={report.repairProfitSummary}
                         daysByDate={dailyProfit}
@@ -554,17 +538,17 @@ function ReportsContent({ user }) {
                         onSelectDate={setSelectedProfitDate}
                       />
                     </div>
-
-                    <DailyRepairReport
-                      date={profitDate}
-                      day={dailyProfit?.get(profitDate)}
-                      available={Boolean(dailyProfit)}
-                      startDate={startDate}
-                      endDate={endDate}
-                      onSelectDate={setSelectedProfitDate}
-                      onRepairClick={handleRepairClick}
-                    />
                   </section>
+
+                  <DailyRepairReport
+                    date={profitDate}
+                    day={dailyProfit?.get(profitDate)}
+                    available={Boolean(dailyProfit)}
+                    startDate={startDate}
+                    endDate={endDate}
+                    onSelectDate={setSelectedProfitDate}
+                    onRepairClick={handleRepairClick}
+                  />
 
                   <section className="page-content">
                     <div className="report-detail-heading">

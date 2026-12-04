@@ -36,11 +36,11 @@ export default function RepairProfitChart({
             <div className="daily-chart-navigation">
               <button type="button" className="secondary-repair-button"
                 disabled={!chart.previousDate} onClick={() => onSelectDate(chart.previousDate)}>
-                <ChevronLeft size={15} aria-hidden="true" /> Earlier days
+                <ChevronLeft size={15} aria-hidden="true" /> Previous 10 days
               </button>
               <button type="button" className="secondary-repair-button"
                 disabled={!chart.nextDate} onClick={() => onSelectDate(chart.nextDate)}>
-                Later days <ChevronRight size={15} aria-hidden="true" />
+                Next 10 days <ChevronRight size={15} aria-hidden="true" />
               </button>
             </div>
           )}

@@ -335,7 +335,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
-  margin-block: 18px 14px;
+  margin-top: 18px;
 }
 
 .report-financial-charts .report-chart-header {
@@ -345,8 +345,7 @@
 .report-period-actions,
 .repair-profit-chart-header,
 .daily-repair-heading,
-.daily-repair-controls,
-.daily-profit-total,
+.daily-repair-totals,
 .daily-chart-navigation {
   display: flex;
   flex-wrap: wrap;
@@ -355,9 +354,54 @@
 }
 
 .repair-profit-chart-header,
-.daily-repair-heading,
 .daily-chart-navigation {
   justify-content: space-between;
+}
+
+.payments-chart-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+}
+
+.payments-data-button {
+  min-height: 32px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+.status-details-modal.payments-data-dialog {
+  max-width: 420px;
+}
+
+.payments-data-dialog .report-table-wrapper {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  max-height: 55vh;
+}
+
+.payments-data-dialog .payments-data-table {
+  min-width: 0;
+}
+
+.payments-data-table :is(th, td) {
+  padding: 8px 12px;
+}
+
+.payments-data-table th {
+  text-transform: none;
+}
+
+.payments-data-table th[scope="row"] {
+  background-color: transparent;
+  font-size: inherit;
+  font-weight: 500;
+}
+
+.payments-data-table tr > :last-child {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
 }
 
 .repair-profit-chart-header {
@@ -369,8 +413,7 @@
   margin-inline-start: auto;
 }
 
-.repair-profit-period strong,
-.daily-profit-total strong {
+.repair-profit-period strong {
   color: var(--text-primary);
   margin-inline-start: 6px;
   white-space: nowrap;
@@ -388,15 +431,8 @@
   padding: 4px 8px;
 }
 
-.daily-repair-heading {
-  margin-bottom: 12px;
-}
-
-.daily-repair-heading h4 {
-  font-size: 0.98rem;
-}
-
-.daily-repair-date {
+.daily-repair-heading .daily-repair-date {
+  flex: 0 1 auto;
   width: auto;
 }
 
@@ -404,17 +440,19 @@
   padding-block: 8px;
 }
 
-.daily-profit-total {
-  gap: 4px;
-  padding-inline-start: 12px;
-  border-inline-start: 1px solid var(--border);
+.daily-repair-totals {
+  margin-inline-start: auto;
   font-size: 0.82rem;
   color: var(--text-secondary);
 }
 
+.daily-repair-totals strong {
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
 .daily-profit-note,
-.daily-group-note,
-.daily-repair-empty {
+.daily-group-note {
   color: var(--text-secondary);
   font-size: 0.82rem;
 }
@@ -423,17 +461,9 @@
   margin-bottom: 8px;
 }
 
-.daily-repair-empty {
-  padding-block: 8px;
-}
-
-.daily-repair-table-wrapper {
-  border: 1px solid var(--border);
-  border-radius: 6px;
-}
-
-.daily-repair-table {
-  min-width: 530px;
+.report-table.daily-repair-table {
+  min-width: 540px;
+  table-layout: fixed;
   font-variant-numeric: tabular-nums;
 }
 
@@ -445,57 +475,33 @@
   text-transform: none;
 }
 
-.daily-repair-table th:first-child {
-  width: 32%;
-}
-
-.daily-repair-table th:last-child {
+.daily-repair-table thead th:first-child {
   width: 23%;
 }
 
-.daily-repair-table tr:last-child td {
-  border-bottom: 0;
+.daily-repair-table thead th:nth-child(2) {
+  width: 22%;
 }
 
-.daily-technician-row {
-  background-color: var(--surface-muted);
+.daily-repair-table thead th:nth-child(n+3),
+.daily-repair-table td:nth-child(n+3),
+.daily-technician-subtotal td {
+  text-align: end;
 }
 
-.daily-technician-row td:first-child {
-  padding-block: 0;
-}
-
-.daily-technician-toggle {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px 9px;
-  min-height: 40px;
-  padding-block: 6px;
-  border: none;
-  background: transparent;
+.daily-technician-subtotal > th {
   color: var(--text-primary);
-  text-align: start;
-  cursor: pointer;
+  font-size: inherit;
 }
 
-.daily-technician-toggle span {
+.daily-technician-subtotal > th > span {
+  margin-inline-start: 10px;
   color: var(--text-secondary);
-  font-size: 0.78rem;
+  font-weight: 400;
 }
 
-.daily-technician-toggle:focus-visible,
-.daily-repair-table-wrapper:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: -2px;
-}
-
-.daily-group-note {
-  display: block;
-}
-
-.daily-repair-row td:first-child {
-  padding-inline-start: 37px;
+.daily-technician-subtotal {
+  background-color: var(--surface-muted);
 }
 
 @media (max-width: 850px) {
@@ -509,9 +515,18 @@
 }
 
 @media (max-width: 650px) {
-  .daily-technician-toggle,
+  .payments-data-button,
   .daily-chart-navigation button {
     min-height: 44px;
+  }
+
+  .daily-repair-totals {
+    margin-inline-start: 0;
+  }
+
+  .daily-technician-subtotal .daily-group-note {
+    display: block;
+    margin-inline-start: 0;
   }
 }
 
@@ -735,8 +750,7 @@
 
 .report-tab-list button:focus-visible,
 .report-tab-panel:focus-visible,
-.report-line-chart-wrapper:focus-visible,
-.report-chart-data summary:focus-visible {
+.report-line-chart-wrapper:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: -2px;
 }
@@ -762,46 +776,6 @@
 
 .report-detail-heading p {
   margin-top: 4px;
-}
-
-.report-chart-data {
-  position: relative;
-  margin-top: 4px;
-  color: var(--text-secondary);
-  font-size: 0.8rem;
-}
-
-.report-chart-data summary {
-  width: fit-content;
-  min-height: 36px;
-  padding: 8px 3px;
-  color: var(--primary-dark);
-  cursor: pointer;
-}
-
-.report-chart-data table {
-  width: 100%;
-  border-collapse: collapse;
-  font-variant-numeric: tabular-nums;
-}
-
-.report-chart-data :is(td, th) {
-  padding: 6px;
-  border-bottom: 1px solid var(--border);
-  text-align: start;
-}
-
-.report-chart-data :is(td, th):last-child {
-  text-align: end;
-}
-
-.report-visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 @media (max-width: 850px) {
@@ -870,10 +844,6 @@
   .financial-status-grid > div {
     padding: 10px;
     overflow-wrap: anywhere;
-  }
-
-  .report-chart-data summary {
-    min-height: 44px;
   }
 }
 

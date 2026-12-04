@@ -4,7 +4,7 @@ const pesoFormatter = new Intl.NumberFormat("en-PH", {
 });
 
 export function formatRepairProfit(amount) {
-  return Number.isFinite(amount) ? pesoFormatter.format(amount) : "Unavailable";
+  return Number.isFinite(amount) ? pesoFormatter.format(amount) : "—";
 }
 
 export function missingPriceNote(count, profit) {
