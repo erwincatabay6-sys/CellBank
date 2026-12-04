@@ -14,11 +14,11 @@ export default function DailyRepairReport({
       <div className="daily-repair-heading">
         <h4 id="daily-repair-heading">Daily Repair Report</h4>
         <div className="daily-repair-controls">
-          <label className="report-date-field daily-repair-date">
-            <span className="report-visually-hidden">Daily repair date</span>
+          <div className="report-date-field daily-repair-date">
             <div>
               <input
                 type="date"
+                aria-label="Daily repair date"
                 value={date}
                 min={startDate || undefined}
                 max={endDate || undefined}
@@ -30,7 +30,7 @@ export default function DailyRepairReport({
                 }}
               />
             </div>
-          </label>
+          </div>
           <p className="daily-profit-total" aria-live="polite">
             <span>Total Profit</span>
             <strong>{formatRepairProfit(available ? total : null)}</strong>
