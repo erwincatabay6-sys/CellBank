@@ -73,7 +73,9 @@ function TrackingPage() {
     if (Date.now() < deadline) return;
     const code = normalizeTrackingCode(value);
     if (!code) {
-      const message = value.trim() ? "Enter a valid short tracking code or paste your existing 43-character code." : "Enter your tracking code.";
+      const message = value.trim()
+        ? "Enter a valid tracking code, such as K7MP-4X9R."
+        : "Enter your tracking code.";
       setErrorMessage(message);
       setRequestError(message);
       inputRef.current?.focus();
@@ -168,7 +170,7 @@ function TrackingPage() {
               />
 
               <small id="tracking-code-help">
-                Enter an 8-character code (for example, K7MP-4X9R), with or without the hyphen. Existing 43-character codes are case-sensitive.
+                Enter an 8-character code (for example, K7MP-4X9R), with or without the hyphen. Paste older codes exactly as provided.
               </small>
             </div>
 
