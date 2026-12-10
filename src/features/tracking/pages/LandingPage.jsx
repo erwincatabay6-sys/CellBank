@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Ticket, Laptop, CircleCheck } from "lucide-react";
-import RepairDevicesIllustration from "../components/RepairDevicesIllustration.jsx";
+import repairBench from "../../../assets/landing-repair-bench.webp";
+import repairBenchSmall from "../../../assets/landing-repair-bench-small.webp";
+import { ArrowRight, Ticket, Laptop, CircleCheck } from "../../../components/UiIcons.jsx";
 import "../landing.css";
 
 const steps = [
@@ -29,27 +30,35 @@ function LandingPage() {
           <h1 id="landing-title">
             Your repair updates, <span>all in one place.</span>
           </h1>
-          <p>Check your device’s repair status using the tracking code provided to you.</p>
+          <p>Check your device’s repair status using the tracking code provided by Cellbank.</p>
           <Link className="primary-action landing-track-link" to="/track">
             Track Your Repair <ArrowRight size={20} aria-hidden="true" />
           </Link>
         </div>
-        <RepairDevicesIllustration />
+        <div className="landing-hero-media">
+          <img
+            src={repairBench}
+            srcSet={`${repairBenchSmall} 680w, ${repairBench} 1280w`}
+            sizes="(max-width: 760px) 90vw, (max-width: 1500px) 50vw, 730px"
+            width={1280}
+            height={801}
+            fetchPriority="high"
+            alt="A technician repairing an opened smartphone at a workbench"
+          />
+        </div>
       </section>
 
       <section className="landing-steps" aria-labelledby="landing-steps-title">
         <div className="landing-container">
           <h2 id="landing-steps-title">How repair tracking works</h2>
           <ol role="list">
-            {steps.map(({ icon: Icon, title, description }, index) => (
+            {steps.map(({ icon: Icon, title, description }) => (
               <li key={title}>
                 <div className="landing-step-icon">
-                  <Icon size={30} strokeWidth={1.6} aria-hidden="true" />
+                  <Icon size={28} />
                 </div>
                 <div>
-                  <h3>
-                    <span className="landing-step-number" aria-hidden="true">{index + 1}.</span> {title}
-                  </h3>
+                  <h3>{title}</h3>
                   <p>{description}</p>
                 </div>
               </li>

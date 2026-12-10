@@ -1,4 +1,3 @@
-/* The landing route retains the original tokens, structure and artwork. */
 :root:has(.cellbank-ui) {
   --background: #fff;
   --surface: #fcfdff;

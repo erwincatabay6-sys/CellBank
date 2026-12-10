@@ -1,4 +1,4 @@
-import { Outlet, useLocation } from "react-router-dom";
+import { Outlet } from "react-router-dom";
 
 import StaffLayout from "../layouts/StaffLayout.jsx";
 
@@ -57,8 +57,7 @@ import NotFoundPage from "../features/errors/pages/NotFoundPage.jsx";
 import { useAuth } from "../features/auth/context/AuthContext.jsx";
 
 function App() {
-  const { pathname } = useLocation();
-  return pathname === "/" ? <Outlet /> : <div className="cellbank-ui"><Outlet /></div>;
+  return <div className="cellbank-ui"><Outlet /></div>;
 }
 
 function StaffPage({ permission, children }) {

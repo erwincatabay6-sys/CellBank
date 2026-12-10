@@ -1,12 +1,11 @@
-import { Moon as LegacyMoon, Sun as LegacySun } from "lucide-react";
 import { Moon, Sun } from "./UiIcons.jsx";
 import { useTheme } from "../features/theme/ThemeContext.jsx";
 
-export default function ThemeToggle({ drawer = false, legacy = false, sidebar = false }) {
+export default function ThemeToggle({ drawer = false, compact = false, sidebar = false }) {
   const { theme, toggleTheme } = useTheme();
   const label = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
 
-  if (!drawer && !legacy) {
+  if (!drawer && !compact) {
     return (
       <button className="icon-button theme-toggle theme-choice" type="button"
         aria-label={label} title={label} onClick={toggleTheme}>
@@ -42,9 +41,9 @@ export default function ThemeToggle({ drawer = false, legacy = false, sidebar = 
       onClick={toggleTheme}
     >
       {theme === "dark" ? (
-        <LegacySun size={20} aria-hidden="true" />
+        <Sun size={20} />
       ) : (
-        <LegacyMoon size={20} aria-hidden="true" />
+        <Moon size={20} />
       )}
     </button>
   );

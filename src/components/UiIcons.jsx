@@ -15,6 +15,7 @@ function icon(name) {
 
 export const Activity = icon("Activity");
 export const ArrowLeft = icon("ArrowLeft");
+export const ArrowRight = icon("ArrowRight");
 export const ArrowRightCircle = icon("ArrowRightCircle");
 export const BarChart3 = icon("BarChart3");
 export const Bell = icon("Bell");
@@ -70,6 +71,7 @@ export const ShieldX = icon("ShieldX");
 export const Smartphone = icon("Smartphone");
 export const Sun = icon("Sun");
 export const Tablet = icon("Tablet");
+export const Ticket = icon("Ticket");
 export const TriangleAlert = icon("TriangleAlert");
 export const User = icon("User");
 export const UserCircle = icon("UserCircle");
