@@ -1,3 +1,4 @@
+import ExitPresence from "../../../components/ExitPresence.jsx";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
@@ -63,7 +64,7 @@ function DeviceDetails({ customerId, deviceId }) {
     <section className="page-header device-detail-header">
       <div>
         <h2>{device.brand} {device.model}</h2>
-        <Link to={`/customers/${customer.id}`}>{customer.name}</Link>
+        <Link viewTransition to={`/customers/${customer.id}`}>{customer.name}</Link>
       </div>
       {canManage && (
         <button
@@ -111,20 +112,20 @@ function DeviceDetails({ customerId, deviceId }) {
               error={history.error}
               restricted={history.restricted}
               onRetry={history.retry}
-              onRepairClick={(repairId) => navigate(`/repairs/${repairId}`)}
+              onRepairClick={(repairId) => navigate(`/repairs/${repairId}`, { viewTransition: true })}
               deviceView
               disabled={deviceEditOpen}
             />
           </section>
 
-          {deviceEditOpen && canManage && (
+          <ExitPresence open={deviceEditOpen} enabled={canManage}>
             <DeviceRegistrationModal
               customerName={customer.name}
               initialDevice={device}
               onClose={() => setDeviceEditOpen(false)}
               onSave={handleDeviceUpdate}
             />
-          )}
+          </ExitPresence>
         </>
       )}
     </CustomerRecordLayout>

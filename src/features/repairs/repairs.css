@@ -483,109 +483,222 @@
   cursor: not-allowed;
   opacity: 0.65;
 }
+.repair-workspace {
+  --workspace-card-gap: clamp(12px, 1.2vw, 20px);
+  min-width: 0;
+}
+
+.repair-workspace-title h2 {
+  overflow-wrap: anywhere;
+}
+
+.workspace-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  margin-bottom: 4px;
+  color: var(--ui-blue);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
 .repair-workspace-header {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-
-  gap: 16px;
-
-  margin-bottom: var(--section-gap);
-  padding: var(--panel-padding);
-
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  gap: var(--workspace-card-gap);
+  margin-bottom: var(--workspace-card-gap);
 }
 
 .repair-workspace-header > div {
   display: flex;
   flex-direction: column;
-
   gap: 6px;
   min-width: 0;
   overflow-wrap: anywhere;
 }
 
 .workspace-label {
-  font-size: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.8rem;
   color: var(--text-secondary);
 }
+
+.workspace-label .ui-icon {
+  color: var(--ui-blue);
+}
+
 .repair-row {
   cursor: pointer;
-}
-.repair-overview h3 {
-  margin-bottom: 16px;
-
-  font-size: 1.1rem;
-  font-weight: 700;
-}
-
-.repair-overview p {
-  margin-bottom: 10px;
-
-  font-size: 0.9rem;
-  line-height: 1.5;
-
-  color: var(--text-primary);
-}
-
-.repair-overview p:last-child {
-  margin-bottom: 0;
-}
-
-.repair-overview p strong {
-  font-weight: 600;
-  color: var(--text-secondary);
 }
 
 .repair-workspace-tabs {
   display: flex;
-  align-items: center;
-
-  gap: 4px;
-
-  margin-bottom: var(--section-gap);
-  padding: 4px;
-
-  overflow-x: auto;
-
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-width: 1120px;
+  margin: 0 auto var(--workspace-card-gap);
+  padding: 6px;
+  border-radius: 28px;
+  background: var(--surface-muted);
+  box-shadow: var(--ui-inset);
 }
 
 .workspace-tab {
-  flex-shrink: 0;
-
-  min-height: 42px;
-  padding: 10px 12px;
-
-  border: none;
-  border-radius: 7px;
-
-  background: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 116px;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
   color: var(--text-secondary);
-
-  font-weight: 600;
-
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
+  font-weight: 650;
+  line-height: 1.2;
+  transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
 }
 
 .workspace-tab:hover {
-  background-color: var(--primary-soft);
-  color: var(--primary-dark);
+  color: var(--ui-blue);
+  background: var(--ui-blue-well);
 }
 
 .workspace-tab.active {
-  background-color: var(--primary-soft);
-  color: var(--primary-dark);
-  box-shadow: inset 0 -2px 0 var(--primary);
+  color: var(--ui-blue);
+  background: var(--ui-blue-well);
+  box-shadow: var(--ui-raised);
 }
+
+.workspace-tab:focus-visible {
+  outline-offset: 2px;
+}
+
 .repair-workspace-header .status-badge {
   align-self: flex-start;
   width: fit-content;
+}
+
+.workspace-panels {
+  position: relative;
+}
+
+.repair-overview-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--workspace-card-gap);
+}
+
+.repair-overview-column {
+  display: grid;
+  gap: var(--workspace-card-gap);
+  min-width: 0;
+}
+
+.repair-workspace .repair-overview-column > .repair-overview {
+  margin: 0;
+  min-width: 0;
+}
+
+.repair-overview .repair-overview-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  font-size: 1rem;
+}
+
+.workspace-icon-chip {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 34px;
+  height: 34px;
+  border-radius: 11px;
+  color: var(--ui-blue);
+  background: var(--ui-blue-well);
+}
+
+.repair-overview-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+  margin: 0;
+}
+
+.repair-overview-column:first-child .repair-overview-fields > :is(:first-child, :last-child) {
+  grid-column: 1 / -1;
+}
+
+.repair-overview-fields dt {
+  margin-bottom: 4px;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.repair-overview-fields dd {
+  margin: 0;
+  color: var(--text-primary);
+  font-weight: 650;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.repair-category-header {
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.repair-category-section.page-content > .repair-category-header {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.repair-category-value {
+  overflow-wrap: anywhere;
+}
+
+.repair-overview .tracking-code-row .tracking-code-value {
+  flex: 0 1 auto;
+  width: auto;
+  align-self: center;
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .repair-overview-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .repair-workspace .repair-workspace-header {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workspace-tab {
+    flex-basis: 27%;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    min-height: 54px;
+    font-size: 0.825rem;
+  }
+
+  .repair-workspace-tabs:not(:has(.workspace-tab:nth-child(5))) .workspace-tab {
+    flex-basis: 42%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-tab {
+    transition: none;
+  }
 }
 
 .workspace-section-description {
@@ -1195,37 +1308,6 @@
   border-radius: 8px;
 }
 
-.repair-overview-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-
-  gap: 16px;
-
-  margin-top: 16px;
-}
-
-.repair-overview-grid > div {
-  display: flex;
-  flex-direction: column;
-
-  gap: 5px;
-
-  padding: 8px 12px;
-
-  background: transparent;
-  border-left: 2px solid var(--border);
-  border-radius: 0;
-}
-
-.repair-overview-grid span {
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-}
-
-.repair-overview-grid strong {
-  line-height: 1.4;
-}
-
 .inline-cost-button {
   align-self: flex-start;
 
@@ -1245,42 +1327,6 @@
 
 .inline-cost-button:hover {
   text-decoration: underline;
-}
-
-.repair-overview-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-
-  gap: 14px;
-
-  margin-top: 16px;
-}
-
-.repair-overview-grid > div {
-  display: flex;
-  flex-direction: column;
-
-  gap: 5px;
-
-  padding: 8px 12px;
-
-  background: transparent;
-  border-left: 2px solid var(--border);
-  border-radius: 0;
-}
-
-.repair-overview-grid .overview-wide {
-  grid-column: span 2;
-}
-
-.repair-overview-grid span {
-  font-size: 0.75rem;
-
-  color: var(--text-secondary);
-}
-
-.repair-overview-grid strong {
-  line-height: 1.4;
 }
 
 .workspace-empty-state {
@@ -1317,14 +1363,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .repair-overview-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .repair-overview-grid .overview-wide {
-    grid-column: span 2;
-  }
-
   .price-summary {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1358,14 +1396,6 @@
   .status-history-top,
   .payment-item-top {
     flex-wrap: wrap;
-  }
-
-  .repair-overview-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .repair-overview-grid .overview-wide {
-    grid-column: span 1;
   }
 
   .price-summary {
@@ -1678,28 +1708,6 @@
   }
 }
 
-.repair-overview .repair-overview-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.repair-overview .repair-overview-grid .overview-wide {
-  grid-column: 1 / -1;
-}
-
-.repair-overview .repair-overview-grid > div {
-  min-width: 0;
-}
-
-.repair-overview .repair-overview-grid strong {
-  overflow-wrap: anywhere;
-}
-
-@media (max-width: 650px) {
-  .repair-overview .repair-overview-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 .workspace-reassign-button {
   display: block;
   align-self: flex-start;
@@ -1755,11 +1763,6 @@
 /* Overview problem category */
 .repair-category-section .workspace-section-header h3 {
   margin-bottom: 8px;
-}
-
-.repair-category-section .repair-overview-grid {
-  grid-template-columns: minmax(0, 1fr);
-  max-width: 640px;
 }
 
 .repair-category-section .repair-form {
@@ -2058,5 +2061,18 @@
   .repair-list-receipt {
     min-width: 44px;
     min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (transition-behavior: allow-discrete) {
+    .workspace-panels .workspace-tab-content[hidden] {
+      position: absolute;
+      inset: 0 0 auto;
+      display: none;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 130ms ease-out, display 130ms allow-discrete;
+    }
   }
 }

@@ -115,7 +115,7 @@ function CustomerDeviceList({
                   return (
                     <tr key={device.id}>
                       <td>
-                        <Link className="record-link customer-detail-device-link" to={devicePath(device)}>
+                        <Link viewTransition className="record-link customer-detail-device-link" to={devicePath(device)}>
                           <Icon size={18} aria-hidden="true" />
                           <span>{deviceName(device)}</span>
                         </Link>
@@ -152,7 +152,7 @@ function CustomerDeviceList({
                         <dd>{device.serialNumber ?? "Not recorded"}</dd>
                       </div>
                     </dl>
-                    <Link
+                    <Link viewTransition
                       className="record-link customer-detail-open-device"
                       aria-label={`Open device ${name}`}
                       to={devicePath(device)}

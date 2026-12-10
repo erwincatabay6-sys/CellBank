@@ -106,7 +106,7 @@ function TechnicianDetails({ technicianId, user }) {
 
   function handleRepairClick(repairId) {
     if (canViewRepairs) {
-      navigate(`/repairs/${repairId}`);
+      navigate(`/repairs/${repairId}`, { viewTransition: true });
     }
   }
 
@@ -115,7 +115,7 @@ function TechnicianDetails({ technicianId, user }) {
       <section className="page-header">
         <h2>Access restricted</h2>
         <p>You do not have access to these technician details.</p>
-        <button type="button" onClick={() => navigate("/technicians")}>Back to technicians</button>
+        <button type="button" onClick={() => navigate("/technicians", { viewTransition: true })}>Back to technicians</button>
       </section>
     );
   }
@@ -143,7 +143,7 @@ function TechnicianDetails({ technicianId, user }) {
                 <button
                   className="secondary-repair-button"
                   type="button"
-                  onClick={() => navigate("/technicians")}
+                  onClick={() => navigate("/technicians", { viewTransition: true })}
                 >
                   Back to Technicians
                 </button>
@@ -168,7 +168,7 @@ function TechnicianDetails({ technicianId, user }) {
       {!loading && !error && details && (
         <>
           <nav className="technician-detail-breadcrumb" aria-label="Breadcrumb">
-            <Link to="/technicians">Technicians</Link>
+            <Link viewTransition to="/technicians">Technicians</Link>
             <span aria-hidden="true">/</span>
             <span aria-current="page">Technician details</span>
           </nav>

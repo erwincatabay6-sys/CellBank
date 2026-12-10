@@ -253,7 +253,7 @@ function RepairList({ user }) {
           <button
             className="new-repair-button"
             type="button"
-            onClick={() => navigate("/repairs/new")}
+            onClick={() => navigate("/repairs/new", { viewTransition: true })}
           >
             <Plus size={18} />
             <span>New Repair</span>
@@ -274,7 +274,7 @@ function RepairList({ user }) {
             className="customer-form-error"
             role="alert"
             resetKey={[loadError, loadErrorVersion]}
-            actions={restricted ? <button type="button" onClick={() => navigate("/dashboard")}>Back to dashboard</button> :
+            actions={restricted ? <button type="button" onClick={() => navigate("/dashboard", { viewTransition: true })}>Back to dashboard</button> :
               <button
                 className="secondary-repair-button"
                 type="button"

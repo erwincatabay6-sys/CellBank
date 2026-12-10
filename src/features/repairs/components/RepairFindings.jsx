@@ -1,3 +1,4 @@
+import ExitPresence from "../../../components/ExitPresence.jsx";
 import { useEffect, useRef, useState } from "react";
 import { Plus } from "../../../components/UiIcons.jsx";
 import FieldFeedback from "../../../components/FieldFeedback.jsx";
@@ -258,7 +259,7 @@ function RepairFindings({
         </FeedbackNotice>
       )}
 
-      {formOpen && canRecord && (
+      <ExitPresence open={formOpen} enabled={canRecord} inline>
         <form
           className="finding-form interaction-enter"
           noValidate onSubmit={handleSubmit}
@@ -357,7 +358,7 @@ function RepairFindings({
             </button>
           </div>
         </form>
-      )}
+      </ExitPresence>
 
       {findings.length > 0 ? (
         <div className="findings-list" role="region" aria-label="Saved repair findings" tabIndex={0}>

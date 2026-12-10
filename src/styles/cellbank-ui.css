@@ -510,7 +510,14 @@
   border-radius: 12px;
 }
 
-.cellbank-ui :is(.repair-workspace-header, .device-detail-header) {
+.cellbank-ui .repair-workspace-header > div {
+  padding: 12px var(--panel-padding);
+  border-radius: 14px;
+  background: var(--surface-muted);
+  box-shadow: var(--ui-raised);
+}
+
+.cellbank-ui .device-detail-header {
   background: var(--surface-muted);
   border-radius: 16px;
   padding: 18px;
@@ -552,7 +559,7 @@
   border-block: 0;
 }
 
-.cellbank-ui :is(.customer-info-grid > div, .device-info-grid > div, .repair-overview-grid > div, .technician-detail-counts > div, .technician-detail-status-counts > div, .dashboard-attention-records) {
+.cellbank-ui :is(.customer-info-grid > div, .device-info-grid > div, .technician-detail-counts > div, .technician-detail-status-counts > div, .dashboard-attention-records) {
   border-inline: 0;
 }
 

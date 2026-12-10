@@ -58,3 +58,45 @@
     animation: interaction-enter 180ms ease-out;
   }
 }
+
+@keyframes interaction-fade-out {
+  to { opacity: 0; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .motion-region[data-exiting],
+  .modal-backdrop[data-exiting],
+  dialog[open][data-exiting],
+  dialog[open][data-exiting]::backdrop {
+    animation: interaction-fade-out 150ms ease-in both;
+    pointer-events: none;
+  }
+
+  /* Keep the sidebar and header still while staff page content crossfades. */
+  :root:active-view-transition .staff-layout .main-content {
+    view-transition-name: staff-page;
+    animation: none;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-new(root) {
+  z-index: 1;
+}
+
+::view-transition-group(staff-page) {
+  z-index: 2;
+  animation-duration: 180ms;
+}
+
+::view-transition-old(staff-page) {
+  animation: interaction-fade-out 140ms ease-out both;
+}
+
+::view-transition-new(staff-page) {
+  animation: interaction-fade-in 180ms ease-out both;
+}

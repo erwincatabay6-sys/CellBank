@@ -1,3 +1,4 @@
+import ExitPresence from "../../../components/ExitPresence.jsx";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { Mail, MapPin, Phone } from "../../../components/UiIcons.jsx";
@@ -75,7 +76,7 @@ function CustomerDetails({ customerId }) {
   const header = customer && (
     <section className="page-header customer-detail-header">
       <nav aria-label="Breadcrumb" className="customer-detail-breadcrumb">
-        <Link to="/customers">Customers</Link>
+        <Link viewTransition to="/customers">Customers</Link>
         <span aria-hidden="true">/</span>
         <span aria-current="page">Customer details</span>
       </nav>
@@ -188,27 +189,27 @@ function CustomerDetails({ customerId }) {
                 error={history.error}
                 restricted={history.restricted}
                 onRetry={history.retry}
-                onRepairClick={(repairId) => navigate(`/repairs/${repairId}`)}
+                onRepairClick={(repairId) => navigate(`/repairs/${repairId}`, { viewTransition: true })}
                 disabled={modalOpen}
               />
             </div>
           </section>
 
-          {customerEditOpen && canManage && (
+          <ExitPresence open={customerEditOpen} enabled={canManage}>
             <CustomerRegistrationModal
               initialCustomer={customer}
               onClose={() => setCustomerEditOpen(false)}
               onSave={handleCustomerUpdate}
             />
-          )}
+          </ExitPresence>
 
-          {deviceModalOpen && canManage && (
+          <ExitPresence open={deviceModalOpen} enabled={canManage}>
             <DeviceRegistrationModal
               customerName={customer.name}
               onClose={() => setDeviceModalOpen(false)}
               onSave={handleDeviceSave}
             />
-          )}
+          </ExitPresence>
         </>
       )}
     </CustomerRecordLayout>

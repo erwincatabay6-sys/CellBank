@@ -1,3 +1,4 @@
+import { useExitProps } from "../../../components/ExitPresence.jsx";
 import PendingAction from "../../../components/PendingAction.jsx";
 import { useState } from "react";
 
@@ -15,6 +16,7 @@ function StaffAccountModal({
   onSave,
   onCancelPendingEmailChange,
 }) {
+  const exitProps = useExitProps();
   // -----------------------------
   // MODE
   // -----------------------------
@@ -105,7 +107,7 @@ function StaffAccountModal({
   }
 
   return (
-    <div className="modal-backdrop">
+    <div className="modal-backdrop" {...exitProps}>
       <div className="device-modal">
         {/* =========================
                     HEADER

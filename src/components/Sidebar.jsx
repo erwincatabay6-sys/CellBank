@@ -97,7 +97,7 @@ function Sidebar({ collapsed, onToggle, currentRoles, currentUserName, drawer, o
 
   function selectDestination(path) {
     onNavigate?.();
-    navigate(path);
+    navigate(path, { viewTransition: true });
   }
 
   // -----------------------------

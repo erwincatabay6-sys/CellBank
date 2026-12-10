@@ -29,7 +29,7 @@ function StaffLayout({ children, currentRoles, currentUserName }) {
 
         <main
           key={location.pathname}
-          className="main-content page-transition"
+          className="main-content"
           tabIndex={0}
           aria-label="Workspace content"
         >

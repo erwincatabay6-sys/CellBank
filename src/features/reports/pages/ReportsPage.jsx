@@ -231,7 +231,7 @@ function ReportsContent({ user }) {
   });
 
   function handleRepairClick(repairId) {
-    navigate(`/repairs/${repairId}`);
+    navigate(`/repairs/${repairId}`, { viewTransition: true });
   }
 
   function handleClearPeriod() {

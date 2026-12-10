@@ -1,3 +1,4 @@
+import ExitPresence from "../../../components/ExitPresence.jsx";
 import { useRef, useState } from "react";
 import { MailCheck } from "../../../components/UiIcons.jsx";
 
@@ -114,22 +115,24 @@ export default function EmailVerificationSettings({ user }) {
         <button className="staff-email-link" type="button" disabled={Boolean(action)}
           onClick={() => void changeEmail("refresh")}>Refresh account</button>
       )}
-      {trigger && (
-        <EmailChangeDialog
-          trigger={trigger}
-          fallbackFocus={headingRef}
-          status={status}
-          statusError={statusError}
-          refreshStatus={refreshStatus}
-          profileRefreshNeeded={profileRefreshNeeded}
-          action={action}
-          error={error}
-          notice={notice}
-          retryDeadline={retryDeadline}
-          onAction={changeEmail}
-          onClose={() => setTrigger(null)}
-        />
-      )}
+      <ExitPresence open={Boolean(trigger)}>
+        {trigger && (
+          <EmailChangeDialog
+            trigger={trigger}
+            fallbackFocus={headingRef}
+            status={status}
+            statusError={statusError}
+            refreshStatus={refreshStatus}
+            profileRefreshNeeded={profileRefreshNeeded}
+            action={action}
+            error={error}
+            notice={notice}
+            retryDeadline={retryDeadline}
+            onAction={changeEmail}
+            onClose={() => setTrigger(null)}
+          />
+        )}
+      </ExitPresence>
     </section>
   );
 }

@@ -177,7 +177,7 @@ export default function NotificationBell({ drawerOpen = false }) {
 
       if (notification?.repairJobId != null) {
         setOpen(false);
-        navigate(`/repairs/${notification.repairJobId}`);
+        navigate(`/repairs/${notification.repairJobId}`, { viewTransition: true });
       }
     } catch (requestError) {
       if (!controller.signal.aborted) {

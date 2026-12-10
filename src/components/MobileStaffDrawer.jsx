@@ -1,3 +1,4 @@
+import { useExitProps } from "./ExitPresence.jsx";
 import { useLayoutEffect, useRef } from "react";
 import { X } from "../components/UiIcons.jsx";
 
@@ -7,6 +8,7 @@ import Sidebar from "./Sidebar.jsx";
 export default function MobileStaffDrawer({
   opener, onDismiss, currentRoles, currentUserName, children,
 }) {
+  const exitProps = useExitProps();
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
 
@@ -40,7 +42,7 @@ export default function MobileStaffDrawer({
   }
 
   return (
-    <dialog
+    <dialog {...exitProps}
       ref={dialogRef}
       id="staff-navigation-drawer"
       className="staff-drawer"

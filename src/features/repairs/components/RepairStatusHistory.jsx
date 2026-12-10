@@ -1,3 +1,4 @@
+import ExitPresence from "../../../components/ExitPresence.jsx";
 import { useEffect, useRef, useState } from "react";
 import { Ellipsis } from "../../../components/UiIcons.jsx";
 import StatusUpdateDetails from "./StatusUpdateDetails.jsx";
@@ -235,7 +236,7 @@ function RepairStatusHistory({
         </FeedbackNotice>
       )}
 
-      {formOpen && canChangeStatus && (
+      <ExitPresence open={formOpen} enabled={canChangeStatus} inline>
         <form
           className="status-change-form interaction-enter"
           onSubmit={handleSubmit}
@@ -327,7 +328,7 @@ function RepairStatusHistory({
             </button>
           </div>
         </form>
-      )}
+      </ExitPresence>
 
       {history.length > 0 ? (
         <div className="status-history-list" role="region" aria-label="Repair status history" tabIndex={0}>
@@ -365,14 +366,16 @@ function RepairStatusHistory({
           <p>Status changes for this repair will appear here.</p>
         </div>
       )}
-      {selectedEntry && (
-        <StatusUpdateDetails
-          entry={selectedEntry}
-          changedBy={selectedEntry.changedByName || staffName(selectedEntry.changedById)}
-          timestamp={formatTimestamp(selectedEntry.changedAt)}
-          onClose={() => setSelection(null)}
-        />
-      )}
+      <ExitPresence open={Boolean(selectedEntry)}>
+        {selectedEntry && (
+          <StatusUpdateDetails
+            entry={selectedEntry}
+            changedBy={selectedEntry.changedByName || staffName(selectedEntry.changedById)}
+            timestamp={formatTimestamp(selectedEntry.changedAt)}
+            onClose={() => setSelection(null)}
+          />
+        )}
+      </ExitPresence>
     </section>
   );
 }

@@ -37,7 +37,7 @@ function CustomerRecordLayout({
               className="customer-form-error"
               role="alert"
               resetKey={[loadError]}
-              actions={restricted ? <Link to="/customers">Back to customers</Link> :
+              actions={restricted ? <Link viewTransition to="/customers">Back to customers</Link> :
                 <button
                   className="secondary-repair-button"
                   type="button"
@@ -76,7 +76,7 @@ function CustomerRecordLayout({
             <div className="workspace-empty-state">
               <strong>Record unavailable</strong>
               <p>This record is unavailable or you do not have access.</p>
-              <Link to="/customers">Back to customers</Link>
+              <Link viewTransition to="/customers">Back to customers</Link>
             </div>
           )}
         </section>

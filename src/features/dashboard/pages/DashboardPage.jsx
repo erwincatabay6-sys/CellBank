@@ -113,7 +113,7 @@ function DashboardContent({ user }) {
 
   function handleRepairClick(repairId) {
     if (canViewRepairs) {
-      navigate(`/repairs/${repairId}`);
+      navigate(`/repairs/${repairId}`, { viewTransition: true });
     }
   }
 
@@ -165,7 +165,7 @@ function DashboardContent({ user }) {
             className="customer-form-error"
             role="alert"
             resetKey={[error, errorVersion]}
-            actions={restricted ? <button type="button" onClick={() => navigate("/account")}>Go to account</button> :
+            actions={restricted ? <button type="button" onClick={() => navigate("/account", { viewTransition: true })}>Go to account</button> :
               <button
                 type="button"
                 className="create-repair-button"
@@ -219,7 +219,7 @@ function DashboardContent({ user }) {
                     <button
                       type="button"
                       className="dashboard-view-all"
-                      onClick={() => navigate("/repairs")}
+                      onClick={() => navigate("/repairs", { viewTransition: true })}
                     >
                       View repairs
                     </button>

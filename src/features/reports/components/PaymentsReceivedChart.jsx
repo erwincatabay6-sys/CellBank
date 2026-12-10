@@ -1,3 +1,4 @@
+import ExitPresence, { useExitProps } from "../../../components/ExitPresence.jsx";
 import { useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { X } from "../../../components/UiIcons.jsx";
@@ -28,15 +29,16 @@ export default function PaymentsReceivedChart({ data, periodLabel, isAllTime }) 
       </div>
 
       <ReportColumnChart data={data} ariaLabel={`Monthly payments received: ${periodLabel}`} />
-      {showData && (
+      <ExitPresence open={showData}>
         <PaymentsDataDialog data={data} periodLabel={periodLabel}
           triggerRef={triggerRef} onClose={() => setShowData(false)} />
-      )}
+      </ExitPresence>
     </article>
   );
 }
 
 function PaymentsDataDialog({ data, periodLabel, triggerRef, onClose }) {
+  const exitProps = useExitProps();
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
   const tableRegionRef = useRef(null);
@@ -63,7 +65,7 @@ function PaymentsDataDialog({ data, periodLabel, triggerRef, onClose }) {
   }
 
   return createPortal(
-    <dialog ref={dialogRef} className="device-modal status-details-modal payments-data-dialog"
+    <dialog {...exitProps} ref={dialogRef} className="device-modal status-details-modal payments-data-dialog"
       aria-labelledby="payments-data-title" aria-describedby="payments-data-period"
       onKeyDown={handleKeyDown}
       onCancel={(event) => {

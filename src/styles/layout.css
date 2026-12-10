@@ -700,27 +700,8 @@
     color 160ms ease;
 }
 
-/* Brief entrance animation when the page changes */
-.page-transition {
-  animation: page-enter 180ms ease-out;
-}
-
-@keyframes page-enter {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
 /* Respect the user's reduced-motion preference */
 @media (prefers-reduced-motion: reduce) {
-  .page-transition {
-    animation: none;
-  }
-
   .nav-item,
   .account-settings,
   .sidebar-toggle,

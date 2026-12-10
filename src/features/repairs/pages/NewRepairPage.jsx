@@ -1,3 +1,4 @@
+import ExitPresence from "../../../components/ExitPresence.jsx";
 import { useEffect, useRef, useState } from "react";
 import { UserPlus, Smartphone } from "../../../components/UiIcons.jsx";
 import { useNavigate } from "react-router-dom";
@@ -845,7 +846,7 @@ function NewRepairPage() {
           <button
             className="cancel-repair-button"
             type="button"
-            onClick={() => navigate("/customers")}
+            onClick={() => navigate("/customers", { viewTransition: true })}
             disabled={saving || modalOpen}
           >
             {savedRepair ? "Back to Customers" : "Cancel"}
@@ -861,20 +862,20 @@ function NewRepairPage() {
         </div>
       </form>
 
-      {customerModalOpen && (
+      <ExitPresence open={customerModalOpen}>
         <CustomerRegistrationModal
           onClose={() => setCustomerModalOpen(false)}
           onSave={handleNewCustomer}
         />
-      )}
+      </ExitPresence>
 
-      {deviceModalOpen && selectedCustomer && (
+      <ExitPresence open={deviceModalOpen} enabled={selectedCustomer}>
         <DeviceRegistrationModal
-          customerName={selectedCustomer.name}
+          customerName={selectedCustomer?.name}
           onClose={() => setDeviceModalOpen(false)}
           onSave={handleNewDevice}
         />
-      )}
+      </ExitPresence>
     </>
   );
 }

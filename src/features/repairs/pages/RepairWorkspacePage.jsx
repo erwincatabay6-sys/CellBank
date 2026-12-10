@@ -1,3 +1,4 @@
+import ExitPresence from "../../../components/ExitPresence.jsx";
 import PendingAction from "../../../components/PendingAction.jsx";
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
@@ -32,6 +33,10 @@ import {
 } from "../../../config/accessControl.js";
 import { useAuth } from "../../auth/context/AuthContext.jsx";
 
+import {
+  ArrowLeft, Bot, CircleCheck, ClipboardCheck, Clock, LayoutDashboard, Monitor,
+  Package, ReceiptText, User, Wrench,
+} from "../../../components/UiIcons.jsx";
 import StatusBadge from "../../../components/StatusBadge.jsx";
 import RepairOverview from "../components/RepairOverview.jsx";
 import RepairFindings from "../components/RepairFindings.jsx";
@@ -44,18 +49,20 @@ import "../../customers/customers.css";
 import "../repairs.css";
 
 const workspaceTabs = [
-  { id: "overview", label: "Overview" },
+  { id: "overview", label: "Overview", icon: LayoutDashboard },
   {
     id: "findings",
     label: "Findings",
+    icon: ClipboardCheck,
     permission: "technicalFindings",
   },
-  { id: "status-history", label: "Status History" },
-  { id: "parts-costs", label: "Parts & Costs" },
-  { id: "payments", label: "Payments" },
+  { id: "status-history", label: "Status History", icon: Clock },
+  { id: "parts-costs", label: "Parts & Costs", icon: Package },
+  { id: "payments", label: "Payments", icon: ReceiptText },
   {
     id: "ai",
     label: "AI Troubleshooting",
+    icon: Bot,
     permission: "aiTroubleshooting",
   },
 ];
@@ -183,7 +190,7 @@ function RepairWorkspace({ repairId, user }) {
     categoryErrorInline,
   ] = useFeedbackState("");
   const [categoryBlocked, setCategoryBlocked] = useState(false);
-  const [categoryMessage, setCategoryMessage, categoryMessageVersion] =
+  const [, setCategoryMessage, categoryMessageVersion] =
     useFeedbackState("", {
       toast: { variant: "success", title: "Problem category updated" },
     });
@@ -1192,15 +1199,12 @@ function RepairWorkspace({ repairId, user }) {
       : String(repair.assignedTechnicianId));
 
   return (
-    <>
-      <section className="page-header">
+    <div className="repair-workspace">
+      <section className="page-header repair-workspace-title">
+        <Link viewTransition to="/repairs" className="workspace-back-link">
+          <ArrowLeft size={16} /> Repairs
+        </Link>
         <h2>{repair?.repairReference ?? "Repair Workspace"}</h2>
-
-        <p>
-          {device
-            ? `Repair workspace for ${device.brand} ${device.model}.`
-            : "View repair information and status history."}
-        </p>
       </section>
 
       {(loadError || notFound || (!record && loading)) && (
@@ -1253,7 +1257,7 @@ function RepairWorkspace({ repairId, user }) {
             <div className="workspace-empty-state">
               <strong>{restricted ? "Access restricted" : "Repair unavailable"}</strong>
               <p>This repair is unavailable or you do not have access.</p>
-              <Link to="/repairs">Back to repairs</Link>
+              <Link viewTransition to="/repairs">Back to repairs</Link>
             </div>
           )}
         </section>
@@ -1263,19 +1267,19 @@ function RepairWorkspace({ repairId, user }) {
         <>
           <section className="repair-workspace-header">
             <div>
-              <span className="workspace-label">Customer</span>
+              <span className="workspace-label"><User size={16} /> Customer</span>
               <strong>{customer.name}</strong>
             </div>
 
             <div>
-              <span className="workspace-label">Device</span>
+              <span className="workspace-label"><Monitor size={16} /> Device</span>
               <strong>
                 {device.brand} {device.model}
               </strong>
             </div>
 
             <div>
-              <span className="workspace-label">Technician</span>
+              <span className="workspace-label"><Wrench size={16} /> Technician</span>
               <strong>{staffName(repair.assignedTechnicianId)}</strong>
 
               {canManageTechnician && (
@@ -1294,7 +1298,7 @@ function RepairWorkspace({ repairId, user }) {
             </div>
 
             <div>
-              <span className="workspace-label">Status</span>
+              <span className="workspace-label"><CircleCheck size={16} /> Status</span>
               <StatusBadge status={repair.status} />
             </div>
           </section>
@@ -1310,7 +1314,7 @@ function RepairWorkspace({ repairId, user }) {
             </FeedbackNotice>
           )}
 
-          {technicianAssignmentOpen && canManageTechnician && (
+          <ExitPresence open={technicianAssignmentOpen} enabled={canManageTechnician} inline>
             <section className="page-content technician-assignment-panel">
               <div className="workspace-section-header">
                 <div>
@@ -1402,7 +1406,7 @@ function RepairWorkspace({ repairId, user }) {
                 </div>
               </form>
             </section>
-          )}
+          </ExitPresence>
 
           {assistantRequested && !canFindings && (
             <p className="workspace-section-description" role="status">
@@ -1414,184 +1418,185 @@ function RepairWorkspace({ repairId, user }) {
             className="repair-workspace-tabs"
             aria-label="Repair workspace sections"
           >
-            {visibleTabs.map((tab) => (
+            {visibleTabs.map(({ id, label, icon: Icon }) => (
               <button
-                key={tab.id}
+                key={id}
                 className={`workspace-tab ${
-                  activeTab === tab.id ? "active" : ""
+                  activeTab === id ? "active" : ""
                 }`}
                 type="button"
-                aria-pressed={activeTab === tab.id}
-                onClick={() => setActiveTab(tab.id)}
+                aria-pressed={activeTab === id}
+                onClick={() => setActiveTab(id)}
               >
-                {tab.label}
+                <Icon size={18} />
+                <span>{label}</span>
               </button>
             ))}
           </nav>
 
-          <div className="workspace-tab-content" hidden={activeTab !== "overview"}>
-            <RepairOverview
-              feedbackVersion={[categoryErrorVersion, categoryMessageVersion]}
-              repair={repair}
-              device={device}
-              customer={record.customer}
-              coordinationRoles={user?.roles ?? []}
-              estimatedCost={repair.estimatedCost}
-              agreedPrice={repair.agreedPrice}
-              staffName={staffName}
-              currentRoles={effectiveRoles}
-              onUpdateProblemCategory={handleProblemCategorySubmit}
-              categorySaving={categorySaving}
-              disabled={controlsDisabled}
-              categoryBlocked={categoryBlocked}
-              categoryError={categoryErrorInline ? categoryError : ""}
-              categoryMessage={categoryMessage}
-            />
-          </div>
-
-          {findingsLoadError && (
-            <FeedbackNotice title={technicalDenied ? "Access restricted" : "Unable to load findings"}
-              actions={!technicalDenied ? <button type="button" className="secondary-repair-button" onClick={() => setReloadVersion((value) => value + 1)}>Retry findings</button> : undefined}>
-              {findingsLoadError}
-            </FeedbackNotice>
-          )}
-          {canFindings && (
-            <div className="workspace-tab-content" hidden={activeTab !== "findings"}>
-              <RepairFindings
-                feedbackVersion={[findingErrorVersion, findingMessageVersion]}
-                repairId={repairId}
-                findings={record.findings}
-                currentStatus={repair.status}
-                canAdd={canFindings}
-                onSubmitFinding={handleFindingSubmit}
-                saving={findingSaving}
-                disabled={controlsDisabled}
-                blocked={findingBlocked}
-                error={findingErrorInline ? findingError : ""}
-                message={findingMessage}
-                aiDraft={aiFindingDraft}
-                onDraftUsed={() => setAiFindingDraft("")}
-              />
-            </div>
-          )}
-
-          <div className="workspace-tab-content" hidden={activeTab !== "status-history"}>
-            <RepairStatusHistory
-              feedbackVersion={[statusErrorVersion, statusMessageVersion]}
-              repairId={repairId}
-              history={record.history}
-              staffName={staffName}
-              currentRoles={effectiveRoles}
-              currentStatus={repair.status}
-              onSubmitStatus={handleStatusSubmit}
-              saving={statusSaving}
-              disabled={controlsDisabled}
-              blocked={statusBlocked}
-              error={statusErrorInline ? statusError : ""}
-              message={statusMessage}
-              suggestedStatus={aiStatusDraft}
-              onSuggestionHandled={() => setAiStatusDraft("")}
-            />
-          </div>
-
-          <div className="workspace-tab-content" hidden={activeTab !== "parts-costs"}>
-            <RepairPartsCosts
-              feedbackVersion={[costsErrorVersion, costsMessageVersion]}
-              repairId={repairId}
-              currentRoles={effectiveRoles}
-              currentStatus={repair.status}
-              parts={record.parts}
-              estimatedCost={repair.estimatedCost}
-              agreedPrice={repair.agreedPrice}
-              onCreatePart={handlePartSubmit}
-              onUpdateEstimate={handleEstimateSubmit}
-              onUpdateAgreedPrice={handleAgreedPriceSubmit}
-              saving={costsSaving}
-              disabled={controlsDisabled}
-              blocked={costsBlocked}
-              error={costsErrorInline ? costsError : ""}
-              message={costsMessage}
-              suggestedPart={aiPartDraft}
-              onSuggestionHandled={() => setAiPartDraft("")}
-            />
-          </div>
-
-          <div className="workspace-tab-content" hidden={activeTab !== "payments"}>
-            <RepairPayments
-              feedbackVersion={[paymentErrorVersion, paymentMessageVersion]}
-              repairId={repairId}
-              currentRoles={effectiveRoles}
-              currentStatus={repair.status}
-              repairTotal={repair.agreedPrice}
-              payments={record.payments}
-              onCreatePayment={handlePaymentSubmit}
-              saving={paymentSaving}
-              disabled={controlsDisabled}
-              blocked={paymentBlocked}
-              error={paymentErrorInline ? paymentError : ""}
-              message={paymentMessage}
-            />
-          </div>
-
-          {canFindings && (
-            <div className="workspace-tab-content" hidden={activeTab !== "ai"}>
-              <RepairAiTroubleshooting
-                onAccessLost={loseTechnicalAccess}
+          <div className="workspace-panels">
+            <div className="workspace-tab-content" hidden={activeTab !== "overview"} inert={activeTab !== "overview"}>
+              <RepairOverview
+                feedbackVersion={[categoryErrorVersion, categoryMessageVersion]}
                 repair={repair}
-                controlsDisabled={controlsDisabled}
-                allowedStatuses={aiAllowedStatuses}
-                onUseAsFinding={(text) => {
-                  if (
-                    !canFindings ||
-                    controlsDisabled ||
-                    cannotChangeRepair() ||
-                    typeof text !== "string" ||
-                    !text.trim()
-                  ) {
-                    return;
-                  }
-
-                  setFindingError("");
-                  setFindingMessage("");
-                  setAiFindingDraft(text.trim());
-                  setActiveTab("findings");
-                }}
-                onSuggestPart={(partName) => {
-                  if (
-                    !hasAccess(effectiveRoles, "editPartsCosts") ||
-                    controlsDisabled ||
-                    cannotChangeRepair() ||
-                    typeof partName !== "string" ||
-                    !partName.trim()
-                  ) {
-                    return;
-                  }
-
-                  setCostsError("");
-                  setCostsMessage("");
-                  setAiPartDraft(partName.trim());
-                  setActiveTab("parts-costs");
-                }}
-                onSuggestStatus={(status) => {
-                  if (
-                    controlsDisabled ||
-                    cannotChangeRepair() ||
-                    !aiAllowedStatuses.includes(status)
-                  ) {
-                    return;
-                  }
-
-                  setStatusError("");
-                  setStatusMessage("");
-                  setAiStatusDraft(status);
-                  setActiveTab("status-history");
-                }}
+                customer={record.customer}
+                coordinationRoles={user?.roles ?? []}
+                estimatedCost={repair.estimatedCost}
+                agreedPrice={repair.agreedPrice}
+                staffName={staffName}
+                currentRoles={effectiveRoles}
+                onUpdateProblemCategory={handleProblemCategorySubmit}
+                categorySaving={categorySaving}
+                disabled={controlsDisabled}
+                categoryBlocked={categoryBlocked}
+                categoryError={categoryErrorInline ? categoryError : ""}
               />
             </div>
-          )}
+
+            {findingsLoadError && (
+              <FeedbackNotice title={technicalDenied ? "Access restricted" : "Unable to load findings"}
+                actions={!technicalDenied ? <button type="button" className="secondary-repair-button" onClick={() => setReloadVersion((value) => value + 1)}>Retry findings</button> : undefined}>
+                {findingsLoadError}
+              </FeedbackNotice>
+            )}
+            {canFindings && (
+              <div className="workspace-tab-content" hidden={activeTab !== "findings"} inert={activeTab !== "findings"}>
+                <RepairFindings
+                  feedbackVersion={[findingErrorVersion, findingMessageVersion]}
+                  repairId={repairId}
+                  findings={record.findings}
+                  currentStatus={repair.status}
+                  canAdd={canFindings}
+                  onSubmitFinding={handleFindingSubmit}
+                  saving={findingSaving}
+                  disabled={controlsDisabled}
+                  blocked={findingBlocked}
+                  error={findingErrorInline ? findingError : ""}
+                  message={findingMessage}
+                  aiDraft={aiFindingDraft}
+                  onDraftUsed={() => setAiFindingDraft("")}
+                />
+              </div>
+            )}
+
+            <div className="workspace-tab-content" hidden={activeTab !== "status-history"} inert={activeTab !== "status-history"}>
+              <RepairStatusHistory
+                feedbackVersion={[statusErrorVersion, statusMessageVersion]}
+                repairId={repairId}
+                history={record.history}
+                staffName={staffName}
+                currentRoles={effectiveRoles}
+                currentStatus={repair.status}
+                onSubmitStatus={handleStatusSubmit}
+                saving={statusSaving}
+                disabled={controlsDisabled}
+                blocked={statusBlocked}
+                error={statusErrorInline ? statusError : ""}
+                message={statusMessage}
+                suggestedStatus={aiStatusDraft}
+                onSuggestionHandled={() => setAiStatusDraft("")}
+              />
+            </div>
+
+            <div className="workspace-tab-content" hidden={activeTab !== "parts-costs"} inert={activeTab !== "parts-costs"}>
+              <RepairPartsCosts
+                feedbackVersion={[costsErrorVersion, costsMessageVersion]}
+                repairId={repairId}
+                currentRoles={effectiveRoles}
+                currentStatus={repair.status}
+                parts={record.parts}
+                estimatedCost={repair.estimatedCost}
+                agreedPrice={repair.agreedPrice}
+                onCreatePart={handlePartSubmit}
+                onUpdateEstimate={handleEstimateSubmit}
+                onUpdateAgreedPrice={handleAgreedPriceSubmit}
+                saving={costsSaving}
+                disabled={controlsDisabled}
+                blocked={costsBlocked}
+                error={costsErrorInline ? costsError : ""}
+                message={costsMessage}
+                suggestedPart={aiPartDraft}
+                onSuggestionHandled={() => setAiPartDraft("")}
+              />
+            </div>
+
+            <div className="workspace-tab-content" hidden={activeTab !== "payments"} inert={activeTab !== "payments"}>
+              <RepairPayments
+                feedbackVersion={[paymentErrorVersion, paymentMessageVersion]}
+                repairId={repairId}
+                currentRoles={effectiveRoles}
+                currentStatus={repair.status}
+                repairTotal={repair.agreedPrice}
+                payments={record.payments}
+                onCreatePayment={handlePaymentSubmit}
+                saving={paymentSaving}
+                disabled={controlsDisabled}
+                blocked={paymentBlocked}
+                error={paymentErrorInline ? paymentError : ""}
+                message={paymentMessage}
+              />
+            </div>
+
+            {canFindings && (
+              <div className="workspace-tab-content" hidden={activeTab !== "ai"} inert={activeTab !== "ai"}>
+                <RepairAiTroubleshooting
+                  onAccessLost={loseTechnicalAccess}
+                  repair={repair}
+                  controlsDisabled={controlsDisabled}
+                  allowedStatuses={aiAllowedStatuses}
+                  onUseAsFinding={(text) => {
+                    if (
+                      !canFindings ||
+                      controlsDisabled ||
+                      cannotChangeRepair() ||
+                      typeof text !== "string" ||
+                      !text.trim()
+                    ) {
+                      return;
+                    }
+
+                    setFindingError("");
+                    setFindingMessage("");
+                    setAiFindingDraft(text.trim());
+                    setActiveTab("findings");
+                  }}
+                  onSuggestPart={(partName) => {
+                    if (
+                      !hasAccess(effectiveRoles, "editPartsCosts") ||
+                      controlsDisabled ||
+                      cannotChangeRepair() ||
+                      typeof partName !== "string" ||
+                      !partName.trim()
+                    ) {
+                      return;
+                    }
+
+                    setCostsError("");
+                    setCostsMessage("");
+                    setAiPartDraft(partName.trim());
+                    setActiveTab("parts-costs");
+                  }}
+                  onSuggestStatus={(status) => {
+                    if (
+                      controlsDisabled ||
+                      cannotChangeRepair() ||
+                      !aiAllowedStatuses.includes(status)
+                    ) {
+                      return;
+                    }
+
+                    setStatusError("");
+                    setStatusMessage("");
+                    setAiStatusDraft(status);
+                    setActiveTab("status-history");
+                  }}
+                />
+              </div>
+            )}
+          </div>
         </>
       )}
-    </>
+    </div>
   );
 }
 

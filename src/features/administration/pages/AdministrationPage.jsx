@@ -1,3 +1,4 @@
+import ExitPresence from "../../../components/ExitPresence.jsx";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Plus, Search } from "../../../components/UiIcons.jsx";
 import { LoadingStatus } from "../../../components/PendingAction.jsx";
@@ -428,7 +429,7 @@ function AdministrationPage() {
         )}
       </section>
 
-      {staffModalOpen && (
+      <ExitPresence open={staffModalOpen}>
         <StaffAccountModal
           feedbackVersion={formErrorVersion}
           initialUser={selectedUser}
@@ -440,7 +441,7 @@ function AdministrationPage() {
             currentUser?.roles.includes("ADMIN") && selectedUser ? handleCancelPendingEmailChange : undefined
           }
         />
-      )}
+      </ExitPresence>
     </>
   );
 }
