@@ -370,10 +370,13 @@
   padding: 0 16px max(16px, env(safe-area-inset-bottom));
 }
 .login-panels {
+  --login-panel-gap: 20px;
+  --login-brand-share: 0.45;
+  --login-intro-duration: 720ms;
   width: min(100%, 790px);
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 20px;
+  grid-template-columns: minmax(0, calc((100% - var(--login-panel-gap)) * var(--login-brand-share))) minmax(0, 1fr);
+  gap: var(--login-panel-gap);
 }
 
 .login-brand-panel,
@@ -391,8 +394,9 @@
   min-height: 230px;
   padding: clamp(24px, 5vw, 46px);
   background: linear-gradient(155deg, white 55%, #edf5fc 90%, #f7ebef);
-  animation: brand-arrive 520ms cubic-bezier(.16, 1, .3, 1) both;
 }
+
+.cellbank-ui .login-form-panel { z-index: 1; }
 
 .login-brand-panel .shop-wordmark { max-width: 290px; }
 
@@ -407,9 +411,33 @@
 .login-input-shell { position: relative; border-radius: 12px; }
 .login-input-shell > input { width: 100%; }
 
-@keyframes brand-arrive {
-  from { opacity: 0; transform: translateX(-25px); }
-  to { opacity: 1; transform: translateX(0); }
+@media (prefers-reduced-motion: no-preference) {
+  .login-panels {
+    container-type: inline-size;
+    /* Half the width of the first column and gap centers the form by itself. */
+    --login-panel-offset: calc(((100cqi - var(--login-panel-gap)) * var(--login-brand-share) + var(--login-panel-gap)) / 2);
+    --login-form-origin: translateX(calc(-1 * var(--login-panel-offset)));
+    --login-brand-origin: translateX(var(--login-panel-offset));
+  }
+
+  .login-form-panel {
+    animation: login-form-arrive var(--login-intro-duration) cubic-bezier(.22, 1, .36, 1) both;
+  }
+
+  .login-brand-panel {
+    animation: login-brand-reveal var(--login-intro-duration) cubic-bezier(.22, 1, .36, 1) both;
+  }
+}
+
+@keyframes login-form-arrive {
+  0% { opacity: 0; transform: var(--login-form-origin) translateY(6px); }
+  25%, 38% { opacity: 1; transform: var(--login-form-origin); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes login-brand-reveal {
+  0%, 38% { opacity: 0; transform: var(--login-brand-origin); }
+  100% { opacity: 1; transform: none; }
 }
 
 @keyframes perimeter-pass {
@@ -435,7 +463,8 @@
     animation: perimeter-pass 1.8s ease-in-out both;
   }
 
-  :is(.login-brand-panel, .login-form-panel)::after { animation-delay: 230ms; }
+  :is(.login-brand-panel, .login-form-panel)::before { animation-delay: var(--login-intro-duration); }
+  :is(.login-brand-panel, .login-form-panel)::after { animation-delay: calc(var(--login-intro-duration) + 230ms); }
   .login-input-shell:focus-within::after {
     offset-path: inset(1px round 11px);
     animation-duration: 650ms;
@@ -450,8 +479,16 @@
 .cellbank-ui .report-detail-heading { margin-bottom: 14px; }
 
 @media (max-width: 650px) {
-  .login-panels { grid-template-columns: minmax(0, 1fr); gap: 14px; max-width: 430px; }
-  .login-brand-panel { min-height: 104px; padding: 18px 28px; }
+  .login-panels {
+    --login-panel-gap: 14px;
+    --login-brand-height: 104px;
+    --login-panel-offset: calc((var(--login-brand-height) + var(--login-panel-gap)) / 2);
+    --login-form-origin: translateY(calc(-1 * var(--login-panel-offset)));
+    --login-brand-origin: translateY(var(--login-panel-offset));
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 430px;
+  }
+  .login-brand-panel { min-height: var(--login-brand-height); padding: 18px 28px; }
   .login-brand-panel .shop-wordmark { width: min(100%, 205px); }
   .cellbank-ui .login-layout .public-content { align-items: start; padding-block: 20px; }
   .shop-header-brand .shop-wordmark { width: 105px; }
@@ -464,7 +501,6 @@
   .cellbank-ui .sidebar .sidebar-label,
   .cellbank-ui .sidebar .profile-details { transition: none; }
 
-  .login-brand-panel { animation: none; }
   :is(.login-brand-panel, .login-form-panel, .login-input-shell)::before,
   :is(.login-brand-panel, .login-form-panel, .login-input-shell)::after { animation: none !important; opacity: 0; }
   :root:has(.cellbank-ui) :is(.primary-action, .create-repair-button, .new-repair-button, .customer-new-button, .secondary-repair-button, .cancel-repair-button, .secondary-action) { transition: none; }
