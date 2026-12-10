@@ -1,7 +1,7 @@
 import ExitPresence from "../../../components/ExitPresence.jsx";
 import { useEffect, useRef, useState } from "react";
 
-import { Clock, CircleDollarSign, Mail } from "../../../components/UiIcons.jsx";
+import { ClipboardList } from "../../../components/UiIcons.jsx";
 import FieldFeedback from "../../../components/FieldFeedback.jsx";
 import useFeedbackState from "../../../hooks/useFeedbackState.js";
 import FeedbackNotice from "../../../components/FeedbackNotice.jsx";
@@ -170,7 +170,6 @@ function RepairOverview({
   }
 
   const intakeFields = [
-    ["Reported Problem", repair.reportedProblem || "Not recorded"],
     ["Service Type", serviceLabels[repair.serviceType] ?? (repair.serviceType || "Not recorded")],
     ["Accessories Received", repair.accessoriesReceived || "None recorded"],
     ["Intake Notes", repair.intakeNotes || "None recorded"],
@@ -192,30 +191,39 @@ function RepairOverview({
       <section className="page-content repair-overview">
         <h3 className="repair-overview-title">Repair Overview</h3>
 
-        <div className="repair-overview-layout">
-          <OverviewFields fields={intakeFields} />
+        <div className="repair-overview-problem">
+          <h4><ClipboardList size={16} /> Reported Problem</h4>
+          <p>{repair.reportedProblem || "Not recorded"}</p>
+        </div>
 
-          <div className="repair-overview-groups">
-            <OverviewGroup title="Pricing" icon={CircleDollarSign}>
-              <OverviewFields fields={pricingFields} />
-            </OverviewGroup>
-
-            <OverviewGroup title="Tracking Code" icon={Mail}>
-              {repair.trackingCode?.trim() ? (
-                <RepairTrackingCode
-                  key={`${repair.id}:${repair.trackingCode}`}
-                  code={repair.trackingCode}
-                  repairId={repair.id}
-                  customer={customer}
-                  canResend={coordinationRoles.some((role) => ["ADMIN", "FRONT_DESK"].includes(role))}
-                />
-              ) : <p>Not available</p>}
-            </OverviewGroup>
-
-            <OverviewGroup title="Repair Activity" icon={Clock}>
-              <OverviewFields fields={activityFields} />
-            </OverviewGroup>
+        <div className="repair-overview-details">
+          <div className="repair-overview-intake">
+            <h4>Intake Details</h4>
+            <OverviewFields fields={intakeFields} />
           </div>
+
+          <div>
+            <h4>Pricing</h4>
+            <OverviewFields fields={pricingFields} />
+          </div>
+
+          <div className="repair-overview-tracking">
+            <h4>Tracking Code</h4>
+            {repair.trackingCode?.trim() ? (
+              <RepairTrackingCode
+                key={`${repair.id}:${repair.trackingCode}`}
+                code={repair.trackingCode}
+                repairId={repair.id}
+                customer={customer}
+                canResend={coordinationRoles.some((role) => ["ADMIN", "FRONT_DESK"].includes(role))}
+              />
+            ) : <p>Not available</p>}
+          </div>
+        </div>
+
+        <div className="repair-overview-activity">
+          <h4>Repair Activity</h4>
+          <OverviewFields fields={activityFields} />
         </div>
       </section>
 
@@ -320,18 +328,6 @@ function RepairOverview({
         </ExitPresence>
       </section>
     </>
-  );
-}
-
-function OverviewGroup({ title, icon: Icon, children }) {
-  return (
-    <div className="repair-overview-group">
-      <h4>
-        <Icon size={16} />
-        {title}
-      </h4>
-      {children}
-    </div>
   );
 }
 

@@ -587,16 +587,13 @@
   position: relative;
 }
 
-.repair-overview-layout {
+.repair-overview-details {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  align-items: start;
-  gap: 20px clamp(24px, 3vw, 48px);
+  gap: var(--workspace-card-gap);
+  margin-block: var(--workspace-card-gap);
 }
 
-.repair-overview-groups {
-  display: grid;
-  gap: 18px;
+.repair-overview-details > div {
   min-width: 0;
 }
 
@@ -605,16 +602,33 @@
   font-size: 1rem;
 }
 
-.repair-overview-group h4 {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  margin: 0 0 8px;
+.repair-overview h4 {
+  margin: 0 0 10px;
   font-size: 0.875rem;
 }
 
-.repair-overview-group h4 .ui-icon {
+.repair-overview-problem {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--surface-muted);
+}
+
+.repair-overview-problem h4 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 6px;
   color: var(--ui-blue);
+}
+
+.repair-overview-problem p {
+  max-width: 75ch;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .repair-overview-fields {
@@ -624,7 +638,7 @@
   margin: 0;
 }
 
-.repair-overview-layout > .repair-overview-fields > :is(:first-child, :last-child) {
+.repair-overview-intake .repair-overview-fields > :last-child {
   grid-column: 1 / -1;
 }
 
@@ -643,6 +657,20 @@
   overflow-wrap: anywhere;
 }
 
+.repair-overview-activity {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--surface-muted);
+}
+
+.repair-overview-activity h4 {
+  color: var(--text-secondary);
+}
+
+.repair-overview-activity dd {
+  font-weight: 500;
+}
+
 .repair-category-header {
   align-items: flex-start;
   flex-wrap: wrap;
@@ -657,16 +685,57 @@
   overflow-wrap: anywhere;
 }
 
-.repair-overview .tracking-code-row .tracking-code-value {
+.repair-overview-tracking .tracking-code-row {
+  align-items: center;
+}
+
+.repair-overview-tracking .tracking-code-row .tracking-code-value {
   flex: 0 1 auto;
   width: auto;
-  align-self: center;
+  max-width: calc(100% - 52px);
   font-weight: 700;
 }
 
-@media (max-width: 760px) {
-  .repair-overview-layout {
-    grid-template-columns: minmax(0, 1fr);
+.repair-overview-tracking .tracking-copy-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+
+.repair-overview-tracking .tracking-email-control {
+  flex-basis: 100%;
+}
+
+.repair-overview-tracking p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 760px) {
+  .repair-overview-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .repair-overview-activity .repair-overview-fields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 760px) and (max-width: 1119px) {
+  .repair-overview-tracking {
+    grid-column: 1 / -1;
+  }
+
+  .repair-overview-tracking .tracking-email-control {
+    flex-basis: auto;
+  }
+}
+
+@media (min-width: 1120px) {
+  .repair-overview-details {
+    grid-template-columns: minmax(0, 1.25fr) repeat(2, minmax(0, 1fr));
   }
 }
 
