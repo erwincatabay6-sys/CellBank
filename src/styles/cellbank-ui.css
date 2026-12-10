@@ -463,7 +463,10 @@
   }
 
   :is(.login-brand-panel, .login-form-panel)::before { animation-delay: var(--login-intro-duration); }
-  :is(.login-brand-panel, .login-form-panel)::after { animation-delay: calc(var(--login-intro-duration) + 230ms); }
+  :is(.login-brand-panel, .login-form-panel)::after {
+    animation-delay: calc(var(--login-intro-duration) + 230ms);
+    animation-direction: reverse;
+  }
   .login-input-shell:focus-within::after {
     offset-path: inset(1px round 11px);
     animation-duration: 650ms;

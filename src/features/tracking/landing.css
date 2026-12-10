@@ -117,6 +117,7 @@
 }
 
 .landing-track-link {
+  position: relative;
   width: fit-content;
   max-width: 100%;
   min-height: 54px;
@@ -127,6 +128,46 @@
   font-size: 1.0625rem;
   font-weight: 700;
   text-decoration: none;
+}
+
+.landing-track-link::before,
+.landing-track-link::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: #a4e4ff;
+  box-shadow: 0 0 6px 1px #62c8ff;
+}
+
+.landing-track-link::before { inset: 0 auto auto 22%; }
+.landing-track-link::after { inset: auto 22% 0 auto; }
+
+@keyframes landing-track-orbit {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (offset-path: inset(2px round 10px)) {
+    .landing-track-link { --landing-track-lap: 5.2s; }
+
+    .landing-track-link::before,
+    .landing-track-link::after {
+      inset: 0 auto auto 0;
+      animation: landing-track-orbit var(--landing-track-lap) linear infinite;
+    }
+
+    .landing-track-link::before { offset-path: inset(2px round 10px); }
+
+    .landing-track-link::after {
+      offset-path: inset(-2px round 14px);
+      animation-delay: calc(var(--landing-track-lap) / -2);
+      animation-direction: reverse;
+    }
+  }
 }
 
 .landing-hero-media {
@@ -288,6 +329,7 @@
 
     .landing-hero-media::after {
       animation-delay: 510ms;
+      animation-direction: reverse;
     }
   }
 }
