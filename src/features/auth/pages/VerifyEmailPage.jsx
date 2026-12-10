@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { MailCheck } from "lucide-react";
+import { MailCheck } from "../../../components/UiIcons.jsx";
 import { useFeedback } from "../../feedback/FeedbackProvider.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import PendingAction from "../../../components/PendingAction.jsx";

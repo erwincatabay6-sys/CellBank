@@ -11,6 +11,9 @@ import { ThemeProvider } from "./features/theme/ThemeContext.jsx";
 import "./styles/global.css";
 import "./styles/layout.css";
 import "./styles/interactions.css";
+import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/plus-jakarta-sans";
+import "./styles/cellbank-ui.css";
 
 createRoot(document.getElementById("root")).render(
     <StrictMode>

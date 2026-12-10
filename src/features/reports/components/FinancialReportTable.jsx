@@ -1,4 +1,4 @@
-import { CircleHelp, CircleDollarSign, Clock, CircleCheck } from "lucide-react";
+import { CircleHelp, CircleDollarSign, Clock, CircleCheck } from "../../../components/UiIcons.jsx";
 
 const paymentIcons = { "Price Not Agreed": CircleHelp, "Unpaid": CircleDollarSign, "Partially Paid": Clock, "Paid": CircleCheck };
 

@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { X } from "lucide-react";
+import { X } from "../../../components/UiIcons.jsx";
 
 import { formatRepairProfit } from "../../../utils/repairProfit.js";
 import ReportColumnChart from "./ReportColumnChart.jsx";

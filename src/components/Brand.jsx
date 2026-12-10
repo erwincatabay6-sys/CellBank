@@ -1,6 +1,12 @@
 import { RadioTower } from "lucide-react";
 
-function Brand({ nameAs: Name = "h1" }) {
+import ShopWordmark from "./ShopWordmark.jsx";
+
+function Brand({ nameAs: Name = "h1", legacy = false }) {
+  if (!legacy) {
+    return <div className="header-brand shop-header-brand"><ShopWordmark /></div>;
+  }
+
   return (
     <div className="header-brand">
       <RadioTower

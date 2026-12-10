@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { Printer, X } from "lucide-react";
+import { Printer, X } from "../../../components/UiIcons.jsx";
 
 import IntakeReceipt from "./IntakeReceipt.jsx";
 import "./intakeReceipt.css";

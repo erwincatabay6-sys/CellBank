@@ -4,7 +4,7 @@ import FieldFeedback from "../../../components/FieldFeedback.jsx";
 import useFeedbackState from "../../../hooks/useFeedbackState.js";
 import FeedbackNotice from "../../../components/FeedbackNotice.jsx";
 
-import { Plus } from "lucide-react";
+import { Plus } from "../../../components/UiIcons.jsx";
 
 import { hasAccess } from "../../../config/accessControl.js";
 import PendingAction from "../../../components/PendingAction.jsx";
@@ -316,7 +316,7 @@ function RepairPayments({
       </div>
 
       {formOpen && canRecordPayments && (
-        <form className="payment-form interaction-enter" onSubmit={handleSubmit}>
+        <form className="payment-form interaction-enter" noValidate onSubmit={handleSubmit}>
           <div className="repair-form-group">
             <label htmlFor="payment-amount">Amount</label>
 

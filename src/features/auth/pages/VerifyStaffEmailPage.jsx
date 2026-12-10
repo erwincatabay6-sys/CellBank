@@ -1,6 +1,6 @@
 import PendingAction from "../../../components/PendingAction.jsx";
 import { useEffect, useRef, useState } from "react";
-import { Mail } from "lucide-react";
+import { Mail } from "../../../components/UiIcons.jsx";
 import { getEmailVerificationStatus, sendEmailVerification } from "../../../api/authApi.js";
 import useCountdown from "../../../hooks/useCountdown.js";
 import { useAuth } from "../context/AuthContext.jsx";

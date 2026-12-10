@@ -201,8 +201,8 @@
   color: var(--primary-dark);
 }
 
-.nav-item svg,
-.logout-button svg {
+.nav-item :is(svg, .ui-icon),
+.logout-button :is(svg, .ui-icon) {
   flex-shrink: 0;
 }
 
@@ -870,7 +870,7 @@
   min-width: 0;
 }
 
-.status-badge svg {
+.status-badge :is(svg, .ui-icon) {
   flex-shrink: 0;
 }
 
@@ -963,7 +963,7 @@
   outline-offset: 2px;
 }
 
-:is(.customer-search, .technician-search, .report-search, .administration-search) svg {
+:is(.customer-search, .technician-search, .report-search, .administration-search) :is(svg, .ui-icon) {
   flex-shrink: 0;
   color: var(--text-secondary);
 }

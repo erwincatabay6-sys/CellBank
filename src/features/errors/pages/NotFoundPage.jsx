@@ -1,4 +1,4 @@
-import { ArrowLeft, Home } from "lucide-react";
+import { ArrowLeft, Home } from "../../../components/UiIcons.jsx";
 
 import { useNavigate } from "react-router-dom";
 

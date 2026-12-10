@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Plus, Search } from "lucide-react";
+import { Plus, Search } from "../../../components/UiIcons.jsx";
 import { useNavigate } from "react-router-dom";
 
 import useFeedbackState from "../../../hooks/useFeedbackState.js";

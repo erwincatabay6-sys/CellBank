@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CircleCheck, CircleAlert, TriangleAlert, Info, X } from "lucide-react";
+import { CircleCheck, CircleAlert, TriangleAlert, Info, X } from "../components/UiIcons.jsx";
 
 import "./FeedbackNotice.css";
 

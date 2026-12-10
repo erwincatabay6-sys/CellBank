@@ -6,7 +6,7 @@ import FeedbackNotice from "../../../components/FeedbackNotice.jsx";
 
 import { resetPassword } from "../../../api/authApi.js";
 
-import { Eye, EyeOff, KeyRound } from "lucide-react";
+import { Eye, EyeOff, KeyRound } from "../../../components/UiIcons.jsx";
 
 import { Link, useLocation, useNavigate } from "react-router-dom";
 

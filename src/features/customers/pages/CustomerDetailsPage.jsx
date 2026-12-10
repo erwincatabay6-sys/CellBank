@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "../../../components/UiIcons.jsx";
 
 import useFeedbackState from "../../../hooks/useFeedbackState.js";
 import { hasRole } from "../../../config/accessControl.js";

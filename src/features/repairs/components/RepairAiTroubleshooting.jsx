@@ -13,7 +13,7 @@ import {
   ImagePlus,
   X,
   PackageSearch,
-} from "lucide-react";
+} from "../../../components/UiIcons.jsx";
 
 import {
   getRepairAiMessages,

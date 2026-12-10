@@ -1,6 +1,6 @@
 import PendingAction from "../../../components/PendingAction.jsx";
 import { useEffect, useRef, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 
 import useFeedbackState from "../../../hooks/useFeedbackState.js";
 import FeedbackNotice from "../../../components/FeedbackNotice.jsx";
@@ -74,6 +74,8 @@ function RepairWorkspacePage() {
 }
 
 function RepairWorkspace({ repairId, user }) {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const assistantRequested = searchParams.get("view") === "assistant";
   const canView = hasAccess(user?.roles, "repairs");
   const canAssign = hasAccess(user?.roles, "assignTechnician");
 
@@ -322,6 +324,16 @@ function RepairWorkspace({ repairId, user }) {
       setAiStatusDraft("");
     }
   }, [canFindings, activeTab]);
+
+  useEffect(() => {
+    if (!assistantRequested || !canFindings || !hasAccess(effectiveRoles, "aiTroubleshooting")) return;
+    setActiveTab("ai");
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current);
+      next.delete("view");
+      return next;
+    }, { replace: true });
+  }, [assistantRequested, canFindings, effectiveRoles, setSearchParams]);
 
   const visibleTabs = workspaceTabs.filter(
     (tab) => !tab.permission || hasAccess(effectiveRoles, tab.permission),
@@ -1390,6 +1402,12 @@ function RepairWorkspace({ repairId, user }) {
                 </div>
               </form>
             </section>
+          )}
+
+          {assistantRequested && !canFindings && (
+            <p className="workspace-section-description" role="status">
+              AI Troubleshooting is available only with technical access to this repair.
+            </p>
           )}
 
           <nav

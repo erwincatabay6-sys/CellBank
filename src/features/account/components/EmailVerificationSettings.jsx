@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { MailCheck } from "lucide-react";
+import { MailCheck } from "../../../components/UiIcons.jsx";
 
 import {
   confirmPendingEmailChange,

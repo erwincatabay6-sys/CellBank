@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { X } from "lucide-react";
+import { X } from "../../../components/UiIcons.jsx";
 
 import useFeedbackState from "../../../hooks/useFeedbackState.js";
 import FeedbackNotice from "../../../components/FeedbackNotice.jsx";
@@ -110,7 +110,9 @@ function DeviceRegistrationModal({
     setFieldErrors(errors);
     setErrorMessage("");
 
-    if (Object.keys(errors).length > 0) {
+    const firstInvalid = Object.keys(errors)[0];
+    if (firstInvalid) {
+      event.currentTarget.elements.namedItem(firstInvalid)?.focus();
       return;
     }
 
@@ -199,6 +201,7 @@ function DeviceRegistrationModal({
 
         <form
           className="device-registration-form"
+          noValidate
           onSubmit={handleSubmit}
           aria-busy={saving}
         >

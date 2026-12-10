@@ -44,7 +44,7 @@
   min-width: 0;
 }
 
-.customer-detail-contact svg {
+.customer-detail-contact :is(svg, .ui-icon) {
   vertical-align: text-bottom;
 }
 
@@ -105,7 +105,7 @@
   max-width: 590px;
 }
 
-.customer-detail-device-toolbar .customer-search > svg {
+.customer-detail-device-toolbar .customer-search > :is(svg, .ui-icon) {
   flex-shrink: 0;
 }
 
@@ -144,7 +144,7 @@
   max-width: 100%;
 }
 
-.customer-detail-device-link svg {
+.customer-detail-device-link :is(svg, .ui-icon) {
   flex-shrink: 0;
 }
 

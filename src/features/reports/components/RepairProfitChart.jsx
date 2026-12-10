@@ -1,8 +1,9 @@
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "../../../components/UiIcons.jsx";
 
-import { formatRepairProfit, missingPriceNote } from "../../../utils/repairProfit.js";
+import { missingPriceNote } from "../../../utils/repairProfit.js";
 import { buildDailyProfitChart, formatReportDate } from "../utils/dailyRepairProfit.js";
 import ReportColumnChart from "./ReportColumnChart.jsx";
+import AnimatedProfit from "./AnimatedProfit.jsx";
 
 export default function RepairProfitChart({
   summary, daysByDate, date, startDate, endDate, onSelectDate,
@@ -23,7 +24,7 @@ export default function RepairProfitChart({
           )}
         </div>
         <div className="repair-profit-period">
-          <p>Period Total <strong>{formatRepairProfit(total)}</strong></p>
+          <p>Period Total <AnimatedProfit value={total} /></p>
           {note && <p>{note}</p>}
         </div>
       </div>

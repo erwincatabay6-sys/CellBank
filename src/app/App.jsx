@@ -1,4 +1,4 @@
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 
 import StaffLayout from "../layouts/StaffLayout.jsx";
 
@@ -58,6 +58,7 @@ import { useAuth } from "../features/auth/context/AuthContext.jsx";
 
 function App() {
   const { user } = useAuth();
+  const { pathname } = useLocation();
 
   const currentRoles = user?.roles ?? [];
   const currentUserName = user?.name ?? "";
@@ -79,7 +80,7 @@ function App() {
     );
   }
 
-  return (
+  const routes = (
     <Routes>
       {/* =================================================
                 PUBLIC ROUTES
@@ -110,7 +111,7 @@ function App() {
       <Route
         path="/login"
         element={
-          <PublicLayout>
+          <PublicLayout login>
             <LoginPage />
           </PublicLayout>
         }
@@ -315,6 +316,7 @@ function App() {
       />
     </Routes>
   );
+  return pathname === "/" ? routes : <div className="cellbank-ui">{routes}</div>;
 }
 
 export default App;

@@ -1,6 +1,6 @@
 import PendingAction from "../../../components/PendingAction.jsx";
 import { useEffect, useState } from "react";
-import { Mail } from "lucide-react";
+import { Mail } from "../../../components/UiIcons.jsx";
 import { Link } from "react-router-dom";
 import { apiRequest } from "../../../api/http.js";
 import { useFeedback } from "../../feedback/FeedbackProvider.jsx";

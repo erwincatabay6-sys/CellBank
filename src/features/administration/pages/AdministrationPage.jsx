@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Plus, Search } from "lucide-react";
+import { Plus, Search } from "../../../components/UiIcons.jsx";
 import { LoadingStatus } from "../../../components/PendingAction.jsx";
 
 import { useFeedback } from "../../feedback/FeedbackProvider.jsx";

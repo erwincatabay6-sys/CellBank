@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
-import { X } from "lucide-react";
+import { X } from "../components/UiIcons.jsx";
 
 import Brand from "./Brand.jsx";
 import Sidebar from "./Sidebar.jsx";

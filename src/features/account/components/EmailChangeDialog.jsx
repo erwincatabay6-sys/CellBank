@@ -1,7 +1,7 @@
 import PendingAction from "../../../components/PendingAction.jsx";
 import { useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Mail, X } from "lucide-react";
+import { Mail, X } from "../../../components/UiIcons.jsx";
 
 import useCountdown from "../../../hooks/useCountdown.js";
 import "../../auth/emailChallenge.css";

@@ -1,9 +1,10 @@
 import PendingAction from "../../../components/PendingAction.jsx";
 import { useState } from "react";
 
+import FieldFeedback from "../../../components/FieldFeedback.jsx";
 import FeedbackNotice from "../../../components/FeedbackNotice.jsx";
 
-import { X, Eye, EyeOff } from "lucide-react";
+import { X, Eye, EyeOff } from "../../../components/UiIcons.jsx";
 
 function StaffAccountModal({
   feedbackVersion,
@@ -33,6 +34,7 @@ function StaffAccountModal({
 
   const [password, setPassword] = useState("");
 
+  const [validation, setValidation] = useState(null);
   const [cancellingEmail, setCancellingEmail] = useState(false);
   const [confirmingCancellation, setConfirmingCancellation] = useState(false);
 
@@ -70,6 +72,18 @@ function StaffAccountModal({
     if (saving) {
       return;
     }
+
+    const firstInvalid = [...event.currentTarget.elements].find((field) =>
+      field.required && (!field.value.trim() || !field.validity.valid));
+    if (firstInvalid) {
+      setValidation({
+        id: firstInvalid.id,
+        message: firstInvalid.validity.typeMismatch ? "Enter a valid email address." : firstInvalid.placeholder + ".",
+      });
+      firstInvalid.focus();
+      return;
+    }
+    setValidation(null);
 
     const userData = {
       name: name.trim(),
@@ -120,13 +134,18 @@ function StaffAccountModal({
         {/* =========================
                     STAFF FORM
                 ========================== */}
-        <form className="device-registration-form" onSubmit={handleSubmit}>
+        <form className="device-registration-form" noValidate onSubmit={handleSubmit}
+          onChange={(event) => {
+            if (event.target.id === validation?.id) setValidation(null);
+          }}>
           <div className="modal-form-grid">
             {/* FULL NAME */}
             <div className="repair-form-group">
               <label htmlFor="staff-name">Full Name</label>
 
               <input
+                aria-invalid={validation?.id === "staff-name"}
+                aria-describedby={validation?.id === "staff-name" ? "staff-name-feedback" : undefined}
                 id="staff-name"
                 type="text"
                 disabled={saving}
@@ -135,6 +154,7 @@ function StaffAccountModal({
                 placeholder="Enter staff name"
                 required
               />
+              <FieldFeedback id="staff-name" field={validation?.id} message={validation?.message} />
             </div>
 
             {/* USERNAME */}
@@ -142,6 +162,8 @@ function StaffAccountModal({
               <label htmlFor="staff-username">Username</label>
 
               <input
+                aria-invalid={validation?.id === "staff-username"}
+                aria-describedby={validation?.id === "staff-username" ? "staff-username-feedback" : undefined}
                 id="staff-username"
                 type="text"
                 disabled={saving}
@@ -150,6 +172,7 @@ function StaffAccountModal({
                 placeholder="Enter username"
                 required
               />
+              <FieldFeedback id="staff-username" field={validation?.id} message={validation?.message} />
             </div>
           </div>
 
@@ -158,6 +181,8 @@ function StaffAccountModal({
             <label htmlFor="staff-email">Email Address</label>
 
             <input
+              aria-invalid={validation?.id === "staff-email"}
+              aria-describedby={validation?.id === "staff-email" ? "staff-email-feedback" : undefined}
               id="staff-email"
               type="email"
               disabled={saving}
@@ -166,7 +191,40 @@ function StaffAccountModal({
               placeholder="Enter staff email"
               required
             />
+            <FieldFeedback id="staff-email" field={validation?.id} message={validation?.message} />
           </div>
+
+          {onCancelPendingEmailChange && (
+            <div className="repair-form-group staff-email-change-actions">
+              <small>
+                Changing a verified address proposes a replacement. The active email stays in use until staff confirm it.
+              </small>
+              {confirmingCancellation ? (
+                <div className="staff-email-cancellation interaction-enter">
+                  <p>Cancel the pending replacement, if any? The active email will stay in use.</p>
+                  <div className="modal-actions">
+                    <button type="button" className="secondary-repair-button" disabled={saving}
+                      onClick={() => setConfirmingCancellation(false)}>Keep proposal</button>
+                    <button type="button" className="secondary-repair-button" disabled={saving}
+                      onClick={async () => {
+                        setCancellingEmail(true);
+                        try {
+                          await onCancelPendingEmailChange();
+                          setConfirmingCancellation(false);
+                        } finally {
+                          setCancellingEmail(false);
+                        }
+                      }}>
+                      <PendingAction pending={cancellingEmail} label="Cancel pending email change" pendingLabel="Cancelling email change" />
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <button type="button" className="secondary-repair-button" disabled={saving}
+                  onClick={() => setConfirmingCancellation(true)}>Cancel email change</button>
+              )}
+            </div>
+          )}
 
           {/* INITIAL PASSWORD */}
 
@@ -176,6 +234,8 @@ function StaffAccountModal({
 
               <div className="staff-password-input">
                 <input
+                  aria-invalid={validation?.id === "staff-password"}
+                  aria-describedby={validation?.id === "staff-password" ? "staff-password-feedback" : undefined}
                   id="staff-password"
                   type={showPassword ? "text" : "password"}
                   value={password}
@@ -197,6 +257,7 @@ function StaffAccountModal({
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
+              <FieldFeedback id="staff-password" field={validation?.id} message={validation?.message} />
             </div>
           )}
 
@@ -253,37 +314,6 @@ function StaffAccountModal({
           {/* =========================
                         ACTIONS
                     ========================== */}
-          {onCancelPendingEmailChange && (
-            <div className="repair-form-group staff-email-change-actions">
-              <small>
-                Changing a verified address proposes a replacement. The active email stays in use until staff confirm it.
-              </small>
-              {confirmingCancellation ? (
-                <div className="staff-email-cancellation interaction-enter">
-                  <p>Cancel the pending replacement, if any? The active email will stay in use.</p>
-                  <div className="modal-actions">
-                    <button type="button" className="secondary-repair-button" disabled={saving}
-                      onClick={() => setConfirmingCancellation(false)}>Keep proposal</button>
-                    <button type="button" className="secondary-repair-button" disabled={saving}
-                      onClick={async () => {
-                        setCancellingEmail(true);
-                        try {
-                          await onCancelPendingEmailChange();
-                          setConfirmingCancellation(false);
-                        } finally {
-                          setCancellingEmail(false);
-                        }
-                      }}>
-                      <PendingAction pending={cancellingEmail} label="Cancel pending email change" pendingLabel="Cancelling email change" />
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <button type="button" className="secondary-repair-button" disabled={saving}
-                  onClick={() => setConfirmingCancellation(true)}>Cancel any pending email change</button>
-              )}
-            </div>
-          )}
 
           <div className="modal-actions">
             <button

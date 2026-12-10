@@ -318,9 +318,9 @@
   background-color: var(--button-primary-hover);
 }
 
-.secondary-repair-button svg,
-.create-repair-button svg,
-.new-repair-button svg {
+.secondary-repair-button :is(svg, .ui-icon),
+.create-repair-button :is(svg, .ui-icon),
+.new-repair-button :is(svg, .ui-icon) {
   flex-shrink: 0;
 }
 
@@ -1107,9 +1107,9 @@
   font-weight: 600;
 }
 
-.ai-finding-button svg,
-.ai-status-button svg,
-.ai-part-button svg {
+.ai-finding-button :is(svg, .ui-icon),
+.ai-status-button :is(svg, .ui-icon),
+.ai-part-button :is(svg, .ui-icon) {
   flex-shrink: 0;
 }
 
@@ -1488,7 +1488,7 @@
   color: var(--text-secondary);
 }
 
-.ai-advisory-note svg {
+.ai-advisory-note :is(svg, .ui-icon) {
   flex-shrink: 0;
 
   margin-top: 1px;

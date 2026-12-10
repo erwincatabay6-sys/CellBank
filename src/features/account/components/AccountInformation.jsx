@@ -1,4 +1,4 @@
-import { Activity, Mail, Shield, UserRound } from "lucide-react";
+import { Activity, Mail, Shield, UserRound } from "../../../components/UiIcons.jsx";
 
 const roleLabels = {
   ADMIN: "Administrator",

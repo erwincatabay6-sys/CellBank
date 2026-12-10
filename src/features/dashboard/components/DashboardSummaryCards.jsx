@@ -1,4 +1,4 @@
-import { ClipboardList, Wrench, CircleCheck, CheckCheck } from "lucide-react";
+import { ClipboardList, Wrench, CircleCheck, CheckCheck } from "../../../components/UiIcons.jsx";
 
 function DashboardSummaryCards({
   totalRepairs,

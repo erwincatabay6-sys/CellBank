@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Plus } from "lucide-react";
+import { Plus } from "../../../components/UiIcons.jsx";
 import FieldFeedback from "../../../components/FieldFeedback.jsx";
 import PendingAction from "../../../components/PendingAction.jsx";
 
@@ -261,7 +261,7 @@ function RepairFindings({
       {formOpen && canRecord && (
         <form
           className="finding-form interaction-enter"
-          onSubmit={handleSubmit}
+          noValidate onSubmit={handleSubmit}
           aria-busy={saving}
         >
           <div className="repair-form-group">

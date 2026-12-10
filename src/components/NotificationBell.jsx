@@ -1,6 +1,6 @@
 import  { LoadingStatus } from "./PendingAction.jsx";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Bell, CheckCheck } from "lucide-react";
+import { Bell, CheckCheck } from "../components/UiIcons.jsx";
 import { useNavigate } from "react-router-dom";
 
 import useFeedbackState from "../hooks/useFeedbackState.js";

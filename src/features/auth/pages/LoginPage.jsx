@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Eye, EyeOff, LogIn } from "lucide-react";
+import { Eye, EyeOff, LogIn } from "../../../components/UiIcons.jsx";
+import ShopWordmark from "../../../components/ShopWordmark.jsx";
 import FieldFeedback from "../../../components/FieldFeedback.jsx";
 import { RequestError } from "../../../api/http.js";
 import PendingAction from "../../../components/PendingAction.jsx";
@@ -45,9 +46,9 @@ function LoginPage() {
     setErrorMessage("");
 
     if (!identifier.trim() || !password) {
-      setErrorMessage("Please enter your username or email and password.", {
-        field: !identifier.trim() ? "login-identifier" : "login-password",
-      });
+      const missingIdentifier = !identifier.trim();
+      const field = missingIdentifier ? "login-identifier" : "login-password";
+      setErrorMessage(missingIdentifier ? "Enter your username or email." : "Enter your password.", { field });
       return;
     }
 
@@ -92,118 +93,123 @@ function LoginPage() {
   }
 
   return (
-    <section className="public-card">
-      {/* =========================
-                  HEADER
-          ========================= */}
-      <div className="public-card-header">
-        <h2>Staff Login</h2>
+    <div className="login-panels">
+      <div className="login-brand-panel"><ShopWordmark /></div>
+      <section className="public-card login-form-panel">
+        {/* =========================
+                    HEADER
+            ========================= */}
+        <div className="public-card-header">
+          <h2>Staff Login</h2>
 
-        <p>Sign in to access the Cellbank management system.</p>
-      </div>
-
-      {/* =========================
-                LOGIN FORM
-          ========================= */}
-      <form className="public-form" onSubmit={handleSubmit}>
-        {/* USERNAME OR EMAIL */}
-        <div className="form-group">
-          <label htmlFor="login-identifier">Username or Email</label>
-
-          <input
-            type="text"
-            aria-invalid={errorMessageField === "login-identifier"}
-            aria-describedby={
-              errorMessageField === "login-identifier"
-                ? "login-identifier-feedback"
-                : undefined
-            }
-            id="login-identifier"
-            name="identifier"
-            value={identifier}
-            onChange={(event) => setIdentifier(event.target.value)}
-            placeholder="Enter username or email"
-            autoComplete="username"
-            disabled={submitting}
-          />
-          <FieldFeedback
-            id="login-identifier"
-            field={errorMessageField}
-            message={errorMessage}
-          />
+          <p>Sign in to access the Cellbank management system.</p>
         </div>
 
-        {/* PASSWORD */}
-        <div className="form-group">
-          <label htmlFor="login-password">Password</label>
+        {/* =========================
+                  LOGIN FORM
+            ========================= */}
+        <form className="public-form" onSubmit={handleSubmit}>
+          {/* USERNAME OR EMAIL */}
+          <div className="form-group">
+            <label htmlFor="login-identifier">Username or Email</label>
 
-          <div className="login-password-input">
-            <input
-              type={showPassword ? "text" : "password"}
-              aria-invalid={errorMessageField === "login-password"}
-              aria-describedby={
-                errorMessageField === "login-password"
-                  ? "login-password-feedback"
-                  : undefined
-              }
-              id="login-password"
-              name="password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              placeholder="Enter password"
-              autoComplete="current-password"
-              disabled={submitting}
+            <div className="login-input-shell">
+              <input
+                type="text"
+                aria-invalid={errorMessageField === "login-identifier"}
+                aria-describedby={
+                  errorMessageField === "login-identifier"
+                    ? "login-identifier-feedback"
+                    : undefined
+                }
+                id="login-identifier"
+                name="identifier"
+                value={identifier}
+                onChange={(event) => setIdentifier(event.target.value)}
+                placeholder="Enter username or email"
+                autoComplete="username"
+                disabled={submitting}
+              />
+            </div>
+            <FieldFeedback
+              id="login-identifier"
+              field={errorMessageField}
+              message={errorMessage}
             />
-
-            <button
-              type="button"
-              className="password-toggle"
-              aria-label={showPassword ? "Hide password" : "Show password"}
-              onClick={() => setShowPassword((previous) => !previous)}
-              disabled={submitting}
-            >
-              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-            </button>
           </div>
-          <FieldFeedback
-            id="login-password"
-            field={errorMessageField}
-            message={errorMessage}
-          />
-        </div>
 
-        {/* RECOVERY LINK */}
-        <div className="login-recovery-link">
-          <Link to="/forgot-password">Forgot password or username?</Link>
-        </div>
+          {/* PASSWORD */}
+          <div className="form-group">
+            <label htmlFor="login-password">Password</label>
 
-        {/* LOGIN ERROR */}
-        {((errorMessage && errorMessageInline && !errorMessageField) || (!errorMessage && sessionMessage)) && (
-          <FeedbackNotice
-            title={errorMessage ? "Unable to sign in" : "Sign in again"}
-            variant={errorMessage ? "error" : "info"}
-            className="public-form-error"
-            resetKey={[errorMessage, sessionMessage, errorMessageVersion]}
+            <div className="login-password-input login-input-shell">
+              <input
+                type={showPassword ? "text" : "password"}
+                aria-invalid={errorMessageField === "login-password"}
+                aria-describedby={
+                  errorMessageField === "login-password"
+                    ? "login-password-feedback"
+                    : undefined
+                }
+                id="login-password"
+                name="password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                placeholder="Enter password"
+                autoComplete="current-password"
+                disabled={submitting}
+              />
+
+              <button
+                type="button"
+                className="password-toggle"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                onClick={() => setShowPassword((previous) => !previous)}
+                disabled={submitting}
+              >
+                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </div>
+            <FieldFeedback
+              id="login-password"
+              field={errorMessageField}
+              message={errorMessage}
+            />
+          </div>
+
+          {/* RECOVERY LINK */}
+          <div className="login-recovery-link">
+            <Link to="/forgot-password">Forgot password or username?</Link>
+          </div>
+
+          {/* LOGIN ERROR */}
+          {((errorMessage && errorMessageInline && !errorMessageField) || (!errorMessage && sessionMessage)) && (
+            <FeedbackNotice
+              title={errorMessage ? "Unable to sign in" : "Sign in again"}
+              variant={errorMessage ? "error" : "info"}
+              className="public-form-error"
+              resetKey={[errorMessage, sessionMessage, errorMessageVersion]}
+            >
+              {errorMessage ||
+                (sessionMessage ===
+                "Your password was changed successfully. Please sign in again."
+                  ? "Please sign in again to continue."
+                  : sessionMessage)}
+            </FeedbackNotice>
+          )}
+
+          {/* LOGIN ACTION */}
+          <button
+            className="primary-action"
+            type="submit"
+            disabled={submitting || loading}
+            aria-busy={submitting}
           >
-            {errorMessage ||
-              (sessionMessage ===
-              "Your password was changed successfully. Please sign in again."
-                ? "Please sign in again to continue."
-                : sessionMessage)}
-          </FeedbackNotice>
-        )}
-
-        {/* LOGIN ACTION */}
-        <button
-          className="primary-action"
-          type="submit"
-          disabled={submitting || loading}
-          aria-busy={submitting}
-        >
-          <PendingAction pending={submitting} label="Login" pendingLabel="Signing in" icon={<LogIn size={20} aria-hidden="true" />} />
-        </button>
-      </form>
-    </section>
+            <PendingAction pending={submitting} label="Login" pendingLabel="Signing in" icon={<LogIn size={20} aria-hidden="true" />} />
+          </button>
+        </form>
+      </section>
+    </div>
   );
 }
 

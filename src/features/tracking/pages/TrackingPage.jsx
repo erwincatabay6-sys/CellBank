@@ -1,6 +1,6 @@
 import PendingAction from "../../../components/PendingAction.jsx";
 import { useEffect, useRef, useState } from "react";
-import { Search, RotateCcw } from "lucide-react";
+import { Search, RotateCcw } from "../../../components/UiIcons.jsx";
 
 import { useSearchParams } from "react-router-dom";
 import { normalizeTrackingCode } from "../repairCode.js";

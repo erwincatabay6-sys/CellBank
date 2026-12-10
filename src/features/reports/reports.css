@@ -254,7 +254,7 @@
   border-radius: 8px;
 }
 
-.report-date-field svg {
+.report-date-field :is(svg, .ui-icon) {
   flex: 0 0 auto;
 
   color: var(--text-secondary);
@@ -554,50 +554,6 @@
   overflow-x: auto;
 }
 
-.report-line-chart {
-  display: block;
-
-  max-width: none;
-  height: auto;
-}
-
-.report-chart-grid-line {
-  stroke: var(--border);
-  stroke-width: 1;
-}
-
-.report-chart-axis-line {
-  stroke: var(--chart-axis);
-  stroke-width: 1.2;
-}
-
-.report-chart-line {
-  stroke: var(--primary);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.report-chart-point {
-  fill: var(--surface);
-  stroke: var(--primary);
-  stroke-width: 3;
-}
-
-.report-chart-axis-label,
-.report-chart-x-label {
-  fill: var(--text-secondary);
-
-  font-size: 12px;
-}
-
-.report-chart-point-value {
-  fill: var(--text-primary);
-
-  font-size: 12px;
-  font-weight: 700;
-}
-
 .report-chart-empty {
   min-height: 220px;
 
@@ -660,7 +616,7 @@
 }
 
 .financial-status { align-items: center; gap: 5px; }
-.financial-status svg { flex-shrink: 0; }
+.financial-status :is(svg, .ui-icon) { flex-shrink: 0; }
 
 
 /* Reports overview and details */
@@ -812,7 +768,7 @@
     padding-inline: 8px;
   }
 
-  .report-date-field > div > svg {
+  .report-date-field > div > :is(svg, .ui-icon) {
     display: none;
   }
 
@@ -856,7 +812,7 @@
     display: block;
   }
 
-  .reports-page :is(.report-line-chart, .report-column-chart) {
+  .reports-page .report-plot {
     max-width: 100%;
   }
 }

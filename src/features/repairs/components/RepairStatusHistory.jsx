@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Ellipsis } from "lucide-react";
+import { Ellipsis } from "../../../components/UiIcons.jsx";
 import StatusUpdateDetails from "./StatusUpdateDetails.jsx";
 
 import useFeedbackState from "../../../hooks/useFeedbackState.js";

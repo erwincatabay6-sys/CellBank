@@ -151,29 +151,29 @@
   white-space: normal;
 }
 
-.dashboard-attention-copy .status-badge svg {
+.dashboard-attention-copy .status-badge :is(svg, .ui-icon) {
   width: 22px;
   height: 22px;
   color: var(--status-neutral-text);
 }
 
-.dashboard-attention-copy .status-awaiting-approval svg {
+.dashboard-attention-copy .status-awaiting-approval :is(svg, .ui-icon) {
   color: var(--status-approval-text);
 }
 
-.dashboard-attention-copy .status-in-progress svg {
+.dashboard-attention-copy .status-in-progress :is(svg, .ui-icon) {
   color: var(--status-info-text);
 }
 
-.dashboard-attention-copy .status-cancelled svg {
+.dashboard-attention-copy .status-cancelled :is(svg, .ui-icon) {
   color: var(--status-danger-text);
 }
 
-.dashboard-attention-copy .status-awaiting-parts svg {
+.dashboard-attention-copy .status-awaiting-parts :is(svg, .ui-icon) {
   color: var(--status-warning-text);
 }
 
-.dashboard-attention-copy :is(.status-ready-for-release, .status-completed) svg {
+.dashboard-attention-copy :is(.status-ready-for-release, .status-completed) :is(svg, .ui-icon) {
   color: var(--status-success-text);
 }
 

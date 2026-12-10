@@ -1,6 +1,6 @@
 import PendingAction from "../../../components/PendingAction.jsx";
 import { useEffect, useRef, useState } from "react";
-import { Plus } from "lucide-react";
+import { Plus } from "../../../components/UiIcons.jsx";
 
 import FieldFeedback from "../../../components/FieldFeedback.jsx";
 import useFeedbackState from "../../../hooks/useFeedbackState.js";
@@ -460,7 +460,7 @@ function RepairPartsCosts({
         {estimateFormOpen && canEditEstimatedCost && (
           <form
             className="price-agreement-form"
-            onSubmit={handleEstimateSubmit}
+            noValidate onSubmit={handleEstimateSubmit}
             aria-busy={saving}
           >
             <div className="repair-form-group">
@@ -521,7 +521,7 @@ function RepairPartsCosts({
         {priceFormOpen && canEditAgreedPrice && (
           <form
             className="price-agreement-form"
-            onSubmit={handlePriceSubmit}
+            noValidate onSubmit={handlePriceSubmit}
             aria-busy={saving}
           >
             <div className="repair-form-group">
@@ -601,7 +601,7 @@ function RepairPartsCosts({
       {partFormOpen && canEditPartsCosts && (
         <form
           className="part-form interaction-enter"
-          onSubmit={handlePartSubmit}
+          noValidate onSubmit={handlePartSubmit}
           aria-busy={saving}
         >
           <div className="repair-form-grid">

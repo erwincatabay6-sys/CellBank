@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 
-import { ShieldX } from "lucide-react";
+import { ShieldX } from "../../../components/UiIcons.jsx";
 
 import { hasAccess } from "../../../config/accessControl.js";
 
@@ -28,7 +28,7 @@ function AccessDeniedPage({ currentRoles }) {
       <div className="public-state-content">
         <ShieldX size={40} />
 
-        <strong>Access Denied</strong>
+        <h2>Access Denied</h2>
 
         <p>You do not have permission to access this page.</p>
 

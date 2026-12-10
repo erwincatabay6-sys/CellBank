@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { ChevronDown, Laptop, Monitor, Package, Plus, Search, Smartphone, Tablet } from "lucide-react";
+import { ChevronDown, Laptop, Monitor, Package, Plus, Search, Smartphone, Tablet } from "../../../components/UiIcons.jsx";
 import { Link } from "react-router-dom";
 
 import CustomerRecordPagination from "./CustomerRecordPagination.jsx";

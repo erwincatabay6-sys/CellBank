@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { UserPlus, Smartphone } from "lucide-react";
+import { UserPlus, Smartphone } from "../../../components/UiIcons.jsx";
 import { useNavigate } from "react-router-dom";
 
 import { useFeedback } from "../../feedback/FeedbackProvider.jsx";
@@ -324,7 +324,7 @@ function NewRepairPage() {
     const errors = {};
 
     if (!selectedCustomer) {
-      errors.customerId = "Select a customer.";
+      errors.customerId = "Choose a customer to continue.";
     }
 
     if (!selectedDevice) {
@@ -378,7 +378,9 @@ function NewRepairPage() {
     setFieldErrors(errors);
     setErrorMessage("");
 
-    if (Object.keys(errors).length > 0) {
+    const firstInvalid = [...event.currentTarget.elements].find((field) => errors[field.name]);
+    if (firstInvalid) {
+      firstInvalid.focus();
       return;
     }
 
@@ -503,7 +505,7 @@ function NewRepairPage() {
         </section>
       )}
 
-      <form className="repair-form" onSubmit={handleSubmit} aria-busy={saving}>
+      <form className="repair-form" noValidate onSubmit={handleSubmit} aria-busy={saving}>
         <fieldset
           disabled={formDisabled}
           style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}
@@ -514,28 +516,29 @@ function NewRepairPage() {
                 <h3>Customer</h3>
                 <p>Select an existing customer or register a new one.</p>
               </div>
-
-              <button
-                className="secondary-repair-button"
-                type="button"
-                onClick={() => setCustomerModalOpen(true)}
-              >
-                <UserPlus size={18} />
-                <span>New Customer</span>
-              </button>
             </div>
 
             <div className="repair-form-grid">
               <div className="repair-form-group">
                 <label htmlFor="repair-customerId">Customer</label>
-                <select {...fieldProps("customerId")} required>
-                  <option value="">Select customer</option>
-                  {customers.map((customer) => (
-                    <option key={customer.id} value={customer.id}>
-                      {customer.name}
-                    </option>
-                  ))}
-                </select>
+                <div className="intake-customer-picker">
+                  <select {...fieldProps("customerId")} required>
+                    <option value="">Select customer</option>
+                    {customers.map((customer) => (
+                      <option key={customer.id} value={customer.id}>
+                        {customer.name}
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    className="secondary-repair-button"
+                    type="button"
+                    onClick={() => setCustomerModalOpen(true)}
+                  >
+                    <UserPlus size={18} />
+                    <span>New Customer</span>
+                  </button>
+                </div>
                 {fieldError("customerId")}
 
                 {loaded && customers.length === 0 && (

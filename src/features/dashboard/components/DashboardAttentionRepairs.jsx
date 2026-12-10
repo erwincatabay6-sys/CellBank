@@ -1,4 +1,4 @@
-import { ChevronRight } from "lucide-react";
+import { ChevronRight } from "../../../components/UiIcons.jsx";
 import StatusBadge from "../../../components/StatusBadge.jsx";
 
 const descriptions = {

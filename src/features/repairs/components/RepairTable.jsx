@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ReceiptText } from "lucide-react";
+import { ReceiptText } from "../../../components/UiIcons.jsx";
 import { useNavigate } from "react-router-dom";
 
 import StatusBadge from "../../../components/StatusBadge.jsx";

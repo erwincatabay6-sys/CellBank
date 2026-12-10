@@ -1,4 +1,4 @@
-import { CheckCheck, CircleCheck, CircleX, ClipboardCheck, Clock, Package, Wrench } from "lucide-react";
+import { CheckCheck, CircleCheck, CircleX, ClipboardCheck, Clock, Package, Wrench } from "../components/UiIcons.jsx";
 
 const statusIcons = {
   RECEIVED: ClipboardCheck,

@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { useAuth } from "../../auth/context/AuthContext.jsx";
 
 import ProfileSettings from "../components/ProfileSettings.jsx";
@@ -13,6 +15,12 @@ import "../account.css";
 function AccountSettingsPage() {
   const { user: currentUser } = useAuth();
   const currentRoles = currentUser?.roles ?? [];
+  const { hash } = useLocation();
+  const hasProfile = Boolean(currentUser);
+
+  useEffect(() => {
+    if (hasProfile && hash === "#profile") document.getElementById("profile")?.focus();
+  }, [hash, hasProfile]);
 
   // -----------------------------
   // ACCOUNT NOT FOUND

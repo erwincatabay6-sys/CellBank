@@ -276,7 +276,7 @@ function RepairOverview({
         {categoryFormOpen && canEditCategory && (
           <form
             className="repair-form"
-            onSubmit={handleCategorySubmit}
+            noValidate onSubmit={handleCategorySubmit}
             aria-busy={categorySaving}
           >
             <div className="repair-form-grid">
