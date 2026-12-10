@@ -2,10 +2,8 @@ import StatusBadge from "../../../components/StatusBadge.jsx";
 
 import FeedbackNotice from "../../../components/FeedbackNotice.jsx";
 
-import {
-  getProblemCategoryLabel,
-  getRepeatedDeviceProblems,
-} from "../../repairs/problemCategories.js";
+import { getRepeatedDeviceProblems } from "../../repairs/problemCategories.js";
+import RecurringIssues from "../../repairs/components/RecurringIssues.jsx";
 
 import DeviceRepairList from "./DeviceRepairList.jsx";
 
@@ -105,15 +103,8 @@ function CustomerRepairHistory({
       )}
 
       {canShowPatterns && repeatedProblems.length > 0 && (
-        <div className="customer-repeated-problem-alert device-history-repeated">
-          <strong>Repeated Problems</strong>
-
-          {repeatedProblems.map((group) => (
-            <p key={`${group.deviceId}:${group.category}`}>
-              {getProblemCategoryLabel(group.category)} issue recorded in{" "}
-              {group.count} repair visits.
-            </p>
-          ))}
+        <div className="device-history-recurrence">
+          <RecurringIssues issues={repeatedProblems} />
         </div>
       )}
 

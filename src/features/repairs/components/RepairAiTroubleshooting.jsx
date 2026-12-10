@@ -13,7 +13,6 @@ import {
   ImagePlus,
   X,
   PackageSearch,
-  RotateCcw,
 } from "../../../components/UiIcons.jsx";
 
 import {
@@ -23,7 +22,7 @@ import {
 } from "../../../api/repairAiApi.js";
 
 import { RequestError } from "../../../api/http.js";
-import { getProblemCategoryLabel } from "../problemCategories.js";
+import RecurringIssues from "./RecurringIssues.jsx";
 import PendingAction, { LoadingStatus } from "../../../components/PendingAction.jsx";
 
 const MAX_ATTACHMENTS = 3;
@@ -426,19 +425,12 @@ function RepairAiConversation({
             {previousRepairCount > 0 && (
               <div className="ai-recurrence">
                 {repeatedProblems.length > 0 ? (
-                  <>
-                    <h4 className="ai-recurrence-heading">
-                      <RotateCcw size={16} /> Recurring Issues
-                    </h4>
-                    <ul className="ai-recurrence-list" role="list">
-                      {repeatedProblems.map(({ problemCategory, repairCount }) => (
-                        <li key={problemCategory}>
-                          <strong>{getProblemCategoryLabel(problemCategory)}</strong>
-                          <span>{repairCount} {repairCount === 1 ? "visit" : "visits"}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </>
+                  <RecurringIssues
+                    issues={repeatedProblems.map(({ problemCategory, repairCount }) => ({
+                      category: problemCategory,
+                      count: repairCount,
+                    }))}
+                  />
                 ) : (
                   <p>No recurring issues detected.</p>
                 )}

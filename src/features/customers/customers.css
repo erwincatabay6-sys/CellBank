@@ -95,6 +95,25 @@
   }
 }
 
+.record-detail-header {
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--surface-muted);
+}
+
+.record-detail-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px 16px;
+}
+
+.record-detail-heading > :first-child {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
 .customer-info-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -260,49 +279,6 @@
   }
 }
 
-.device-repeat-alert {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-
-  gap: 20px;
-
-  margin-bottom: 16px;
-  padding: 16px;
-
-  background-color: var(--warning-panel-bg);
-  border-radius: 8px;
-}
-
-.device-repeat-alert p {
-  margin: 5px 0 0;
-
-  color: var(--text-secondary);
-}
-
-.device-repeat-list {
-  display: flex;
-  flex-wrap: wrap;
-
-  gap: 8px;
-}
-
-.device-repeat-list span {
-  padding: 6px 10px;
-
-  background-color: var(--surface);
-  border-radius: 999px;
-
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-@media (max-width: 650px) {
-  .device-repeat-alert {
-    flex-direction: column;
-  }
-}
-
 .status-badge {
   display: inline-flex;
 
@@ -376,63 +352,6 @@
   .customer-skeleton-line {
     animation: none;
   }
-}
-
-.customer-toolbar > .customer-new-button {
-  margin-left: auto;
-}
-
-@media (max-width: 650px) {
-  .customer-toolbar > .customer-new-button {
-    align-self: flex-end;
-  }
-}
-
-.customer-repeated-problem-alert {
-  margin-bottom: var(--section-gap);
-  padding: 16px;
-  border-radius: 8px;
-  background: var(--warning-bg);
-  color: var(--warning-text);
-  overflow-wrap: anywhere;
-}
-
-.customer-repeated-problem-alert > strong {
-  display: block;
-  margin-bottom: 8px;
-}
-
-.customer-repeated-problem-alert p {
-  margin: 0;
-  line-height: 1.5;
-}
-
-.customer-repeated-problem-group {
-  margin-top: 16px;
-}
-
-.customer-repeated-problem-group > strong {
-  display: block;
-  line-height: 1.5;
-}
-
-.customer-repeated-problem-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
-}
-
-.customer-repair-history-section .customer-repeat-note {
-  margin: 0 0 16px;
-  color: var(--text-secondary);
-  font-size: 0.875rem;
-  line-height: 1.5;
-}
-
-.customer-repeated-problem-alert .customer-repeat-note {
-  margin: 16px 0 0;
-  color: var(--warning-text);
 }
 
 .customer-new-button {

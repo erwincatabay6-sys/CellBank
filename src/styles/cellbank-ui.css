@@ -298,7 +298,7 @@
 .cellbank-ui .page-header h2 { font-size: clamp(1.38rem, 2vw, 1.9rem); }
 .cellbank-ui .page-content { border-radius: 16px; }
 
-.cellbank-ui :is(.report-chart-card, .report-summary-strip, .report-details, .dashboard-attention-section, .dashboard-recent-section, .customer-detail-header) {
+.cellbank-ui :is(.report-chart-card, .report-summary-strip, .report-details, .dashboard-attention-section, .dashboard-recent-section) {
   border-radius: 16px;
   box-shadow: var(--ui-raised);
 }
@@ -474,10 +474,6 @@
   :root:has(.cellbank-ui) :is(.device-modal, .page-content, .report-chart-card) { box-shadow: none; }
 }
 
-.cellbank-ui .customer-detail-header {
-  padding-block: 20px;
-}
-
 .cellbank-ui :is(.technician-detail-counts, .report-summary-strip, .financial-summary-grid) strong {
   font-family: "Plus Jakarta Sans Variable", system-ui, sans-serif;
 }
@@ -522,12 +518,6 @@
   border-radius: 14px;
   background: var(--surface-muted);
   box-shadow: var(--ui-raised);
-}
-
-.cellbank-ui .device-detail-header {
-  background: var(--surface-muted);
-  border-radius: 16px;
-  padding: 18px;
 }
 
 .cellbank-ui :is(.main-content, .sidebar-nav, .report-table-wrapper, .repair-table-wrapper, .customer-repair-history)::-webkit-scrollbar-thumb {

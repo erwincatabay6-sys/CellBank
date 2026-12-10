@@ -74,13 +74,13 @@ function CustomerDetails({ customerId }) {
   }
 
   const header = customer && (
-    <section className="page-header customer-detail-header">
+    <section className="page-header record-detail-header">
       <nav aria-label="Breadcrumb" className="customer-detail-breadcrumb">
         <Link viewTransition to="/customers">Customers</Link>
         <span aria-hidden="true">/</span>
         <span aria-current="page">Customer details</span>
       </nav>
-      <div className="customer-detail-title">
+      <div className="record-detail-heading">
         <h2>{customer.name}</h2>
         {canManage && (
           <button

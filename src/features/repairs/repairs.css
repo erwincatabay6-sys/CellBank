@@ -107,8 +107,6 @@
   align-items: center;
   gap: 8px;
 
-  margin-left: auto;
-
   padding: 0 16px;
 
   border: 1px solid var(--button-primary);
@@ -1194,42 +1192,6 @@
 .ai-recurrence {
   flex: 1 1 16rem;
   min-width: 0;
-}
-
-.ai-recurrence-heading {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.ai-recurrence-heading .ui-icon {
-  color: var(--status-warning-text);
-}
-
-.ai-recurrence-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.ai-recurrence-list li {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 2px 8px;
-  max-width: 100%;
-  padding: 4px 9px;
-  border-radius: 8px;
-  background-color: var(--surface);
-  font-size: 0.8rem;
-  overflow-wrap: anywhere;
-}
-
-.ai-recurrence-list li span {
-  color: var(--text-secondary);
-  font-variant-numeric: tabular-nums;
 }
 
 .ai-message-actions {

@@ -61,24 +61,26 @@ function DeviceDetails({ customerId, deviceId }) {
     : [];
 
   const header = customer && device ? (
-    <section className="page-header device-detail-header">
-      <div>
-        <h2>{device.brand} {device.model}</h2>
-        <Link viewTransition to={`/customers/${customer.id}`}>{customer.name}</Link>
+    <section className="page-header record-detail-header device-detail-header">
+      <div className="record-detail-heading">
+        <div>
+          <h2>{device.brand} {device.model}</h2>
+          <Link viewTransition to={`/customers/${customer.id}`}>{customer.name}</Link>
+        </div>
+        {canManage && (
+          <button
+            className="secondary-repair-button"
+            type="button"
+            disabled={loading || Boolean(loadError)}
+            onClick={() => {
+              setSuccessMessage("");
+              setDeviceEditOpen(true);
+            }}
+          >
+            Edit Device
+          </button>
+        )}
       </div>
-      {canManage && (
-        <button
-          className="secondary-repair-button"
-          type="button"
-          disabled={loading || Boolean(loadError)}
-          onClick={() => {
-            setSuccessMessage("");
-            setDeviceEditOpen(true);
-          }}
-        >
-          Edit Device
-        </button>
-      )}
     </section>
   ) : undefined;
 

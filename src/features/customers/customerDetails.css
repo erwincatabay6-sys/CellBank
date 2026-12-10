@@ -1,10 +1,4 @@
-.customer-detail-header {
-  display: grid;
-  gap: 10px;
-}
-
 .customer-detail-breadcrumb,
-.customer-detail-title,
 .customer-detail-contact {
   display: flex;
   align-items: center;
@@ -19,16 +13,6 @@
 
 .customer-detail-breadcrumb a {
   color: var(--primary-dark);
-}
-
-.customer-detail-title {
-  justify-content: space-between;
-  gap: 8px 16px;
-}
-
-.customer-detail-title h2 {
-  min-width: 0;
-  margin: 0;
 }
 
 .customer-detail-contact {
@@ -89,11 +73,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 10px 16px;
-}
-
-.customer-detail-device-toolbar {
   margin-bottom: 14px;
 }
 
