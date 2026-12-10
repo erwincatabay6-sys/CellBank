@@ -188,148 +188,150 @@ function RepairOverview({
   const displayedError = (!localErrorField && localError) || categoryError;
 
   return (
-    <div className="repair-overview-layout">
-      <div className="repair-overview-column">
-        <OverviewCard title="Repair Overview">
+    <>
+      <section className="page-content repair-overview">
+        <h3 className="repair-overview-title">Repair Overview</h3>
+
+        <div className="repair-overview-layout">
           <OverviewFields fields={intakeFields} />
-        </OverviewCard>
 
-        <section className="page-content repair-overview repair-category-section">
-          <div className="workspace-section-header repair-category-header">
-            <div>
-              <h3 className="repair-overview-title">Problem Category</h3>
-              <strong className="repair-category-value">{getProblemCategoryLabel(repair.problemCategory)}</strong>
-            </div>
+          <div className="repair-overview-groups">
+            <OverviewGroup title="Pricing" icon={CircleDollarSign}>
+              <OverviewFields fields={pricingFields} />
+            </OverviewGroup>
 
-            {canEditCategory && (
-              <button
-                className="secondary-repair-button"
-                type="button"
-                onClick={handleCategoryToggle}
-                disabled={controlsDisabled}
-                aria-expanded={categoryFormOpen}
-              >
-                {repair.problemCategory == null ? "Set Category" : "Update Category"}
-              </button>
-            )}
+            <OverviewGroup title="Tracking Code" icon={Mail}>
+              {repair.trackingCode?.trim() ? (
+                <RepairTrackingCode
+                  key={`${repair.id}:${repair.trackingCode}`}
+                  code={repair.trackingCode}
+                  repairId={repair.id}
+                  customer={customer}
+                  canResend={coordinationRoles.some((role) => ["ADMIN", "FRONT_DESK"].includes(role))}
+                />
+              ) : <p>Not available</p>}
+            </OverviewGroup>
+
+            <OverviewGroup title="Repair Activity" icon={Clock}>
+              <OverviewFields fields={activityFields} />
+            </OverviewGroup>
+          </div>
+        </div>
+      </section>
+
+      <section className="page-content repair-overview repair-category-section">
+        <div className="workspace-section-header repair-category-header">
+          <div>
+            <h3 className="repair-overview-title">Problem Category</h3>
+            <strong className="repair-category-value">{getProblemCategoryLabel(repair.problemCategory)}</strong>
           </div>
 
-          {displayedError && (
-            <FeedbackNotice
-              variant={categoryBlocked || localBlocked ? "warning" : "error"}
-              title="Unable to update category"
-              className="customer-form-error"
-              role="alert"
-              resetKey={[displayedError, feedbackVersion, localErrorVersion]}
+          {canEditCategory && (
+            <button
+              className="secondary-repair-button"
+              type="button"
+              onClick={handleCategoryToggle}
+              disabled={controlsDisabled}
+              aria-expanded={categoryFormOpen}
             >
-              {displayedError}
-            </FeedbackNotice>
+              {repair.problemCategory == null ? "Set Category" : "Update Category"}
+            </button>
           )}
+        </div>
 
-          <ExitPresence open={categoryFormOpen} enabled={canEditCategory} inline>
-            <form
-              className="repair-form"
-              noValidate onSubmit={handleCategorySubmit}
-              aria-busy={categorySaving}
-            >
-              <div className="repair-form-grid">
-                <div className="repair-form-group">
-                  <select
-                    aria-invalid={
-                      localErrorField === "overview-problem-category"
-                    }
-                    aria-describedby={
-                      localErrorField === "overview-problem-category"
-                        ? "overview-problem-category-feedback"
-                        : undefined
-                    }
-                    id="overview-problem-category"
-                    aria-label="Problem Category"
-                    value={selectedCategory}
-                    onChange={(event) => {
-                      setSelectedCategory(event.target.value);
-                      setLocalError("");
-                    }}
-                    disabled={controlsDisabled}
-                    required
-                  >
-                    <option value="">Select problem category</option>
+        {displayedError && (
+          <FeedbackNotice
+            variant={categoryBlocked || localBlocked ? "warning" : "error"}
+            title="Unable to update category"
+            className="customer-form-error"
+            role="alert"
+            resetKey={[displayedError, feedbackVersion, localErrorVersion]}
+          >
+            {displayedError}
+          </FeedbackNotice>
+        )}
 
-                    {problemCategoryOptions.map((option) => (
-                      <option key={option.value} value={option.value}>
-                        {option.label}
-                      </option>
-                    ))}
-                  </select>
-                  <FieldFeedback
-                    id="overview-problem-category"
-                    field={localErrorField}
-                    message={localError}
-                  />
-                </div>
-              </div>
-
-              <div className="finding-form-actions">
-                <button
-                  className="cancel-repair-button"
-                  type="button"
-                  onClick={handleCategoryCancel}
-                  disabled={categorySaving}
-                >
-                  Cancel
-                </button>
-
-                <button
-                  className="create-repair-button"
-                  type="submit"
-                  disabled={
-                    controlsDisabled ||
-                    !isValidProblemCategory(selectedCategory) ||
-                    selectedCategory === repair.problemCategory
+        <ExitPresence open={categoryFormOpen} enabled={canEditCategory} inline>
+          <form
+            className="repair-form"
+            noValidate onSubmit={handleCategorySubmit}
+            aria-busy={categorySaving}
+          >
+            <div className="repair-form-grid">
+              <div className="repair-form-group">
+                <select
+                  aria-invalid={
+                    localErrorField === "overview-problem-category"
                   }
+                  aria-describedby={
+                    localErrorField === "overview-problem-category"
+                      ? "overview-problem-category-feedback"
+                      : undefined
+                  }
+                  id="overview-problem-category"
+                  aria-label="Problem Category"
+                  value={selectedCategory}
+                  onChange={(event) => {
+                    setSelectedCategory(event.target.value);
+                    setLocalError("");
+                  }}
+                  disabled={controlsDisabled}
+                  required
                 >
-                  <PendingAction pending={categorySaving} label="Save Category" pendingLabel="Saving category" />
-                </button>
+                  <option value="">Select problem category</option>
+
+                  {problemCategoryOptions.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+                <FieldFeedback
+                  id="overview-problem-category"
+                  field={localErrorField}
+                  message={localError}
+                />
               </div>
-            </form>
-          </ExitPresence>
-        </section>
-      </div>
+            </div>
 
-      <div className="repair-overview-column">
-        <OverviewCard title="Pricing" icon={CircleDollarSign}>
-          <OverviewFields fields={pricingFields} />
-        </OverviewCard>
+            <div className="finding-form-actions">
+              <button
+                className="cancel-repair-button"
+                type="button"
+                onClick={handleCategoryCancel}
+                disabled={categorySaving}
+              >
+                Cancel
+              </button>
 
-        <OverviewCard title="Tracking Code" icon={Mail}>
-          {repair.trackingCode?.trim() ? (
-            <RepairTrackingCode
-              key={`${repair.id}:${repair.trackingCode}`}
-              code={repair.trackingCode}
-              repairId={repair.id}
-              customer={customer}
-              canResend={coordinationRoles.some((role) => ["ADMIN", "FRONT_DESK"].includes(role))}
-            />
-          ) : <p>Not available</p>}
-        </OverviewCard>
-
-        <OverviewCard title="Repair Activity" icon={Clock}>
-          <OverviewFields fields={activityFields} />
-        </OverviewCard>
-      </div>
-    </div>
+              <button
+                className="create-repair-button"
+                type="submit"
+                disabled={
+                  controlsDisabled ||
+                  !isValidProblemCategory(selectedCategory) ||
+                  selectedCategory === repair.problemCategory
+                }
+              >
+                <PendingAction pending={categorySaving} label="Save Category" pendingLabel="Saving category" />
+              </button>
+            </div>
+          </form>
+        </ExitPresence>
+      </section>
+    </>
   );
 }
 
-function OverviewCard({ title, icon: Icon, children }) {
+function OverviewGroup({ title, icon: Icon, children }) {
   return (
-    <section className="page-content repair-overview">
-      <h3 className="repair-overview-title">
-        {Icon && <span className="workspace-icon-chip"><Icon size={18} /></span>}
+    <div className="repair-overview-group">
+      <h4>
+        <Icon size={16} />
         {title}
-      </h3>
+      </h4>
       {children}
-    </section>
+    </div>
   );
 }
 

@@ -591,36 +591,30 @@
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   align-items: start;
-  gap: var(--workspace-card-gap);
+  gap: 20px clamp(24px, 3vw, 48px);
 }
 
-.repair-overview-column {
+.repair-overview-groups {
   display: grid;
-  gap: var(--workspace-card-gap);
-  min-width: 0;
-}
-
-.repair-workspace .repair-overview-column > .repair-overview {
-  margin: 0;
+  gap: 18px;
   min-width: 0;
 }
 
 .repair-overview .repair-overview-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   margin: 0 0 16px;
   font-size: 1rem;
 }
 
-.workspace-icon-chip {
-  display: inline-grid;
-  place-items: center;
-  flex: 0 0 34px;
-  height: 34px;
-  border-radius: 11px;
+.repair-overview-group h4 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 8px;
+  font-size: 0.875rem;
+}
+
+.repair-overview-group h4 .ui-icon {
   color: var(--ui-blue);
-  background: var(--ui-blue-well);
 }
 
 .repair-overview-fields {
@@ -630,7 +624,7 @@
   margin: 0;
 }
 
-.repair-overview-column:first-child .repair-overview-fields > :is(:first-child, :last-child) {
+.repair-overview-layout > .repair-overview-fields > :is(:first-child, :last-child) {
   grid-column: 1 / -1;
 }
 
