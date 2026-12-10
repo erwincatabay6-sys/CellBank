@@ -223,7 +223,7 @@ async def main():
             await expect(page.get_by_text("Replacement email proposed", exact=True)).to_be_visible()
             await page.locator(".feedback-toast").get_by_role("button", name="Dismiss").click()
             await page.get_by_role("button", name="Edit staff member Test Technician").click()
-            await page.get_by_role("button", name="Cancel any pending email change").click()
+            await page.get_by_role("button", name="Cancel email change").click()
             await page.get_by_role("button", name="Cancel pending email change", exact=True).click()
             await expect(page.get_by_text("This account has no pending replacement email.", exact=True)).to_be_visible()
             assert not errors and not api_errors, errors + api_errors

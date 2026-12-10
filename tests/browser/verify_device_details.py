@@ -96,8 +96,8 @@ async def main():
                 ])
                 expected_refs = ["CB-TEST-023", "CB-TEST-020", "CB-TEST-017", "CB-TEST-014", "CB-TEST-010"]
                 await expect(rows.locator("button")).to_have_text(expected_refs)
-                repeated = page.locator(".device-history-repeated")
-                await expect(repeated).to_contain_text("Charging issue recorded in 3 repair visits.")
+                repeated = page.locator(".device-history-recurrence").get_by_role("listitem").filter(has_text="Charging")
+                await expect(repeated).to_contain_text("3 visits")
                 await expect(page.get_by_text("Showing 1–5 of 6 repairs", exact=True)).to_be_visible()
                 await page.screenshot(path=OUT / "device-desktop-light.png")
                 previous, next_page = pager.get_by_role("button", name="Previous"), pager.get_by_role("button", name="Next")
@@ -106,7 +106,7 @@ async def main():
                 await expect(rows.locator("button")).to_have_text(["CB-TEST-008"])
                 await expect(page.get_by_text("Showing 6 of 6 repairs", exact=True)).to_be_visible()
                 await expect(next_page).to_be_disabled()
-                await expect(repeated).to_contain_text("Charging issue recorded in 3 repair visits.")
+                await expect(repeated).to_contain_text("3 visits")
                 await previous.click()
                 await expect(rows.locator("button")).to_have_text(expected_refs)
                 await page.get_by_role("button", name="Edit Device").click()
@@ -136,7 +136,8 @@ async def main():
             await pager.get_by_role("button", name="Next").tap()
             await expect(mobile.get_by_role("listitem")).to_have_count(1)
             await expect(mobile.locator(".device-history-problem")).to_have_text(LONG_PROBLEM)
-            await expect(page.locator(".device-history-repeated")).to_contain_text("Charging issue recorded in 3 repair visits.")
+            repeated = page.locator(".device-history-recurrence").get_by_role("listitem").filter(has_text="Charging")
+            await expect(repeated).to_contain_text("3 visits")
             assert await page.evaluate("""() => {
                 const main = document.querySelector('.main-content');
                 return document.documentElement.scrollWidth <= innerWidth + 1 &&
@@ -158,7 +159,8 @@ async def main():
             await expect(page.get_by_role("button", name="Edit Device")).to_have_count(int(roles != ["TECHNICIAN"]))
             if roles == ["TECHNICIAN"]:
                 await expect(page.get_by_text("Showing 1–2 of 2 repairs", exact=True)).to_be_visible()
-                await expect(page.locator(".device-history-repeated")).to_contain_text("Charging issue recorded in 2 repair visits.")
+                repeated = page.locator(".device-history-recurrence").get_by_role("listitem").filter(has_text="Charging")
+                await expect(repeated).to_contain_text("2 visits")
                 await expect(page.get_by_role("button", name="Open repair CB-TEST-020")).to_have_count(0)
             assert not errors, errors
             await page.close()

@@ -105,7 +105,9 @@ async def main():
                         assert action['y'] >= code_box['y'] + code_box['height']
                 else:
                     assert copy_box['x'] >= code_box['x'] + code_box['width'] - 1
-                    assert abs(copy_box['y'] - code_box['y']) <= 1
+                    copy_center = copy_box['y'] + copy_box['height'] / 2
+                    code_center = code_box['y'] + code_box['height'] / 2
+                    assert abs(copy_center - code_center) <= 1
                 assert await p.evaluate('document.documentElement.scrollWidth<=innerWidth')
                 await p.screenshot(path=str(OUT/f'workspace-copy-{theme}-{width}.png'),full_page=True)
                 await c.close()

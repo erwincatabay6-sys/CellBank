@@ -94,11 +94,11 @@ function LinePlot({ data, ariaLabel }) {
           })}
         </div>
         {points.map((point) => (
-          <div key={point.key ?? point.label} className="plot-trend-point" tabIndex={0}
+          <div key={point.key ?? point.label} className="plot-trend-point" role="img" tabIndex={0}
             aria-label={`${point.label}: ${formatCount(point.value)} repairs`}
             style={{ left: point.x, top: point.y }}>
             <span aria-hidden="true" className="plot-point-value">{formatCount(point.value)}</span>
-            <span aria-hidden="true" className="plot-x-label" style={{ top: baseline - point.y + 10 }}>
+            <span aria-hidden="true" className="plot-x-label" style={{ top: baseline - point.y + 14 }}>
               {point.label}
             </span>
           </div>

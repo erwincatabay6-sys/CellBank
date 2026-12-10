@@ -88,7 +88,7 @@ function Header({ currentRoles, currentUserName }) {
       onClick={handleLogout}
       disabled={loggingOut}
     >
-      <PendingAction pending={loggingOut} label="Logout" pendingLabel="Signing out" icon={<LogOut size={18} aria-hidden="true" />} />
+      <PendingAction pending={loggingOut} label="Logout" pendingLabel="Signing out" icon={<LogOut size={20} aria-hidden="true" />} />
     </button>
   );
 

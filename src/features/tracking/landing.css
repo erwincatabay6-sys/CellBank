@@ -63,6 +63,7 @@
   align-items: center;
   min-height: 44px;
   color: var(--text-primary);
+  font-size: 1rem;
   font-weight: 650;
   white-space: nowrap;
   text-decoration: none;
@@ -195,7 +196,7 @@
 .landing-steps p {
   margin: 8px 0 0;
   color: var(--text-secondary);
-  font-size: clamp(0.9375rem, 1.16vw, 1.0625rem);
+  font-size: clamp(1rem, 1.16vw, 1.0625rem);
   line-height: 1.5;
 }
 

@@ -85,7 +85,7 @@ async def main():
             await expect(page.locator(".modal-backdrop")).to_have_css(
                 "animation-name", "interaction-fade-in" if motion == "no-preference" else "none"
             )
-            cancellation = modal.get_by_role("button", name="Cancel any pending email change")
+            cancellation = modal.get_by_role("button", name="Cancel email change")
             assert await cancellation.evaluate("(e) => e.offsetWidth < e.parentElement.clientWidth")
             assert await cancellation.evaluate("(e) => e.offsetHeight >= 44")
 

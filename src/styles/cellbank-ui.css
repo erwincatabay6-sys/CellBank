@@ -270,6 +270,13 @@
     padding: 14px 5px;
   }
 }
+
+@media screen and (min-width: 651px) and (max-height: 500px) and (pointer: fine), screen and (min-width: 951px) and (max-height: 500px) {
+  .cellbank-ui .sidebar-top { padding-block: 5px; }
+  .cellbank-ui .sidebar .sidebar-profile { padding-block: 5px; }
+  .cellbank-ui .sidebar .profile-shortcuts { padding-bottom: 4px; }
+  .cellbank-ui .sidebar-nav { min-height: 44px; }
+}
 .theme-choice {
   display: flex;
   gap: 2px;

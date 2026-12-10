@@ -136,9 +136,9 @@ async def main():
                         footer=await p.locator('.sidebar-profile').bounding_box()
                         assert nav['y']+nav['height']<=footer['y']+1
                     if width > 650:
-                        await p.get_by_role('button',name='Collapse sidebar',exact=True).click()
-                        await assert_shell(p)
                         await p.get_by_role('button',name='Expand sidebar',exact=True).click()
+                        await assert_shell(p)
+                        await p.get_by_role('button',name='Collapse sidebar',exact=True).click()
                         await assert_shell(p)
                     await p.screenshot(path=str(OUT/f'reports-{theme}-{width}x{height}.png'))
                     await c.close()
@@ -201,9 +201,11 @@ async def main():
             c,p=await setup(375,430,path='/repairs/new')
             await p.get_by_role('button',name='Notifications',exact=True).click()
             panel=p.locator('.notification-panel')
+            items=panel.locator('.notification-item')
+            await expect(items).to_have_count(10)
             box=await panel.bounding_box()
             assert box['y']+box['height']<=430, box
-            last=panel.get_by_role('button').last
+            last=items.last
             await last.focus()
             item=await last.bounding_box()
             assert item['y']>=box['y'] and item['y']+item['height']<=box['y']+box['height'], item

@@ -88,6 +88,7 @@ function ColumnPlot({ data, ariaLabel, selectedKey, onSelect }) {
           return (
             <Slot key={item.key} className="plot-column-slot"
               type={selectable ? "button" : undefined}
+              role={selectable ? undefined : "img"}
               tabIndex={selectable ? undefined : 0}
               style={{ left: padding.left + index * slotWidth, width: slotWidth }}
               aria-label={label} aria-pressed={selectable ? selected : undefined}

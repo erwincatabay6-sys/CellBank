@@ -85,7 +85,7 @@ async def main():
                 pdf = OUT / "receipt.pdf"
                 await page.pdf(path=pdf, prefer_css_page_size=True)
                 content = subprocess.check_output(["pdftotext", "-raw", str(pdf), "-"], text=True)
-                assert "CB-TEST-1" in content and "Repair Intake Receipt" in content
+                assert "CB-TEST-1" in content and "RepairIntakeReceipt" in "".join(content.split())
                 assert "CB-TEST-2" not in content
             await page.keyboard.press("Escape")
             await expect(dialog).to_have_count(0)
