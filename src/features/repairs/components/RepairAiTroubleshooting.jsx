@@ -13,6 +13,7 @@ import {
   ImagePlus,
   X,
   PackageSearch,
+  RotateCcw,
 } from "../../../components/UiIcons.jsx";
 
 import {
@@ -33,8 +34,8 @@ const INTRODUCTION =
   "I can help troubleshoot this repair using the device information, " +
   "reported problem, findings, relevant repair history, and optional images.";
 
-function getStatusLabel(status) {
-  return (status || "")
+function formatEnumLabel(value) {
+  return (value || "")
     .replaceAll("_", " ")
     .toLowerCase()
     .replace(/\b\w/g, (letter) => letter.toUpperCase());
@@ -340,6 +341,7 @@ function RepairAiConversation({
   }
 
   const previousRepairs = context?.previousRepairs || [];
+  const previousRepairCount = previousRepairs.length;
   const repeatedProblems = context?.repeatedProblems || [];
 
   const deviceLabel =
@@ -352,13 +354,7 @@ function RepairAiConversation({
   return (
     <section className="page-content repair-ai">
       <div className="workspace-section-header">
-        <div>
-          <h3>AI Troubleshooting</h3>
-
-          <p className="workspace-section-description">
-            Use AI as a troubleshooting assistant for this repair.
-          </p>
-        </div>
+        <h3>AI Troubleshooting</h3>
       </div>
 
       <div className="ai-advisory-note">
@@ -383,7 +379,7 @@ function RepairAiConversation({
 
         <div>
           <span>Service Type</span>
-          <strong>{repair.serviceType}</strong>
+          <strong>{formatEnumLabel(repair.serviceType) || "Not recorded"}</strong>
         </div>
       </div>
 
@@ -416,40 +412,40 @@ function RepairAiConversation({
 
       {!loading &&
         !loadError &&
-        context &&
-        (previousRepairs.length > 0 ? (
+        context && (
           <div className="ai-history-context">
-            <h4>Previous Repair Context</h4>
+            <div>
+              <h4>Previous Repairs</h4>
+              <p>
+                {previousRepairCount > 0
+                  ? `${previousRepairCount} ${previousRepairCount === 1 ? "visit" : "visits"}`
+                  : "No previous repairs for this device."}
+              </p>
+            </div>
 
-            <p>
-              Previous Repairs: <strong>{previousRepairs.length}</strong>
-            </p>
-
-            {repeatedProblems.length > 0 ? (
-              <div className="repeated-problem-alert">
-                <strong>Repeated Problem Detected</strong>
-
-                {repeatedProblems.map((problem) => (
-                  <p key={problem.problemCategory}>
-                    {getProblemCategoryLabel(problem.problemCategory)} issue
-                    recorded in {problem.repairCount} repair visits.
-                  </p>
-                ))}
+            {previousRepairCount > 0 && (
+              <div className="ai-recurrence">
+                {repeatedProblems.length > 0 ? (
+                  <>
+                    <h4 className="ai-recurrence-heading">
+                      <RotateCcw size={16} /> Recurring Issues
+                    </h4>
+                    <ul className="ai-recurrence-list" role="list">
+                      {repeatedProblems.map(({ problemCategory, repairCount }) => (
+                        <li key={problemCategory}>
+                          <strong>{getProblemCategoryLabel(problemCategory)}</strong>
+                          <span>{repairCount} {repairCount === 1 ? "visit" : "visits"}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ) : (
+                  <p>No recurring issues detected.</p>
+                )}
               </div>
-            ) : (
-              <p>No repeated problem pattern detected.</p>
             )}
           </div>
-        ) : (
-          <div className="workspace-empty-state ai-history-empty">
-            <strong>No previous repair history</strong>
-
-            <p>
-              This device has no previous repair records available for
-              troubleshooting context.
-            </p>
-          </div>
-        ))}
+        )}
 
       <div className="ai-conversation" aria-busy={loading || isResponding}>
         {!loading && !loadError && messages.length === 0 && (
@@ -535,7 +531,7 @@ function RepairAiConversation({
                 {isAi && message.suggestedStatus && (
                   <div className="ai-recommendation-block">
                     <span>Suggested Status</span>
-                    <strong>{getStatusLabel(message.suggestedStatus)}</strong>
+                    <strong>{formatEnumLabel(message.suggestedStatus)}</strong>
                   </div>
                 )}
 

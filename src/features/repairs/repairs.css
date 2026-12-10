@@ -1007,7 +1007,7 @@
 }
 .ai-repair-context {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 0.75fr);
 
   gap: 12px;
 
@@ -1040,7 +1040,6 @@
 
   gap: 12px;
 
-  min-height: 280px;
   max-height: 440px;
 
   margin-bottom: 16px;
@@ -1172,38 +1171,65 @@
 }
 
 .ai-history-context {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px 32px;
   margin-bottom: var(--section-gap);
-  padding: 16px;
-
+  padding: 12px 16px;
   background-color: var(--surface-muted);
-
   border-radius: 8px;
 }
 
 .ai-history-context h4 {
-  margin-bottom: 10px;
+  margin: 0 0 4px;
+  font-size: 0.875rem;
 }
 
-.ai-history-context > p {
-  margin: 6px 0;
-}
-
-.repeated-problem-alert {
-  margin-top: 12px;
-  padding: 12px 14px;
-
-  background-color: var(--status-warning-bg);
-  border-radius: 8px;
-}
-
-.repeated-problem-alert strong {
-  display: block;
-
-  margin-bottom: 5px;
-}
-
-.repeated-problem-alert p {
+.ai-history-context p {
   margin: 0;
+  color: var(--text-secondary);
+}
+
+.ai-recurrence {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.ai-recurrence-heading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ai-recurrence-heading .ui-icon {
+  color: var(--status-warning-text);
+}
+
+.ai-recurrence-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ai-recurrence-list li {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  max-width: 100%;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background-color: var(--surface);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.ai-recurrence-list li span {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
 }
 
 .ai-message-actions {
@@ -1363,10 +1389,6 @@
 
   color: var(--text-secondary);
 }
-.ai-history-empty {
-  margin-bottom: var(--section-gap);
-}
-
 /* =========================================
    REPAIR WORKSPACE RESPONSIVE LAYOUT
 ========================================= */
