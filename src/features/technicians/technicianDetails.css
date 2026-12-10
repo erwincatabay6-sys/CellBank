@@ -144,7 +144,6 @@
 
 .technician-detail-repair-table,
 .technician-detail-mobile-repairs {
-  border: 1px solid var(--border);
   border-radius: 8px;
 }
 
@@ -200,18 +199,20 @@
   }
 
   .technician-detail-mobile-repairs {
-    display: block;
+    display: grid;
+    gap: 6px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .technician-detail-mobile-repairs li {
-    padding: 8px 12px 12px;
+  .technician-detail-mobile-repairs li:nth-child(odd) {
+    border-radius: 10px;
+    background: var(--surface-muted);
   }
 
-  .technician-detail-mobile-repairs li + li {
-    border-top: 1px solid var(--border);
+  .technician-detail-mobile-repairs li {
+    padding: 8px 12px 12px;
   }
 
   .technician-detail-repair-top {

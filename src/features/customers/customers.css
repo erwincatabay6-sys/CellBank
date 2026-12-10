@@ -59,8 +59,6 @@
   padding: 12px;
 
   text-align: left;
-
-  border-bottom: 1px solid var(--border);
 }
 
 .customer-table th {
@@ -115,7 +113,7 @@
   padding: 8px 12px;
 
   background: transparent;
-  border-left: 2px solid var(--border);
+
   border-radius: 0;
 }
 
@@ -158,131 +156,68 @@
   padding: 8px 12px;
 
   background: transparent;
-  border-left: 2px solid var(--border);
+
   border-radius: 0;
 }
 
-.device-info-grid span,
-.device-repair-item span {
+.device-info-grid span {
   font-size: 0.75rem;
 
   color: var(--text-secondary);
 }
 
-.device-info-grid strong,
-.device-repair-item strong {
+.device-info-grid strong {
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
 
-.device-repair-history {
-  display: flex;
-  flex-direction: column;
-
-  gap: 12px;
-}
-
-.device-repair-item {
-  display: grid;
-  grid-template-columns: 0.8fr 2fr 1fr 1fr;
-
-  gap: 16px;
-
-  align-items: center;
-
-  width: 100%;
-
-  padding: 16px;
-
-  text-align: left;
-
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-
-  cursor: pointer;
-
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.device-repair-item:hover {
-  background-color: var(--surface-muted);
-  border-color: var(--primary);
-}
-
-.device-repair-item > div {
-  display: flex;
-  flex-direction: column;
-
-  gap: 5px;
-}
-
-@media (max-width: 900px) {
-  .device-info-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .device-repair-item {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 650px) {
-  .device-info-grid,
-  .device-repair-item {
-    grid-template-columns: 1fr;
-  }
-}
+.device-repair-history,
 .customer-repair-history {
   display: flex;
   flex-direction: column;
-
-  gap: 12px;
+  gap: 6px;
 }
 
-.customer-repair-item {
+.customer-repair-item,
+.device-repair-item {
   display: grid;
-  grid-template-columns: 0.9fr 1.2fr 2fr 1fr;
-
-  gap: 16px;
-
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr) minmax(0, 2fr) minmax(0, 1fr);
   align-items: center;
-
+  gap: 10px 16px;
   width: 100%;
-
-  padding: 16px;
-
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
   text-align: left;
-
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-
-  cursor: pointer;
-
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease;
 }
 
-.customer-repair-item:hover {
-  background-color: var(--surface-muted);
-  border-color: var(--primary);
+.customer-repair-item:nth-child(odd),
+.device-repair-item {
+  background: var(--surface-muted);
 }
 
-.customer-repair-item > div {
+.customer-repair-item:hover:not(:disabled),
+.customer-repair-item:focus-visible {
+  background: var(--ui-blue-well);
+}
+
+:root:has(.cellbank-ui) .customer-repair-item:focus-visible {
+  outline-offset: -3px;
+}
+
+.customer-repair-item > div,
+.device-repair-item > div {
   display: flex;
   flex-direction: column;
-
-  gap: 5px;
+  gap: 3px;
+  align-items: flex-start;
 }
 
-.customer-repair-item span {
-  font-size: 0.75rem;
-
+.customer-repair-item > div > span:not(.status-badge),
+.device-repair-item > div > span {
   color: var(--text-secondary);
+  font-size: 0.75rem;
 }
 
 .customer-repair-item strong {
@@ -290,17 +225,41 @@
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 900px) {
+.customer-repair-item .status-badge {
+  max-width: 100%;
+  white-space: normal;
+}
+
+@media (prefers-reduced-motion: no-preference) {
   .customer-repair-item {
+    transition: background-color 160ms ease;
+  }
+}
+
+@media (max-width: 900px) {
+  .device-info-grid,
+  .customer-repair-item,
+  .device-repair-item {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 650px) {
-  .customer-repair-item {
-    grid-template-columns: 1fr;
+  .device-info-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .customer-repair-item > :is(:nth-child(2), :nth-child(3)) {
+    grid-column: 1 / -1;
+  }
+
+  .customer-repair-item > :last-child {
+    grid-column: 2;
+    grid-row: 1;
+    align-items: flex-end;
   }
 }
+
 .device-repeat-alert {
   display: flex;
   align-items: flex-start;
@@ -312,7 +271,6 @@
   padding: 16px;
 
   background-color: var(--warning-panel-bg);
-  border: 1px solid var(--warning-panel-border);
   border-radius: 8px;
 }
 
@@ -333,7 +291,6 @@
   padding: 6px 10px;
 
   background-color: var(--surface);
-  border: 1px solid var(--warning-panel-border);
   border-radius: 999px;
 
   font-size: 0.8rem;
@@ -368,11 +325,6 @@
 .device-repair-item .status-badge {
   width: fit-content;
   justify-self: start;
-}
-
-.customer-repair-item > div,
-.device-repair-item > div {
-  align-items: flex-start;
 }
 
 .customer-field-error {
@@ -439,7 +391,6 @@
 .customer-repeated-problem-alert {
   margin-bottom: var(--section-gap);
   padding: 16px;
-  border: 1px solid var(--warning-border);
   border-radius: 8px;
   background: var(--warning-bg);
   color: var(--warning-text);

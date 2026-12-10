@@ -15,8 +15,6 @@
   padding: 12px;
 
   text-align: left;
-
-  border-bottom: 1px solid var(--border);
 }
 
 .report-table th {
@@ -134,7 +132,7 @@
   padding: 16px;
 
   background-color: var(--surface-muted);
-  border: 1px solid var(--border);
+
   border-radius: 8px;
 }
 
@@ -327,7 +325,7 @@
   padding: 16px;
 
   background-color: var(--surface);
-  border: 1px solid var(--border);
+
   border-radius: 10px;
 }
 
@@ -376,7 +374,6 @@
 }
 
 .payments-data-dialog .report-table-wrapper {
-  border: 1px solid var(--border);
   border-radius: 6px;
   max-height: 55vh;
 }
@@ -581,10 +578,6 @@
   padding: 3px 0;
 }
 
-.report-status-list > div + div {
-  border-top: 1px solid var(--border);
-}
-
 .report-status-list dd {
   margin: 0;
   font-weight: 700;
@@ -618,7 +611,6 @@
 .financial-status { align-items: center; gap: 5px; }
 .financial-status :is(svg, .ui-icon) { flex-shrink: 0; }
 
-
 /* Reports overview and details */
 .reports-page {
   min-width: 0;
@@ -642,7 +634,7 @@
 .report-summary-strip,
 .report-details {
   background: var(--surface);
-  border: 1px solid var(--border);
+
   border-radius: var(--border-radius);
 }
 
@@ -661,10 +653,6 @@
   padding: 4px 16px;
 }
 
-.report-summary-strip > div + div {
-  border-inline-start: 1px solid var(--border);
-}
-
 .report-summary-strip span {
   color: var(--text-secondary);
   font-size: 0.8rem;
@@ -681,14 +669,12 @@
   flex-wrap: wrap;
   align-items: stretch;
   padding: 0 12px;
-  border-bottom: 1px solid var(--border);
 }
 
 .report-tab-list button {
   min-height: 44px;
   padding: 8px 14px;
   border: 0;
-  border-bottom: 2px solid transparent;
   background: transparent;
   color: var(--text-secondary);
   font-size: 0.84rem;
@@ -700,7 +686,6 @@
 }
 
 .report-tab-list button[aria-selected="true"] {
-  border-color: var(--primary);
   color: var(--primary-dark);
 }
 
@@ -720,10 +705,6 @@
   padding: 14px 16px;
   border: 0;
   border-radius: 0;
-}
-
-.report-tab-panel > .page-content + .page-content {
-  border-top: 1px solid var(--border);
 }
 
 .report-detail-heading {
@@ -746,10 +727,6 @@
 
   .report-summary-strip > div:nth-child(3) {
     border-inline-start: 0;
-  }
-
-  .report-summary-strip > div:nth-child(n+3) {
-    border-top: 1px solid var(--border);
   }
 }
 

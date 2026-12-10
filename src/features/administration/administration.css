@@ -71,8 +71,6 @@
   padding: 12px;
 
   text-align: left;
-
-  border-bottom: 1px solid var(--border);
 }
 
 .staff-table th {
@@ -158,7 +156,6 @@
   padding: 10px 12px;
 
   background-color: var(--surface-muted);
-  border: 1px solid var(--border);
   border-radius: 8px;
 
   cursor: pointer;
@@ -173,7 +170,7 @@
   width: fit-content;
 
   padding: 7px 11px;
-
+  border: 0;
   border-radius: 7px;
 
   font-size: 0.8rem;
@@ -185,15 +182,11 @@
 .staff-activate-button {
   background-color: var(--badge-success-bg);
   color: var(--badge-success-text);
-
-  border: 1px solid var(--feedback-success-border);
 }
 
 .staff-deactivate-button {
   background-color: var(--feedback-danger-bg);
   color: var(--feedback-danger-text);
-
-  border: 1px solid var(--feedback-danger-border);
 }
 .administration-error {
   margin-bottom: 12px;

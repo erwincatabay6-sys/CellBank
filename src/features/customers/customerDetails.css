@@ -58,7 +58,7 @@
 .customer-detail-tabs {
   display: flex;
   gap: 4px;
-  border-bottom: 1px solid var(--border);
+
   margin-bottom: 16px;
 }
 
@@ -67,7 +67,6 @@
   min-height: 44px;
   padding: 8px 14px;
   border: 0;
-  border-bottom: 2px solid transparent;
   background: transparent;
   color: var(--text-secondary);
   text-align: center;
@@ -75,7 +74,6 @@
 }
 
 .customer-detail-tabs button[aria-selected="true"] {
-  border-bottom-color: var(--primary);
   color: var(--primary-dark);
 }
 
@@ -115,7 +113,6 @@
 }
 
 .customer-detail-device-table {
-  border: 1px solid var(--border);
   border-radius: 8px;
   overflow: hidden;
 }
@@ -174,16 +171,18 @@
   }
 
   .customer-detail-device-mobile {
-    display: block;
+    display: grid;
+    gap: 6px;
     margin: 0;
     padding: 0;
-    border: 1px solid var(--border);
+
     border-radius: 8px;
     list-style: none;
   }
 
-  .customer-detail-device-mobile li + li {
-    border-top: 1px solid var(--border);
+  .customer-detail-device-mobile li:nth-child(odd) {
+    border-radius: 10px;
+    background: var(--surface-muted);
   }
 
   .customer-detail-device-mobile summary {

@@ -112,6 +112,14 @@
   background-color: var(--button-primary-hover);
 }
 
+:root:has(.cellbank-ui) :is(.secondary-action, .secondary-repair-button, .cancel-repair-button, .report-reset-button, .ai-finding-button, .ai-status-button, .ai-attachment-button, .ai-part-button) {
+  border-color: transparent;
+}
+
+:where(:root:has(.cellbank-ui)) :is(.secondary-action, .secondary-repair-button, .cancel-repair-button, .report-reset-button, .ai-finding-button, .ai-status-button, .ai-attachment-button, .ai-part-button):where(:not(:hover)) {
+  background-color: var(--surface-muted);
+}
+
 :root:has(.cellbank-ui) :is(.primary-action, .create-repair-button, .new-repair-button, .customer-new-button, .secondary-repair-button, .cancel-repair-button, .secondary-action):active:not(:disabled) {
   box-shadow: var(--ui-inset);
   transform: translateY(1px);
@@ -158,7 +166,6 @@
   box-shadow: var(--ui-inset);
 }
 
-.cellbank-ui .sidebar-profile { border-top: 0; }
 .profile-shortcuts { padding: 0 0 10px; }
 .profile-shortcuts .nav-item { min-height: 39px; }
 
@@ -373,7 +380,7 @@
 .cellbank-ui .login-form-panel {
   position: relative;
   overflow: hidden;
-  border: 1px solid var(--border);
+
   border-radius: 24px;
   box-shadow: var(--ui-raised);
 }
@@ -437,7 +444,7 @@
 
 .cellbank-ui .tracking-summary { gap: 0; border-radius: 14px; background: var(--surface-muted); }
 .cellbank-ui .tracking-summary > * { border: 0; border-radius: 0; background: transparent; }
-.cellbank-ui .tracking-customer-update { background: var(--surface-muted); border-inline-start: 2px solid var(--ui-blue); padding: 7px 10px; border-radius: 4px; }
+.cellbank-ui .tracking-customer-update { background: var(--surface-muted); padding: 7px 10px; border-radius: 8px; }
 .cellbank-ui .record-link { color: var(--ui-blue); }
 .cellbank-ui .report-table th { background-color: var(--surface-muted); }
 .cellbank-ui .report-detail-heading { margin-bottom: 14px; }
@@ -523,58 +530,27 @@
   padding: 18px;
 }
 
-.cellbank-ui :is(.main-content, .sidebar-nav, .report-table-wrapper, .repair-table-wrapper)::-webkit-scrollbar-thumb {
+.cellbank-ui :is(.main-content, .sidebar-nav, .report-table-wrapper, .repair-table-wrapper, .customer-repair-history)::-webkit-scrollbar-thumb {
   background: var(--control-border);
   border: 2px solid var(--surface);
   border-radius: 999px;
 }
 
-.cellbank-ui :is(.main-content, .sidebar-nav, .report-table-wrapper, .repair-table-wrapper)::-webkit-scrollbar-track {
+.cellbank-ui :is(.main-content, .sidebar-nav, .report-table-wrapper, .repair-table-wrapper, .customer-repair-history)::-webkit-scrollbar-track {
   background: var(--surface-muted);
 }
 
-/* Space and surface changes separate groups. Keep indicators attached to the controls they describe. */
-.cellbank-ui :is(.dashboard-panel-header, .dashboard-skeleton-heading, .dashboard-financial-card, .profile-picture-section, .report-tab-list, .customer-detail-tabs, .staff-drawer-heading),
-.cellbank-ui .page-content > .workspace-section-header {
-  border-bottom: 0;
-}
-
-.cellbank-ui :is(.page-content, .public-card, .login-brand-panel, .report-chart-card, .report-summary-strip, .report-details) {
-  border: 0;
-}
-
-.cellbank-ui .dashboard-layout :is(.dashboard-status-card, .workspace-empty-state) { border: 0; }
-.cellbank-ui .staff-drawer { border-inline-end: 0; }
-.cellbank-ui .report-tab-panel > .page-content + .page-content { border-top: 0; }
-.cellbank-ui .report-summary-strip > div { border: 0; }
+.cellbank-ui .public-card { border: 0; }
 
 .cellbank-ui :is(.report-tab-list, .customer-detail-tabs) button:is([aria-selected="true"], .active) {
-  border-color: transparent;
   border-radius: 10px;
   background: var(--ui-blue-well);
   color: var(--ui-blue);
 }
 
-.cellbank-ui :is(.notification-header, .notification-item, .notification-feedback, .account-information-item, .dashboard-attention-group, .dashboard-workload-item, .dashboard-skeleton-row, .finding-meta, .report-status-list > div, .tracking-result-header, .customer-detail-device-mobile li, .device-history-mobile li, .technician-detail-mobile-repairs li) {
-  border-block: 0;
-}
-
-.cellbank-ui :is(.customer-info-grid > div, .device-info-grid > div, .dashboard-attention-records) {
-  border-inline: 0;
-}
-
-:root:has(.cellbank-ui) :is(.repair-table, .customer-table, .technician-table, .staff-table, .report-table, .parts-table, .dashboard-recent-table, .customer-device-table, .device-history-table) :is(th, td, tr) {
-  border-block: 0;
-  box-shadow: none;
-}
-
 .cellbank-ui :where(.repair-table, .customer-table, .technician-table, .staff-table, .report-table, .parts-table, .dashboard-recent-table)
   tbody tr:nth-child(even):not(.daily-technician-subtotal, :hover, :focus-within) {
   background: var(--surface-muted);
-}
-
-.cellbank-ui :is(.report-tab-list, .customer-detail-tabs) button {
-  border-bottom: 0;
 }
 
 .pill-tab-list {

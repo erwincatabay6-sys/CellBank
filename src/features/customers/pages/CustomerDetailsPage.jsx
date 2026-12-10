@@ -153,6 +153,7 @@ function CustomerDetails({ customerId }) {
               id="customer-panel-devices"
               role="tabpanel"
               aria-labelledby="customer-tab-devices"
+              className={activeTab === "devices" ? "interaction-enter" : undefined}
               hidden={activeTab !== "devices"}
             >
               <CustomerDeviceList
@@ -178,6 +179,7 @@ function CustomerDetails({ customerId }) {
               id="customer-panel-history"
               role="tabpanel"
               aria-labelledby="customer-tab-history"
+              className={activeTab === "history" ? "interaction-enter" : undefined}
               hidden={activeTab !== "history"}
               tabIndex={0}
             >

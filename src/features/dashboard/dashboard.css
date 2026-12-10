@@ -42,7 +42,6 @@
   gap: 12px;
   min-height: 52px;
   padding: 12px 18px;
-  border-bottom: 1px solid var(--border);
 }
 
 .dashboard-panel-header h3 {
@@ -65,7 +64,7 @@
   min-height: 88px;
   padding: 14px 18px;
   background-color: var(--surface);
-  border: 1px solid var(--border);
+
   border-radius: var(--border-radius);
 }
 
@@ -100,10 +99,6 @@
 .dashboard-skeleton-list {
   display: flex;
   flex-direction: column;
-}
-
-.dashboard-attention-group + .dashboard-attention-group {
-  border-top: 1px solid var(--border);
 }
 
 .dashboard-attention-summary {
@@ -206,7 +201,6 @@
 
 .dashboard-attention-records {
   margin: 0 18px 12px;
-  border-left: 2px solid var(--border);
 }
 
 .dashboard-attention-item {
@@ -278,7 +272,7 @@
 .dashboard-recent-table :is(th, td) {
   padding: 12px 14px;
   text-align: left;
-  border-bottom: 1px solid var(--border);
+
   vertical-align: middle;
 }
 
@@ -328,10 +322,6 @@
   flex-direction: column;
   gap: 10px;
   padding: 14px 18px;
-}
-
-.dashboard-workload-item + .dashboard-workload-item {
-  border-top: 1px solid var(--border);
 }
 
 .dashboard-technician-identity {
@@ -394,7 +384,6 @@
   gap: 12px;
   min-width: 0;
   padding: 9px 0;
-  border-bottom: 1px solid var(--border);
 }
 
 .dashboard-status-card:last-child,
@@ -423,10 +412,6 @@
   overflow-wrap: anywhere;
 }
 
-.dashboard-financial-card:nth-child(3):not(:last-child) {
-  border-bottom: 1px solid var(--border);
-}
-
 .dashboard-financial-card:nth-child(4) {
   grid-column: 1 / -1;
 }
@@ -444,7 +429,6 @@
 
 .dashboard-skeleton-heading {
   padding: 16px 18px;
-  border-bottom: 1px solid var(--border);
 }
 
 .dashboard-skeleton-row {
@@ -453,7 +437,6 @@
   justify-content: space-between;
   gap: 16px;
   padding: 16px 18px;
-  border-bottom: 1px solid var(--border);
 }
 
 .dashboard-skeleton-row-main {
