@@ -380,6 +380,8 @@
 
 .login-brand-panel,
 .cellbank-ui .login-form-panel {
+  --perimeter-radius: 24px;
+  --perimeter-delay: var(--login-intro-duration);
   position: relative;
   overflow: hidden;
 
@@ -445,31 +447,21 @@
   100% { offset-distance: 100%; opacity: 0; }
 }
 
-@supports (offset-path: inset(2px round 22px)) {
-  :is(.login-brand-panel, .login-form-panel)::before,
-  :is(.login-brand-panel, .login-form-panel)::after,
-  .login-input-shell:focus-within::after {
-    content: "";
-    position: absolute;
-    z-index: 2;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    pointer-events: none;
-    background: #82d1ff;
-    box-shadow: 0 0 9px 2px #2a9cdb;
-    offset-path: inset(2px round 22px);
-    animation: perimeter-pass 1.8s ease-in-out both;
-  }
-
-  :is(.login-brand-panel, .login-form-panel)::before { animation-delay: var(--login-intro-duration); }
-  :is(.login-brand-panel, .login-form-panel)::after {
-    animation-delay: calc(var(--login-intro-duration) + 230ms);
-    animation-direction: reverse;
-  }
-  .login-input-shell:focus-within::after {
-    offset-path: inset(1px round 11px);
-    animation-duration: 650ms;
+@media (prefers-reduced-motion: no-preference) {
+  @supports (offset-path: inset(1px round 11px)) {
+    .login-input-shell:focus-within::after {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: #82d1ff;
+      box-shadow: 0 0 9px 2px #2a9cdb;
+      offset-path: inset(1px round 11px);
+      animation: perimeter-pass 650ms ease-in-out both;
+    }
   }
 }
 
@@ -503,8 +495,6 @@
   .cellbank-ui .sidebar .sidebar-label,
   .cellbank-ui .sidebar .profile-details { transition: none; }
 
-  :is(.login-brand-panel, .login-form-panel, .login-input-shell)::before,
-  :is(.login-brand-panel, .login-form-panel, .login-input-shell)::after { animation: none !important; opacity: 0; }
   :root:has(.cellbank-ui) :is(.primary-action, .create-repair-button, .new-repair-button, .customer-new-button, .secondary-repair-button, .cancel-repair-button, .secondary-action) { transition: none; }
 }
 

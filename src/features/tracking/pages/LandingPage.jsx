@@ -31,11 +31,11 @@ function LandingPage() {
             Your repair updates, <span>all in one place.</span>
           </h1>
           <p>Check your device’s repair status using the tracking code provided by Cellbank.</p>
-          <Link className="primary-action landing-track-link" to="/track">
+          <Link className="primary-action landing-track-link perimeter-highlight perimeter-highlight-loop" to="/track">
             Track Your Repair <ArrowRight size={20} aria-hidden="true" />
           </Link>
         </div>
-        <div className="landing-hero-media">
+        <div className="landing-hero-media perimeter-highlight">
           <img
             src={repairBench}
             srcSet={`${repairBenchSmall} 680w, ${repairBench} 1280w`}

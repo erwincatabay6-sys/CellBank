@@ -94,8 +94,8 @@ function LoginPage() {
 
   return (
     <div className="login-panels">
-      <div className="login-brand-panel"><ShopWordmark /></div>
-      <section className="public-card login-form-panel">
+      <div className="login-brand-panel perimeter-highlight"><ShopWordmark /></div>
+      <section className="public-card login-form-panel perimeter-highlight">
         {/* =========================
                     HEADER
             ========================= */}

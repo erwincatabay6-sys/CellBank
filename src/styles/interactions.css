@@ -117,3 +117,80 @@
     }
   }
 }
+
+.perimeter-highlight::before,
+.perimeter-highlight::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: #a4e4ff;
+  box-shadow: 0 0 6px 1px #62c8ff;
+  inset: 0 auto auto 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+}
+
+.perimeter-highlight::after {
+  --perimeter-phase: 50%;
+  inset: auto auto 0 50%;
+}
+
+.perimeter-highlight-loop::before,
+.perimeter-highlight-loop::after {
+  opacity: 1;
+}
+
+@keyframes perimeter-highlight-orbit {
+  from { offset-distance: var(--perimeter-phase, 0%); }
+  to { offset-distance: calc(var(--perimeter-phase, 0%) + 100%); }
+}
+
+@keyframes perimeter-highlight-once {
+  0%, 8% { offset-distance: var(--perimeter-phase, 0%); }
+  0%, 100% { opacity: 0; }
+  8%, 86% { opacity: 1; }
+  100% { offset-distance: calc(var(--perimeter-phase, 0%) + 100%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (offset-path: polygon(0 0, 100% 0, 100% 100%, 0 100%)) {
+    .perimeter-highlight::before,
+    .perimeter-highlight::after {
+      --edge-radius: var(--perimeter-radius, 12px);
+      --edge-arc: calc(var(--edge-radius) - 1px);
+      --edge-diagonal: calc(1px + var(--edge-arc) * 0.293);
+      --edge-far: calc(100% - var(--edge-radius));
+      --edge-far-diagonal: calc(100% - var(--edge-diagonal));
+      inset: 0 auto auto 0;
+      transform: none;
+      offset-path: polygon(
+        50% 1px, var(--edge-radius) 1px, var(--edge-diagonal) var(--edge-diagonal), 1px var(--edge-radius),
+        1px var(--edge-far), var(--edge-diagonal) var(--edge-far-diagonal), var(--edge-radius) calc(100% - 1px),
+        var(--edge-far) calc(100% - 1px), var(--edge-far-diagonal) var(--edge-far-diagonal), calc(100% - 1px) var(--edge-far),
+        calc(100% - 1px) var(--edge-radius), var(--edge-far-diagonal) var(--edge-diagonal), var(--edge-far) 1px
+      );
+      offset-path: shape(
+        from 50% 1px,
+        hline to var(--edge-radius),
+        arc to 1px var(--edge-radius) of var(--edge-arc) ccw,
+        vline to var(--edge-far),
+        arc to var(--edge-radius) calc(100% - 1px) of var(--edge-arc) ccw,
+        hline to var(--edge-far),
+        arc to calc(100% - 1px) var(--edge-far) of var(--edge-arc) ccw,
+        vline to var(--edge-radius),
+        arc to var(--edge-far) 1px of var(--edge-arc) ccw,
+        close
+      );
+      animation: perimeter-highlight-once var(--perimeter-duration, 2.2s) linear var(--perimeter-delay, 0ms) both;
+    }
+
+    .perimeter-highlight-loop::before,
+    .perimeter-highlight-loop::after {
+      animation: perimeter-highlight-orbit 5.2s linear infinite;
+    }
+  }
+}

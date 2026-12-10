@@ -24,13 +24,8 @@
 
 .landing-brand {
   display: inline-flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 2px;
+  align-items: center;
   min-height: 44px;
-  color: var(--text-secondary);
-  font-size: 0.75rem;
-  line-height: 1.25;
   text-decoration: none;
 }
 
@@ -130,47 +125,10 @@
   text-decoration: none;
 }
 
-.landing-track-link::before,
-.landing-track-link::after {
-  content: "";
-  position: absolute;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  pointer-events: none;
-  background: #a4e4ff;
-  box-shadow: 0 0 6px 1px #62c8ff;
-}
-
-.landing-track-link::before { inset: 0 auto auto 22%; }
-.landing-track-link::after { inset: auto 22% 0 auto; }
-
-@keyframes landing-track-orbit {
-  from { offset-distance: 0%; }
-  to { offset-distance: 100%; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (offset-path: inset(2px round 10px)) {
-    .landing-track-link { --landing-track-lap: 5.2s; }
-
-    .landing-track-link::before,
-    .landing-track-link::after {
-      inset: 0 auto auto 0;
-      animation: landing-track-orbit var(--landing-track-lap) linear infinite;
-    }
-
-    .landing-track-link::before { offset-path: inset(2px round 10px); }
-
-    .landing-track-link::after {
-      offset-path: inset(-2px round 14px);
-      animation-delay: calc(var(--landing-track-lap) / -2);
-      animation-direction: reverse;
-    }
-  }
-}
-
 .landing-hero-media {
+  --perimeter-radius: var(--landing-photo-radius);
+  --perimeter-duration: 2.5s;
+  --perimeter-delay: 380ms;
   position: relative;
   min-width: 0;
   aspect-ratio: 1.6;
@@ -246,10 +204,6 @@
     min-height: 68px;
   }
 
-  .landing-brand {
-    font-size: 0.6875rem;
-  }
-
   .landing-hero {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
@@ -309,29 +263,6 @@
   .landing-steps li { animation-delay: 110ms; }
   .landing-steps li:nth-child(2) { animation-delay: 160ms; }
   .landing-steps li:nth-child(3) { animation-delay: 210ms; }
-
-  @supports (offset-path: inset(2px round 24px)) {
-    .landing-hero-media::before,
-    .landing-hero-media::after {
-      content: "";
-      position: absolute;
-      z-index: 1;
-      inset: 0 auto auto 0;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      pointer-events: none;
-      background: #b9e4ff;
-      box-shadow: 0 0 8px 2px #4298cc;
-      offset-path: inset(2px round var(--landing-photo-radius));
-      animation: perimeter-pass 1.55s 300ms ease-in-out both;
-    }
-
-    .landing-hero-media::after {
-      animation-delay: 510ms;
-      animation-direction: reverse;
-    }
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

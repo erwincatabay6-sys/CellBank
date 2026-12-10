@@ -10,7 +10,6 @@ function PublicLayout({ children, landing = false, login = false }) {
         <header className="landing-header landing-container">
           <Link className="landing-brand" to="/" aria-label="Cellbank home">
             <ShopWordmark />
-            <span>Repair Management System</span>
           </Link>
           <nav className="landing-header-actions" aria-label="Public navigation">
             <ThemeToggle compact />
