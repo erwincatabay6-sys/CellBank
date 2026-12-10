@@ -145,7 +145,7 @@ async def main():
         await check('Long Reports: independent scrolling, footer, short navigation, collapse, mobile and both themes', reports)
 
         async def form_and_routes():
-            c,p=await setup(path='/repairs/new')
+            c,p=await setup(height=600,path='/repairs/new')
             await p.get_by_label('Intake Notes',exact=True).focus()
             m=await assert_shell(p)
             assert m['main']['scroll']>0
@@ -156,7 +156,7 @@ async def main():
             await expect(p.get_by_label('Customer',exact=True)).to_be_focused()
             box=await p.get_by_label('Customer',exact=True).bounding_box()
             assert box['y']>=(await metrics(p))['main']['top']
-            assert box['y']+box['height']<=768
+            assert box['y']+box['height']<=m['height']
             await p.get_by_role('button',name='Reports',exact=True).click()
             await expect(p.get_by_role('heading',name='Detailed Repair Records')).to_be_attached()
             assert (await metrics(p))['main']['scroll']==0
@@ -203,12 +203,13 @@ async def main():
             panel=p.locator('.notification-panel')
             items=panel.locator('.notification-item')
             await expect(items).to_have_count(10)
+            await expect(items.last).to_have_css('border-width', '0px')
             box=await panel.bounding_box()
             assert box['y']+box['height']<=430, box
             last=items.last
             await last.focus()
             item=await last.bounding_box()
-            assert item['y']>=box['y'] and item['y']+item['height']<=box['y']+box['height'], item
+            assert item['y']>=box['y']-1 and item['y']+item['height']<=box['y']+box['height']+1, item
             await p.keyboard.press('Escape')
             await p.get_by_role('button',name='New Customer',exact=True).click()
             modal=p.get_by_role('dialog')

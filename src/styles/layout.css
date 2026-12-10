@@ -549,6 +549,7 @@
   width: 100%;
 
   padding: 14px 16px;
+  border: 0;
 
   background-color: var(--surface);
   color: var(--text-primary);
@@ -559,10 +560,6 @@
   transition:
     background-color 0.2s ease,
     color 0.2s ease;
-}
-
-.notification-item:last-child {
-  border-bottom: none;
 }
 
 .notification-item:hover {
