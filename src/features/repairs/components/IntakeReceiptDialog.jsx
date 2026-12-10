@@ -1,11 +1,13 @@
+import { useExitProps } from "../../../components/ExitPresence.jsx";
 import { useLayoutEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { Printer, X } from "lucide-react";
+import { Printer, X } from "../../../components/UiIcons.jsx";
 
 import IntakeReceipt from "./IntakeReceipt.jsx";
 import "./intakeReceipt.css";
 
 export default function IntakeReceiptDialog({ repair, device, trigger, onClose }) {
+  const exitProps = useExitProps();
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
   const printRef = useRef(null);
@@ -33,7 +35,7 @@ export default function IntakeReceiptDialog({ repair, device, trigger, onClose }
   }
 
   return createPortal(
-    <dialog
+    <dialog {...exitProps}
       ref={dialogRef}
       className="device-modal status-details-modal intake-receipt-dialog"
       aria-labelledby="intake-receipt-title"

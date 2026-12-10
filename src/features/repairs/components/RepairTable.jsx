@@ -1,5 +1,6 @@
+import ExitPresence from "../../../components/ExitPresence.jsx";
 import { useState } from "react";
-import { ReceiptText } from "lucide-react";
+import { ReceiptText } from "../../../components/UiIcons.jsx";
 import { useNavigate } from "react-router-dom";
 
 import StatusBadge from "../../../components/StatusBadge.jsx";
@@ -47,7 +48,7 @@ function RepairTable({ repairs = [], canOpen = true }) {
                 role="row"
                 className={canOpen ? "repair-row" : undefined}
                 onClick={
-                  canOpen ? () => navigate(`/repairs/${repair.id}`) : undefined
+                  canOpen ? () => navigate(`/repairs/${repair.id}`, { viewTransition: true }) : undefined
                 }
               >
                 <td className="repair-list-reference" role="cell">
@@ -57,7 +58,7 @@ function RepairTable({ repairs = [], canOpen = true }) {
                       type="button"
                       onClick={(event) => {
                         event.stopPropagation();
-                        navigate(`/repairs/${repair.id}`);
+                        navigate(`/repairs/${repair.id}`, { viewTransition: true });
                       }}
                       aria-label={`Open repair ${repair.reference}`}
                     >
@@ -107,14 +108,16 @@ function RepairTable({ repairs = [], canOpen = true }) {
           })}
         </tbody>
       </table>
-      {receipt && (
-        <IntakeReceiptDialog
-          repair={receipt.repair}
-          device={receipt.repair.receiptDevice}
-          trigger={receipt.trigger}
-          onClose={() => setReceipt(null)}
-        />
-      )}
+      <ExitPresence open={Boolean(receipt)}>
+        {receipt && (
+          <IntakeReceiptDialog
+            repair={receipt.repair}
+            device={receipt.repair.receiptDevice}
+            trigger={receipt.trigger}
+            onClose={() => setReceipt(null)}
+          />
+        )}
+      </ExitPresence>
     </div>
   );
 }

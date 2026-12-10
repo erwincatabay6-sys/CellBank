@@ -1,10 +1,11 @@
+import ExitPresence from "../../../components/ExitPresence.jsx";
 import { useEffect, useRef, useState } from "react";
 
 import FieldFeedback from "../../../components/FieldFeedback.jsx";
 import useFeedbackState from "../../../hooks/useFeedbackState.js";
 import FeedbackNotice from "../../../components/FeedbackNotice.jsx";
 
-import { Plus } from "lucide-react";
+import { Plus } from "../../../components/UiIcons.jsx";
 
 import { hasAccess } from "../../../config/accessControl.js";
 import PendingAction from "../../../components/PendingAction.jsx";
@@ -315,8 +316,8 @@ function RepairPayments({
         </div>
       </div>
 
-      {formOpen && canRecordPayments && (
-        <form className="payment-form interaction-enter" onSubmit={handleSubmit}>
+      <ExitPresence open={formOpen} enabled={canRecordPayments} inline>
+        <form className="payment-form interaction-enter" noValidate onSubmit={handleSubmit}>
           <div className="repair-form-group">
             <label htmlFor="payment-amount">Amount</label>
 
@@ -389,7 +390,7 @@ function RepairPayments({
             </button>
           </div>
         </form>
-      )}
+      </ExitPresence>
 
       {payments.length > 0 ? (
         <div className="payment-list" role="region" aria-label="Payment history" tabIndex={0}>

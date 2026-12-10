@@ -25,7 +25,7 @@ export default function ReportColumnChart({ data, ariaLabel, selectedKey, onSele
 
 function ColumnPlot({ data, ariaLabel, selectedKey, onSelect }) {
   const selectable = Boolean(onSelect);
-  const minSlotWidth = selectable ? 54 : data.some((item) => item.label.length > 3) ? 67 : 44;
+  const minSlotWidth = selectable ? 54 : data.some((item) => item.label.length > 3) ? 67 : 38;
   const { ref, width } = useReportChartWidth(Math.max(270, data.length * minSlotWidth + 73));
   const height = 215;
   const padding = { top: 24, right: 10, bottom: 33, left: 61 };
@@ -65,86 +65,56 @@ function ColumnPlot({ data, ariaLabel, selectedKey, onSelect }) {
       aria-label={ariaLabel}
       tabIndex={selectable ? undefined : 0}
     >
-      <svg
-        className="report-column-chart"
-        viewBox={`0 0 ${width} ${height}`}
-        style={{ width }}
-        aria-hidden={!selectable}
-      >
+      <div className={`report-plot ${selectable ? "report-profit-plot" : "report-payment-plot"}`}
+        style={{ width, height }}>
         {Array.from({ length: lastTick - firstTick + 1 }, (_, index) => {
           const value = step * (firstTick + index);
-          const y = yAt(value);
-
           return (
-            <g key={index} aria-hidden="true">
-              <line className="report-chart-grid-line"
-                x1={padding.left} x2={width - padding.right} y1={y} y2={y} />
-              <text className="report-chart-axis-label"
-                x={padding.left - 12} y={y + 4} textAnchor="end">
-                {axisFormatter.format(value)}
-              </text>
-            </g>
+            <div key={index} className={`plot-gridline ${value === 0 ? "plot-zero-axis" : ""}`}
+              aria-hidden="true" style={{ left: padding.left, width: plotWidth, top: yAt(value) }}>
+              <span>{axisFormatter.format(value)}</span>
+            </div>
           );
         })}
-
         {data.map((item, index) => {
-          const centerX = padding.left + slotWidth * (index + 0.5);
           const known = Number.isFinite(item.value);
           const y = known ? yAt(item.value) : baseline;
-          const formatted = formatRepairProfit(item.value);
-          const label = `${item.fullLabel ?? item.label}: ${formatted}`;
+          const negative = known && item.value < 0;
           const selected = selectable && selectedKey === item.key;
+          const formatted = known ? formatRepairProfit(item.value) : "Unavailable";
+          const label = `${item.fullLabel ?? item.label}: ${formatted}`;
+          const Slot = selectable ? "button" : "div";
 
           return (
-            <g key={item.key}
-              className={selectable ? "report-chart-day" : undefined}
-              role={selectable ? "button" : undefined}
-              tabIndex={selectable ? 0 : undefined}
-              aria-label={selectable ? label : undefined}
-              aria-pressed={selectable ? selected : undefined}
-              onClick={selectable ? () => onSelect(item.key) : undefined}
-              onKeyDown={selectable ? (event) => {
-                if (event.key === "Enter" || event.key === " ") {
-                  event.preventDefault();
-                  onSelect(item.key);
-                }
-              } : undefined}>
-              <title>{label}</title>
-              {selectable && (
-                <rect className="report-chart-day-target"
-                  x={centerX - slotWidth / 2 + 1} y={1}
-                  width={slotWidth - 2} height={height - 2} rx={4} />
-              )}
+            <Slot key={item.key} className="plot-column-slot"
+              type={selectable ? "button" : undefined}
+              role={selectable ? undefined : "img"}
+              tabIndex={selectable ? undefined : 0}
+              style={{ left: padding.left + index * slotWidth, width: slotWidth }}
+              aria-label={label} aria-pressed={selectable ? selected : undefined}
+              title={label} onClick={selectable ? () => onSelect(item.key) : undefined}>
               {known && item.value !== 0 && (
                 <>
-                  <rect className="report-column-bar" x={centerX - barWidth / 2}
-                    y={Math.min(y, baseline)} width={barWidth} height={Math.abs(baseline - y)} rx={4} />
-                  <text className="report-column-value" x={centerX}
-                    y={item.value > 0 ? y - 9 : y + 13} textAnchor="middle">
-                    {selectable && formatted.length <= 9 ? formatted : axisFormatter.format(item.value)}
-                  </text>
+                  <span aria-hidden="true" className={`plot-column ${negative ? "plot-column-negative" : ""}`}
+                    style={{ top: Math.min(y, baseline), width: barWidth, height: Math.abs(y - baseline) }} />
+                  <span aria-hidden="true" className="plot-column-value" style={{ top: negative ? y + 2 : y - 18 }}>
+                    {formatted.length * 6 <= slotWidth - 3 ? formatted : axisFormatter.format(item.value)}
+                  </span>
                 </>
               )}
               {selectable && known && item.value === 0 && (
-                <circle className="report-chart-zero" cx={centerX} cy={baseline} r={2.5} />
+                <span aria-hidden="true" className="plot-column-zero" style={{ top: baseline - 2 }} />
               )}
               {selectable && !known && (
-                <text className="report-chart-x-label" x={centerX} y={baseline - 6} textAnchor="middle">N/A</text>
+                <span aria-hidden="true" className="plot-column-value plot-unknown" style={{ top: baseline - 17 }}>N/A</span>
               )}
-              {selected && (
-                <rect className="report-chart-day-selection" x={centerX - 25}
-                  y={height - 28} width={50} height={20} rx={8} />
-              )}
-              <text className="report-chart-x-label" x={centerX} y={height - 14} textAnchor="middle">
+              <span aria-hidden="true" className={`plot-x-label ${selected ? "plot-selected-day" : ""}`}>
                 {item.label}
-              </text>
-            </g>
+              </span>
+            </Slot>
           );
         })}
-
-        <line className="report-chart-axis-line" aria-hidden="true"
-          x1={padding.left} x2={width - padding.right} y1={baseline} y2={baseline} />
-      </svg>
+      </div>
     </div>
   );
 }

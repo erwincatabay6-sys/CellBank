@@ -7,7 +7,7 @@ import FeedbackNotice from "../../../components/FeedbackNotice.jsx";
 
 import { useAuth } from "../../auth/context/AuthContext.jsx";
 
-import { Camera, UserCircle } from "lucide-react";
+import { Camera, UserCircle } from "../../../components/UiIcons.jsx";
 
 function ProfileSettings({ user }) {
   // -----------------------------
@@ -133,7 +133,7 @@ function ProfileSettings({ user }) {
   }
 
   return (
-    <section className="page-content">
+    <section className="page-content" id="profile" tabIndex={-1}>
       {/* =========================
                 HEADER
             ========================== */}
@@ -147,7 +147,7 @@ function ProfileSettings({ user }) {
         </div>
       </div>
 
-      <form className="account-settings-form" onSubmit={handleSubmit}>
+      <form className="account-settings-form" noValidate onSubmit={handleSubmit}>
         {/* =========================
                     PROFILE PICTURE
                 ========================== */}

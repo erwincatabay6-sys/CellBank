@@ -1,4 +1,4 @@
-import { Route, Routes } from "react-router-dom";
+import { Outlet } from "react-router-dom";
 
 import StaffLayout from "../layouts/StaffLayout.jsx";
 
@@ -57,264 +57,47 @@ import NotFoundPage from "../features/errors/pages/NotFoundPage.jsx";
 import { useAuth } from "../features/auth/context/AuthContext.jsx";
 
 function App() {
+  return <div className="cellbank-ui"><Outlet /></div>;
+}
+
+function StaffPage({ permission, children }) {
   const { user } = useAuth();
-
   const currentRoles = user?.roles ?? [];
-  const currentUserName = user?.name ?? "";
-
-  // -----------------------------
-  // STAFF PAGE WRAPPER
-  // -----------------------------
-
-  function renderStaffPage(permission, page) {
-    return (
-      <AccessGuard currentRoles={currentRoles} permission={permission}>
-        <StaffLayout
-          currentRoles={currentRoles}
-          currentUserName={currentUserName}
-        >
-          {page}
-        </StaffLayout>
-      </AccessGuard>
-    );
-  }
-
   return (
-    <Routes>
-      {/* =================================================
-                PUBLIC ROUTES
-            ================================================= */}
-
-      <Route
-        path="/"
-        element={
-          <PublicLayout landing>
-            <LandingPage />
-          </PublicLayout>
-        }
-      />
-
-      <Route
-        path="/track"
-        element={
-          <PublicLayout>
-            <TrackingPage />
-          </PublicLayout>
-        }
-      />
-
-      {/* =================================================
-                AUTHENTICATION ROUTES
-            ================================================= */}
-
-      <Route
-        path="/login"
-        element={
-          <PublicLayout>
-            <LoginPage />
-          </PublicLayout>
-        }
-      />
-
-      <Route
-        path="/forgot-password"
-        element={
-          <PublicLayout>
-            <ForgotPasswordPage />
-          </PublicLayout>
-        }
-      />
-
-      <Route
-        path="/reset-password"
-        element={
-          <PublicLayout>
-            <ResetPasswordPage />
-          </PublicLayout>
-        }
-      />
-
-      <Route
-        path="/verify-email"
-        element={
-          <PublicLayout>
-            <VerifyEmailPage />
-          </PublicLayout>
-        }
-      />
-
-      {/* =================================================
-                ACCESS DENIED
-                MUST REMAIN UNPROTECTED
-            ================================================= */}
-
-      <Route
-        path="/access-denied"
-        element={
-          <PublicLayout>
-            <AccessDeniedPage currentRoles={currentRoles} />
-          </PublicLayout>
-        }
-      />
-
-      {/* =================================================
-                DASHBOARD
-            ================================================= */}
-
-      <Route
-        path="/dashboard"
-        element={renderStaffPage(
-          "dashboard",
-
-          <DashboardPage
-            currentRoles={currentRoles}
-            currentUserName={currentUserName}
-          />,
-        )}
-      />
-
-      {/* =================================================
-                REPAIRS
-            ================================================= */}
-
-      <Route
-        path="/repairs"
-        element={renderStaffPage(
-          "repairs",
-
-          <RepairListPage currentRoles={currentRoles} />,
-        )}
-      />
-
-      <Route
-        path="/repairs/new"
-        element={renderStaffPage(
-          "createRepair",
-
-          <NewRepairPage />,
-        )}
-      />
-
-      <Route
-        path="/repairs/:repairId"
-        element={renderStaffPage(
-          "repairs",
-
-          <RepairWorkspacePage
-            currentRoles={currentRoles}
-            currentUserName={currentUserName}
-          />,
-        )}
-      />
-
-      {/* =================================================
-                CUSTOMERS & DEVICES
-            ================================================= */}
-
-      <Route
-        path="/customers"
-        element={renderStaffPage(
-          "customers",
-
-          <CustomerListPage />,
-        )}
-      />
-
-      <Route
-        path="/customers/:customerId"
-        element={renderStaffPage(
-          "customers",
-
-          <CustomerDetailsPage />,
-        )}
-      />
-
-      <Route
-        path="/customers/:customerId/devices/:deviceId"
-        element={renderStaffPage(
-          "customers",
-
-          <DeviceDetailsPage />,
-        )}
-      />
-
-      {/* =================================================
-                TECHNICIANS
-            ================================================= */}
-
-      <Route
-        path="/technicians"
-        element={renderStaffPage(
-          "technicians",
-
-          <TechnicianPage />,
-        )}
-      />
-
-      <Route
-        path="/technicians/:technicianId"
-        element={renderStaffPage(
-          "technicians",
-
-          <TechnicianDetailsPage />,
-        )}
-      />
-
-      {/* =================================================
-                REPORTS
-            ================================================= */}
-
-      <Route
-        path="/reports"
-        element={renderStaffPage(
-          "reports",
-
-          <ReportsPage />,
-        )}
-      />
-
-      {/* =================================================
-                ADMINISTRATION
-            ================================================= */}
-
-      <Route
-        path="/administration"
-        element={renderStaffPage(
-          "administration",
-
-          <AdministrationPage />,
-        )}
-      />
-
-      {/* =================================================
-                ACCOUNT SETTINGS
-            ================================================= */}
-
-      <Route
-        path="/account"
-        element={renderStaffPage(
-          "accountSettings",
-
-          <AccountSettingsPage
-            currentRoles={currentRoles}
-            currentUserName={currentUserName}
-          />,
-        )}
-      />
-      {/* =================================================
-                    NOT FOUND
-            ================================================= */}
-
-      <Route
-        path="*"
-        element={
-          <PublicLayout>
-            <NotFoundPage />
-          </PublicLayout>
-        }
-      />
-    </Routes>
+    <AccessGuard currentRoles={currentRoles} permission={permission}>
+      <StaffLayout currentRoles={currentRoles} currentUserName={user?.name ?? ""}>
+        {children}
+      </StaffLayout>
+    </AccessGuard>
   );
 }
+
+function AccessDenied() {
+  const { user } = useAuth();
+  return <AccessDeniedPage currentRoles={user?.roles ?? []} />;
+}
+
+export const appRoutes = [
+  { index: true, element: <PublicLayout landing><LandingPage /></PublicLayout> },
+  { path: "track", element: <PublicLayout><TrackingPage /></PublicLayout> },
+  { path: "login", element: <PublicLayout login><LoginPage /></PublicLayout> },
+  { path: "forgot-password", element: <PublicLayout><ForgotPasswordPage /></PublicLayout> },
+  { path: "reset-password", element: <PublicLayout><ResetPasswordPage /></PublicLayout> },
+  { path: "verify-email", element: <PublicLayout><VerifyEmailPage /></PublicLayout> },
+  { path: "access-denied", element: <PublicLayout><AccessDenied /></PublicLayout> },
+  { path: "dashboard", element: <StaffPage permission="dashboard"><DashboardPage /></StaffPage> },
+  { path: "repairs", element: <StaffPage permission="repairs"><RepairListPage /></StaffPage> },
+  { path: "repairs/new", element: <StaffPage permission="createRepair"><NewRepairPage /></StaffPage> },
+  { path: "repairs/:repairId", element: <StaffPage permission="repairs"><RepairWorkspacePage /></StaffPage> },
+  { path: "customers", element: <StaffPage permission="customers"><CustomerListPage /></StaffPage> },
+  { path: "customers/:customerId", element: <StaffPage permission="customers"><CustomerDetailsPage /></StaffPage> },
+  { path: "customers/:customerId/devices/:deviceId", element: <StaffPage permission="customers"><DeviceDetailsPage /></StaffPage> },
+  { path: "technicians", element: <StaffPage permission="technicians"><TechnicianPage /></StaffPage> },
+  { path: "technicians/:technicianId", element: <StaffPage permission="technicians"><TechnicianDetailsPage /></StaffPage> },
+  { path: "reports", element: <StaffPage permission="reports"><ReportsPage /></StaffPage> },
+  { path: "administration", element: <StaffPage permission="administration"><AdministrationPage /></StaffPage> },
+  { path: "account", element: <StaffPage permission="accountSettings"><AccountSettingsPage /></StaffPage> },
+  { path: "*", element: <PublicLayout><NotFoundPage /></PublicLayout> },
+];
 
 export default App;

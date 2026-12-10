@@ -6,7 +6,7 @@ import FeedbackNotice from "../../../components/FeedbackNotice.jsx";
 
 import { requestPasswordRecovery } from "../../../api/authApi.js";
 
-import { ArrowLeft, Mail } from "lucide-react";
+import { ArrowLeft, Mail } from "../../../components/UiIcons.jsx";
 
 import { Link } from "react-router-dom";
 

@@ -1,10 +1,4 @@
-.customer-detail-header {
-  display: grid;
-  gap: 10px;
-}
-
 .customer-detail-breadcrumb,
-.customer-detail-title,
 .customer-detail-contact {
   display: flex;
   align-items: center;
@@ -21,16 +15,6 @@
   color: var(--primary-dark);
 }
 
-.customer-detail-title {
-  justify-content: space-between;
-  gap: 8px 16px;
-}
-
-.customer-detail-title h2 {
-  min-width: 0;
-  margin: 0;
-}
-
 .customer-detail-contact {
   gap: 8px 18px;
   margin: 0;
@@ -44,7 +28,7 @@
   min-width: 0;
 }
 
-.customer-detail-contact svg {
+.customer-detail-contact :is(svg, .ui-icon) {
   vertical-align: text-bottom;
 }
 
@@ -58,7 +42,7 @@
 .customer-detail-tabs {
   display: flex;
   gap: 4px;
-  border-bottom: 1px solid var(--border);
+
   margin-bottom: 16px;
 }
 
@@ -67,7 +51,6 @@
   min-height: 44px;
   padding: 8px 14px;
   border: 0;
-  border-bottom: 2px solid transparent;
   background: transparent;
   color: var(--text-secondary);
   text-align: center;
@@ -75,7 +58,6 @@
 }
 
 .customer-detail-tabs button[aria-selected="true"] {
-  border-bottom-color: var(--primary);
   color: var(--primary-dark);
 }
 
@@ -91,11 +73,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 10px 16px;
-}
-
-.customer-detail-device-toolbar {
   margin-bottom: 14px;
 }
 
@@ -105,7 +83,7 @@
   max-width: 590px;
 }
 
-.customer-detail-device-toolbar .customer-search > svg {
+.customer-detail-device-toolbar .customer-search > :is(svg, .ui-icon) {
   flex-shrink: 0;
 }
 
@@ -115,7 +93,6 @@
 }
 
 .customer-detail-device-table {
-  border: 1px solid var(--border);
   border-radius: 8px;
   overflow: hidden;
 }
@@ -144,7 +121,7 @@
   max-width: 100%;
 }
 
-.customer-detail-device-link svg {
+.customer-detail-device-link :is(svg, .ui-icon) {
   flex-shrink: 0;
 }
 
@@ -174,16 +151,18 @@
   }
 
   .customer-detail-device-mobile {
-    display: block;
+    display: grid;
+    gap: 6px;
     margin: 0;
     padding: 0;
-    border: 1px solid var(--border);
+
     border-radius: 8px;
     list-style: none;
   }
 
-  .customer-detail-device-mobile li + li {
-    border-top: 1px solid var(--border);
+  .customer-detail-device-mobile li:nth-child(odd) {
+    border-radius: 10px;
+    background: var(--surface-muted);
   }
 
   .customer-detail-device-mobile summary {

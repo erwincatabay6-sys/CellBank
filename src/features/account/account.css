@@ -26,8 +26,6 @@
   gap: var(--section-gap);
 
   padding-bottom: var(--section-gap);
-
-  border-bottom: 1px solid var(--border-color);
 }
 
 .profile-picture-preview {
@@ -45,8 +43,6 @@
 
   overflow: hidden;
 
-  border: 1px solid var(--border-color);
-
   border-radius: 50%;
 
   background: var(--background-color);
@@ -60,7 +56,7 @@
   object-fit: cover;
 }
 
-.profile-picture-preview svg {
+.profile-picture-preview :is(svg, .ui-icon) {
   color: var(--text-secondary);
 }
 
@@ -104,8 +100,6 @@
   gap: 6px;
 
   padding: 8px 12px;
-
-  border-left: 2px solid var(--border);
 
   border-radius: 0;
 
@@ -170,7 +164,7 @@
     height: 72px;
   }
 
-  .profile-picture-preview svg {
+  .profile-picture-preview :is(svg, .ui-icon) {
     width: 60px;
     height: 60px;
   }
@@ -184,11 +178,6 @@
     grid-template-columns: 20px minmax(0, 1fr);
     gap: 3px 12px;
     padding: 10px 0;
-    border-left: 0;
-  }
-
-  .account-information-item + .account-information-item {
-    border-top: 1px solid var(--border);
   }
 
   .account-information-icon {
@@ -227,7 +216,7 @@
   margin-bottom: var(--section-gap);
 }
 
-.account-security-heading svg {
+.account-security-heading :is(svg, .ui-icon) {
   flex-shrink: 0;
 
   color: var(--text-secondary);
@@ -312,8 +301,6 @@
   gap: 18px;
 
   padding: 20px;
-
-  border: 1px solid var(--border-color);
 
   border-radius: var(--border-radius);
 

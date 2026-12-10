@@ -3,60 +3,113 @@
   overflow-x: auto;
 }
 
-.report-column-chart {
-  display: block;
-  max-width: none;
-  height: auto;
+.report-plot {
+  position: relative;
+  isolation: isolate;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
 }
 
-.report-column-bar {
-  fill: var(--primary);
+.plot-gridline {
+  position: absolute;
+  height: 1px;
+  background: var(--border);
+  pointer-events: none;
 }
 
-.report-column-bar:hover {
-  fill: var(--primary-dark);
+.plot-gridline span {
+  position: absolute;
+  right: calc(100% + 8px);
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  white-space: nowrap;
 }
 
-.report-column-value {
-  fill: var(--text-primary);
-  font-size: 12px;
-  font-weight: 600;
+.plot-zero-axis { background: var(--chart-axis); }
+
+.plot-column-slot {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
 }
 
-.report-column-chart-wrapper:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
-}
-.report-chart-day {
-  cursor: pointer;
-}
-
-.report-chart-day-target {
-  fill: transparent;
+.plot-column-slot:focus-visible,
+.plot-trend-point:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+  border-radius: 5px;
 }
 
-.report-chart-day:focus-visible {
-  outline: none;
+.report-payment-plot { --plot-brand: var(--ui-chart-payment); }
+.report-profit-plot { --plot-brand: var(--ui-chart-profit); }
+
+.plot-column {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  background: linear-gradient(to bottom, var(--plot-brand), color-mix(in srgb, var(--plot-brand) 9%, transparent));
+  border-radius: 5px 5px 0 0;
+  transform-origin: bottom;
+  animation: chart-grow 420ms cubic-bezier(.2, .75, .25, 1) both;
 }
 
-.report-chart-day:focus-visible .report-chart-day-target {
-  stroke: var(--focus-ring);
-  stroke-width: 2px;
+.plot-column-negative {
+  background: linear-gradient(to top, var(--plot-brand), color-mix(in srgb, var(--plot-brand) 9%, transparent));
+  border-radius: 0 0 5px 5px;
+  transform-origin: top;
 }
 
-.report-chart-day:hover .report-column-bar {
-  fill: var(--primary-dark);
+.plot-x-label,
+.plot-column-value,
+.plot-point-value,
+.plot-column-zero {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
 }
 
-.report-chart-day-selection {
-  fill: var(--primary-soft);
+.plot-x-label { bottom: 8px; color: var(--text-secondary); }
+.plot-selected-day { color: var(--ui-blue); background: var(--ui-blue-well); padding-inline: 5px; border-radius: 5px; font-weight: 700; }
+.plot-column-value, .plot-point-value { color: var(--text-primary); font-weight: 700; }
+.plot-unknown { color: var(--text-secondary); font-weight: 500; }
+.plot-column-zero { width: 5px; height: 5px; border-radius: 50%; background: var(--text-secondary); }
+
+.report-trend-reveal, .report-trend-area { position: absolute; inset: 0; pointer-events: none; }
+.report-trend-reveal { animation: trend-reveal 440ms ease-out both; }
+.report-trend-area {
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--ui-chart-profit) 36%, transparent), transparent) no-repeat;
 }
 
-.report-chart-day[aria-pressed="true"] .report-chart-x-label:last-child {
-  fill: var(--primary-dark);
-  font-weight: 700;
+.report-trend-segment {
+  position: absolute;
+  height: 2px;
+  background: var(--ui-chart-profit);
+  transform-origin: left center;
+  margin-top: -1px;
 }
 
-.report-chart-zero {
-  fill: var(--text-secondary);
+.plot-trend-point {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  translate: -50% -50%;
+  border: 2px solid var(--ui-chart-profit);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.plot-point-value { bottom: 10px; }
+.plot-trend-point .plot-x-label { bottom: auto; }
+
+@keyframes chart-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes trend-reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .plot-column, .report-trend-reveal { animation: none; }
 }

@@ -186,12 +186,12 @@ async def main():
             destinations = ["Dashboard", "Repairs", "Customers", "Technicians"]
             if roles == ["ADMIN"]:
                 destinations += ["Reports", "Administration"]
-            await expect(drawer.get_by_role("navigation").get_by_role("button")).to_have_text(destinations)
+            await expect(drawer.get_by_role("navigation", name="Staff destinations").get_by_role("button")).to_have_text(destinations)
             logout = drawer.get_by_role("button", name="Logout")
             await logout.scroll_into_view_if_needed()
             await assert_in_view(logout, 360, 420)
-            theme_icon = await drawer.get_by_role("switch", name="Dark mode").locator("svg").bounding_box()
-            logout_icon = await logout.locator(".pending-action > span").first.locator("svg").bounding_box()
+            theme_icon = await drawer.get_by_role("switch", name="Dark mode").locator(".ui-icon").bounding_box()
+            logout_icon = await logout.locator(".pending-action > span").first.locator(".ui-icon").bounding_box()
             assert abs(theme_icon["x"] - logout_icon["x"]) <= 1
             assert theme_icon["width"] == logout_icon["width"]
             await expect(drawer.get_by_role("button", name="Close navigation menu")).to_be_in_viewport()
@@ -210,7 +210,7 @@ async def main():
         await page.set_viewport_size({"width": 1440, "height": 900})
         await expect(page.locator(".staff-drawer")).to_have_count(0)
         await expect(page.locator(".sidebar")).to_be_visible()
-        await expect(page.get_by_role("button", name="Collapse sidebar")).to_be_visible()
+        await expect(page.get_by_role("button", name="Expand sidebar")).to_be_visible()
         await expect(page.locator(".header-actions").get_by_role("button", name="Logout")).to_be_visible()
         await expect(page.locator(".main-content")).to_have_css("overflow", "auto")
         await page.close()

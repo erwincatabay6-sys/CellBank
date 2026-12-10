@@ -140,8 +140,6 @@
 .public-form-message {
   padding: 12px 14px;
 
-  border: 1px solid var(--border-color);
-
   border-radius: var(--border-radius);
 
   background: var(--background-color);

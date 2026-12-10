@@ -1,6 +1,6 @@
 import PendingAction from "../../../components/PendingAction.jsx";
 import { useEffect, useState } from "react";
-import { Mail } from "lucide-react";
+import { Mail } from "../../../components/UiIcons.jsx";
 import { Link } from "react-router-dom";
 import { apiRequest } from "../../../api/http.js";
 import { useFeedback } from "../../feedback/FeedbackProvider.jsx";
@@ -69,7 +69,7 @@ export default function ResendTrackingEmail({ repairId, customer }) {
           pendingLabel="Sending tracking email" icon={<Mail size={16} aria-hidden="true" />} reserveLabel="Resend tracking email" />
       </button>
       {missingEmail && <small id={`tracking-email-help-${repairId}`}>
-        <Link to={`/customers/${customer.id}`}>Add a customer email</Link> to send tracking updates.
+        <Link viewTransition to={`/customers/${customer.id}`}>Add a customer email</Link> to send tracking updates.
       </small>}
     </div>
   );

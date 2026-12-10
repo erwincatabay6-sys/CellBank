@@ -1,9 +1,11 @@
+import { useExitProps } from "../../../components/ExitPresence.jsx";
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { X } from "lucide-react";
+import { X } from "../../../components/UiIcons.jsx";
 import StatusBadge from "../../../components/StatusBadge.jsx";
 
 export default function StatusUpdateDetails({ entry, changedBy, timestamp, onClose }) {
+  const exitProps = useExitProps();
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
   const bodyRef = useRef(null);
@@ -19,7 +21,7 @@ export default function StatusUpdateDetails({ entry, changedBy, timestamp, onClo
   }, []);
 
   return createPortal(
-    <dialog
+    <dialog {...exitProps}
       ref={dialogRef}
       className="device-modal status-details-modal"
       aria-labelledby="status-details-title"

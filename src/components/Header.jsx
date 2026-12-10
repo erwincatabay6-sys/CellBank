@@ -1,6 +1,7 @@
+import ExitPresence from "./ExitPresence.jsx";
 import PendingAction from "./PendingAction.jsx";
 import { useEffect, useRef, useState } from "react";
-import { LogOut, Menu } from "lucide-react";
+import { LogOut, Menu } from "../components/UiIcons.jsx";
 import { useLocation, useNavigate } from "react-router-dom";
 import { RequestError } from "../api/http.js";
 
@@ -13,6 +14,8 @@ import Brand from "./Brand.jsx";
 import MobileStaffDrawer from "./MobileStaffDrawer.jsx";
 import NotificationBell from "./NotificationBell.jsx";
 import ThemeToggle from "./ThemeToggle.jsx";
+
+const mobileDrawerQuery = "(max-width: 650px), (max-width: 950px) and (max-height: 500px) and (pointer: coarse)";
 
 function Header({ currentRoles, currentUserName }) {
   const { user, logout } = useAuth();
@@ -30,7 +33,7 @@ function Header({ currentRoles, currentUserName }) {
   }, [location.key]);
 
   useEffect(() => {
-    const mobile = window.matchMedia("(max-width: 650px), (max-width: 950px) and (max-height: 500px) and (pointer: coarse)");
+    const mobile = window.matchMedia(mobileDrawerQuery);
     function handleBreakpoint(event) {
       if (!event.matches) setDrawerOpen(false);
     }
@@ -85,7 +88,7 @@ function Header({ currentRoles, currentUserName }) {
       onClick={handleLogout}
       disabled={loggingOut}
     >
-      <PendingAction pending={loggingOut} label="Logout" pendingLabel="Signing out" icon={<LogOut size={18} aria-hidden="true" />} />
+      <PendingAction pending={loggingOut} label="Logout" pendingLabel="Signing out" icon={<LogOut size={20} aria-hidden="true" />} />
     </button>
   );
 
@@ -108,12 +111,11 @@ function Header({ currentRoles, currentUserName }) {
 
         <div className="header-actions">
           {user?.id != null && <NotificationBell key={user.id} drawerOpen={drawerOpen} />}
-          <ThemeToggle />
           {sessionNotice}
           {logoutButton}
         </div>
       </header>
-      {drawerOpen && (
+      <ExitPresence open={drawerOpen} enabled={window.matchMedia(mobileDrawerQuery).matches}>
         <MobileStaffDrawer
           opener={menuRef.current}
           onDismiss={() => setDrawerOpen(false)}
@@ -124,7 +126,7 @@ function Header({ currentRoles, currentUserName }) {
           {sessionNotice}
           {logoutButton}
         </MobileStaffDrawer>
-      )}
+      </ExitPresence>
     </>
   );
 }

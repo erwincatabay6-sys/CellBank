@@ -1,5 +1,6 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../features/auth/context/AuthContext.jsx";
+import ThemeToggle from "./ThemeToggle.jsx";
 
 import {
   LayoutDashboard,
@@ -10,9 +11,9 @@ import {
   Shield,
   Settings,
   UserCircle,
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-react";
+  PanelLeftClose,
+  PanelLeftOpen,
+} from "../components/UiIcons.jsx";
 
 import {
   hasAccess,
@@ -96,7 +97,7 @@ function Sidebar({ collapsed, onToggle, currentRoles, currentUserName, drawer, o
 
   function selectDestination(path) {
     onNavigate?.();
-    navigate(path);
+    navigate(path, { viewTransition: true });
   }
 
   // -----------------------------
@@ -128,14 +129,7 @@ function Sidebar({ collapsed, onToggle, currentRoles, currentUserName, drawer, o
                 SIDEBAR TOGGLE
             ========================== */}
       {!drawer && <div className="sidebar-top">
-        <button
-          className="sidebar-toggle"
-          type="button"
-          onClick={onToggle}
-          aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-        >
-          {collapsed ? <ChevronRight size={20} /> : <ChevronLeft size={20} />}
-        </button>
+        <ThemeToggle sidebar />
       </div>}
 
       {/* =========================
@@ -157,11 +151,24 @@ function Sidebar({ collapsed, onToggle, currentRoles, currentUserName, drawer, o
             >
               <Icon size={20} />
 
-              {!collapsed && <span>{item.label}</span>}
+              <span className="sidebar-label" aria-hidden="true">{item.label}</span>
             </button>
           );
         })}
       </nav>
+
+      {!drawer && <div className="sidebar-utilities">
+        <button
+          className="sidebar-toggle"
+          type="button"
+          onClick={onToggle}
+          aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          aria-expanded={!collapsed}
+        >
+          {collapsed ? <PanelLeftOpen size={20} /> : <PanelLeftClose size={20} />}
+        </button>
+      </div>}
 
       {/* =========================
                 USER PROFILE
@@ -179,43 +186,31 @@ function Sidebar({ collapsed, onToggle, currentRoles, currentUserName, drawer, o
           <UserCircle className="profile-icon" size={34} />
         )}
 
-        {!collapsed && (
-          <div className="profile-details">
-            <strong>{displayUserName}</strong>
-
-            <span>{currentRoleLabel}</span>
-          </div>
-        )}
-
-        {!drawer && hasAccess(currentRoles, "accountSettings") && (
-          <button
-            className={`account-settings ${
-              location.pathname === "/account" ? "active" : ""
-            }`}
-            type="button"
-            aria-label="Account Settings"
-            aria-current={isActivePath("/account") ? "page" : undefined}
-            title={collapsed ? "Account Settings" : undefined}
-            onClick={() => selectDestination("/account")}
-          >
-            <Settings size={18} />
-          </button>
-        )}
+        <div className="profile-details" aria-hidden={collapsed || undefined}>
+          <strong>{displayUserName}</strong>
+          <span>{currentRoleLabel}</span>
+        </div>
       </div>
+
+      {hasAccess(currentRoles, "accountSettings") && (
+        <nav className="profile-shortcuts" aria-label="Account destinations">
+          <button className="nav-item" type="button" aria-label="Profile" title={collapsed ? "Profile" : undefined}
+            aria-current={location.pathname === "/account" && location.hash === "#profile" ? "page" : undefined}
+            onClick={() => selectDestination("/account#profile")}>
+            <UserCircle size={19} />
+            <span className="sidebar-label" aria-hidden="true">Profile</span>
+          </button>
+          <button className="nav-item" type="button" aria-label="Account Settings" title={collapsed ? "Settings" : undefined}
+            aria-current={location.pathname === "/account" && !location.hash ? "page" : undefined}
+            onClick={() => selectDestination("/account")}>
+            <Settings size={19} />
+            <span className="sidebar-label" aria-hidden="true">Settings</span>
+          </button>
+        </nav>
+      )}
 
       {drawer && (
         <div className="staff-drawer-actions">
-          {hasAccess(currentRoles, "accountSettings") && (
-            <button
-              className={`nav-item ${isActivePath("/account") ? "active" : ""}`}
-              type="button"
-              aria-current={isActivePath("/account") ? "page" : undefined}
-              onClick={() => selectDestination("/account")}
-            >
-              <Settings size={20} aria-hidden="true" />
-              Account Settings
-            </button>
-          )}
           {children}
         </div>
       )}

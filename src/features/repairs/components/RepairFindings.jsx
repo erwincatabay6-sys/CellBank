@@ -1,5 +1,6 @@
+import ExitPresence from "../../../components/ExitPresence.jsx";
 import { useEffect, useRef, useState } from "react";
-import { Plus } from "lucide-react";
+import { Plus } from "../../../components/UiIcons.jsx";
 import FieldFeedback from "../../../components/FieldFeedback.jsx";
 import PendingAction from "../../../components/PendingAction.jsx";
 
@@ -258,10 +259,10 @@ function RepairFindings({
         </FeedbackNotice>
       )}
 
-      {formOpen && canRecord && (
+      <ExitPresence open={formOpen} enabled={canRecord} inline>
         <form
           className="finding-form interaction-enter"
-          onSubmit={handleSubmit}
+          noValidate onSubmit={handleSubmit}
           aria-busy={saving}
         >
           <div className="repair-form-group">
@@ -357,7 +358,7 @@ function RepairFindings({
             </button>
           </div>
         </form>
-      )}
+      </ExitPresence>
 
       {findings.length > 0 ? (
         <div className="findings-list" role="region" aria-label="Saved repair findings" tabIndex={0}>

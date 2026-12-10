@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Search } from "lucide-react";
+import { Search } from "../../../components/UiIcons.jsx";
 
 import useFeedbackState from "../../../hooks/useFeedbackState.js";
 import FeedbackNotice from "../../../components/FeedbackNotice.jsx";
@@ -108,7 +108,7 @@ function TechnicianList({ user }) {
 
   function handleTechnicianClick(technicianId) {
     if (canView && canOpenTechnician(user, technicianId)) {
-      navigate(`/technicians/${technicianId}`);
+      navigate(`/technicians/${technicianId}`, { viewTransition: true });
     }
   }
 
@@ -153,7 +153,7 @@ function TechnicianList({ user }) {
               className="customer-form-error"
               role="alert"
               resetKey={[error, errorVersion]}
-              actions={restricted ? <button type="button" onClick={() => navigate("/account")}>Go to account</button> :
+              actions={restricted ? <button type="button" onClick={() => navigate("/account", { viewTransition: true })}>Go to account</button> :
                 <button
                   type="button"
                   className="create-repair-button"

@@ -1,5 +1,6 @@
+import { useExitProps } from "../../../components/ExitPresence.jsx";
 import { useRef, useState } from "react";
-import { X } from "lucide-react";
+import { X } from "../../../components/UiIcons.jsx";
 
 import useFeedbackState from "../../../hooks/useFeedbackState.js";
 import FeedbackNotice from "../../../components/FeedbackNotice.jsx";
@@ -11,6 +12,7 @@ function CustomerRegistrationModal({
   onClose,
   onSave,
 }) {
+  const exitProps = useExitProps();
   const isEditing = initialCustomer != null;
 
   const [values, setValues] = useState({
@@ -83,6 +85,8 @@ function CustomerRegistrationModal({
 
     if (data.email && data.email.length > 254) {
       errors.email = "Email must not exceed 254 characters.";
+    } else if (event.currentTarget.elements.email.validity.typeMismatch) {
+      errors.email = "Enter a valid email address.";
     }
 
     if (data.address && data.address.length > 255) {
@@ -92,7 +96,9 @@ function CustomerRegistrationModal({
     setFieldErrors(errors);
     setErrorMessage("");
 
-    if (Object.keys(errors).length > 0) {
+    const firstInvalid = Object.keys(errors)[0];
+    if (firstInvalid) {
+      event.currentTarget.elements.namedItem(firstInvalid)?.focus();
       return;
     }
 
@@ -146,7 +152,7 @@ function CustomerRegistrationModal({
   }
 
   return (
-    <div className="modal-backdrop">
+    <div className="modal-backdrop" {...exitProps}>
       <div
         className="device-modal"
         role="dialog"
@@ -179,6 +185,7 @@ function CustomerRegistrationModal({
 
         <form
           className="device-registration-form"
+          noValidate
           onSubmit={handleSubmit}
           aria-busy={saving}
         >

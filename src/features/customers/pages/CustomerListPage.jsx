@@ -1,5 +1,6 @@
+import ExitPresence from "../../../components/ExitPresence.jsx";
 import { useState } from "react";
-import { Plus, Search } from "lucide-react";
+import { Plus, Search } from "../../../components/UiIcons.jsx";
 import { useNavigate } from "react-router-dom";
 
 import useFeedbackState from "../../../hooks/useFeedbackState.js";
@@ -92,7 +93,7 @@ function CustomerListPage() {
             className="customer-form-error"
             role="alert"
             resetKey={[loadError]}
-            actions={restricted ? <button type="button" className="secondary-repair-button" onClick={() => navigate("/dashboard")}>Back to dashboard</button> :
+            actions={restricted ? <button type="button" className="secondary-repair-button" onClick={() => navigate("/dashboard", { viewTransition: true })}>Back to dashboard</button> :
               <button
                 className="secondary-repair-button"
                 type="button"
@@ -144,7 +145,7 @@ function CustomerListPage() {
             <CustomerTable
               customers={filteredCustomers}
               onCustomerClick={(customerId) =>
-                navigate(`/customers/${customerId}`)
+                navigate(`/customers/${customerId}`, { viewTransition: true })
               }
             />
           ) : (
@@ -166,12 +167,12 @@ function CustomerListPage() {
         ) : null}
       </section>
 
-      {customerModalOpen && (
+      <ExitPresence open={customerModalOpen}>
         <CustomerRegistrationModal
           onClose={() => setCustomerModalOpen(false)}
           onSave={handleCustomerSave}
         />
-      )}
+      </ExitPresence>
     </>
   );
 }

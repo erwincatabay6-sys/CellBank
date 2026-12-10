@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import StatusBadge from "../../../components/StatusBadge.jsx";
+import { ClipboardList, Clock } from "../../../components/UiIcons.jsx";
 import CustomerRecordPagination from "../../customers/components/CustomerRecordPagination.jsx";
 
 const REPAIRS_PER_PAGE = 5;
@@ -13,6 +14,7 @@ export default function TechnicianRepairPanel({
     {
       id: "active",
       label: "Active repairs",
+      icon: ClipboardList,
       repairs: activeRepairs,
       emptyTitle: "No active repairs",
       emptyMessage: "This technician currently has no active repair assignments.",
@@ -20,6 +22,7 @@ export default function TechnicianRepairPanel({
     {
       id: "history",
       label: "Repair history",
+      icon: Clock,
       repairs: repairHistory,
       emptyTitle: "No repair history",
       emptyMessage: "Completed or cancelled repairs will appear here.",
@@ -41,50 +44,58 @@ export default function TechnicianRepairPanel({
   }
 
   return (
-    <section className="page-content technician-detail-repairs">
-      <div className="technician-detail-tabs" role="tablist" aria-label="Technician repairs">
-        {tabs.map(({ id, label, repairs }, index) => (
+    <>
+      <div className="pill-tab-list technician-detail-tabs" role="tablist" aria-label="Technician repairs">
+        {tabs.map(({ id, label, repairs, icon: Icon }, index) => (
           <button
             key={id}
             id={`technician-tab-${id}`}
             type="button"
             role="tab"
+            className="pill-tab"
             aria-selected={selected === id}
             aria-controls={`technician-panel-${id}`}
             tabIndex={selected === id ? 0 : -1}
             onClick={() => setSelected(id)}
             onKeyDown={(event) => handleKeyDown(event, index)}
           >
-            {label} ({repairs.length})
+            <Icon size={18} />
+            <span>{label} ({repairs.length})</span>
           </button>
         ))}
       </div>
 
-      {tabs.map(({ id, label, repairs, emptyTitle, emptyMessage }) => (
-        <div
-          key={id}
-          id={`technician-panel-${id}`}
-          role="tabpanel"
-          aria-labelledby={`technician-tab-${id}`}
-          tabIndex={0}
-          hidden={selected !== id}
-        >
-          {repairs.length ? (
-            <TechnicianRepairList
-              label={label}
-              repairs={repairs}
-              canViewRepairs={canViewRepairs}
-              onRepairClick={onRepairClick}
-            />
-          ) : (
-            <div className="workspace-empty-state">
-              <strong>{emptyTitle}</strong>
-              <p>{emptyMessage}</p>
+      <section className="page-content technician-detail-repairs">
+        <div className="workspace-panels">
+          {tabs.map(({ id, label, repairs, emptyTitle, emptyMessage }) => (
+            <div
+              key={id}
+              id={`technician-panel-${id}`}
+              role="tabpanel"
+              className="workspace-tab-content"
+              aria-labelledby={`technician-tab-${id}`}
+              tabIndex={0}
+              hidden={selected !== id}
+              inert={selected !== id}
+            >
+              {repairs.length ? (
+                <TechnicianRepairList
+                  label={label}
+                  repairs={repairs}
+                  canViewRepairs={canViewRepairs}
+                  onRepairClick={onRepairClick}
+                />
+              ) : (
+                <div className="workspace-empty-state">
+                  <strong>{emptyTitle}</strong>
+                  <p>{emptyMessage}</p>
+                </div>
+              )}
             </div>
-          )}
+          ))}
         </div>
-      ))}
-    </section>
+      </section>
+    </>
   );
 }
 

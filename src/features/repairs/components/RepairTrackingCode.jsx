@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Copy } from "lucide-react";
+import { Copy } from "../../../components/UiIcons.jsx";
 
 import ResendTrackingEmail from "./ResendTrackingEmail.jsx";
 import useFeedbackState from "../../../hooks/useFeedbackState.js";

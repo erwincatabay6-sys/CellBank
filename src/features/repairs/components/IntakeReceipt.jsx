@@ -11,30 +11,12 @@ function TrackingQr({ url }) {
   qr.addData(url);
   qr.make();
 
-  const size = qr.getModuleCount();
-  const border = 4;
-  const dimension = size + border * 2;
-  const modules = [];
-
-  for (let row = 0; row < size; row++) {
-    for (let column = 0; column < size; column++) {
-      if (qr.isDark(row, column)) {
-        modules.push(`M${column + border} ${row + border}h1v1h-1z`);
-      }
-    }
-  }
-
+  const pixelsPerModule = 5;
+  const dimension = (qr.getModuleCount() + 8) * pixelsPerModule;
   return (
-    <svg
-      className="intake-receipt-qr"
-      viewBox={`0 0 ${dimension} ${dimension}`}
-      shapeRendering="crispEdges"
-      role="img"
-      aria-label="QR code for public repair tracking"
-    >
-      <rect width={dimension} height={dimension} fill="#fff" />
-      <path d={modules.join("")} fill="#000" />
-    </svg>
+    <img className="intake-receipt-qr" width={dimension} height={dimension}
+      src={qr.createDataURL(pixelsPerModule, 4 * pixelsPerModule)}
+      alt="QR code for public repair tracking" />
   );
 }
 

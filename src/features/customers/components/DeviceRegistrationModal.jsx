@@ -1,5 +1,6 @@
+import { useExitProps } from "../../../components/ExitPresence.jsx";
 import { useRef, useState } from "react";
-import { X } from "lucide-react";
+import { X } from "../../../components/UiIcons.jsx";
 
 import useFeedbackState from "../../../hooks/useFeedbackState.js";
 import FeedbackNotice from "../../../components/FeedbackNotice.jsx";
@@ -27,6 +28,7 @@ function DeviceRegistrationModal({
   onClose,
   onSave,
 }) {
+  const exitProps = useExitProps();
   const isEditing = initialDevice != null;
 
   const [values, setValues] = useState({
@@ -110,7 +112,9 @@ function DeviceRegistrationModal({
     setFieldErrors(errors);
     setErrorMessage("");
 
-    if (Object.keys(errors).length > 0) {
+    const firstInvalid = Object.keys(errors)[0];
+    if (firstInvalid) {
+      event.currentTarget.elements.namedItem(firstInvalid)?.focus();
       return;
     }
 
@@ -166,7 +170,7 @@ function DeviceRegistrationModal({
   }
 
   return (
-    <div className="modal-backdrop">
+    <div className="modal-backdrop" {...exitProps}>
       <div
         className="device-modal"
         role="dialog"
@@ -199,6 +203,7 @@ function DeviceRegistrationModal({
 
         <form
           className="device-registration-form"
+          noValidate
           onSubmit={handleSubmit}
           aria-busy={saving}
         >

@@ -1,7 +1,8 @@
+import { useExitProps } from "../../../components/ExitPresence.jsx";
 import PendingAction from "../../../components/PendingAction.jsx";
 import { useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Mail, X } from "lucide-react";
+import { Mail, X } from "../../../components/UiIcons.jsx";
 
 import useCountdown from "../../../hooks/useCountdown.js";
 import "../../auth/emailChallenge.css";
@@ -10,6 +11,7 @@ export default function EmailChangeDialog({
   trigger, fallbackFocus, status, statusError, refreshStatus, profileRefreshNeeded,
   action, error, notice, retryDeadline, onAction, onClose,
 }) {
+  const exitProps = useExitProps();
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
   const inputRef = useRef(null);
@@ -65,7 +67,7 @@ export default function EmailChangeDialog({
   }
 
   return createPortal(
-    <dialog ref={dialogRef} className="device-modal status-details-modal staff-email-dialog"
+    <dialog {...exitProps} ref={dialogRef} className="device-modal status-details-modal staff-email-dialog"
       aria-labelledby="staff-email-dialog-title" onKeyDown={trapTab}
       onCancel={(event) => { event.preventDefault(); onClose(); }}>
       <button ref={closeRef} type="button" className="modal-close-button staff-email-close"

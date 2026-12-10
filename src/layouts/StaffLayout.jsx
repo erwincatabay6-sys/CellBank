@@ -5,7 +5,7 @@ import Header from "../components/Header.jsx";
 import Sidebar from "../components/Sidebar.jsx";
 
 function StaffLayout({ children, currentRoles, currentUserName }) {
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(true);
   const location = useLocation();
 
   function toggleSidebar() {
@@ -29,7 +29,7 @@ function StaffLayout({ children, currentRoles, currentUserName }) {
 
         <main
           key={location.pathname}
-          className="main-content page-transition"
+          className="main-content"
           tabIndex={0}
           aria-label="Workspace content"
         >

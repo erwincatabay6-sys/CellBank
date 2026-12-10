@@ -1,9 +1,25 @@
-import { Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "./UiIcons.jsx";
 import { useTheme } from "../features/theme/ThemeContext.jsx";
 
-export default function ThemeToggle({ drawer = false }) {
+export default function ThemeToggle({ drawer = false, compact = false, sidebar = false }) {
   const { theme, toggleTheme } = useTheme();
   const label = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+
+  if (!drawer && !compact) {
+    return (
+      <button className="icon-button theme-toggle theme-choice" type="button"
+        aria-label={label} title={label} onClick={toggleTheme}>
+        <span className={theme === "light" ? "selected" : ""}>
+          <Sun size={16} />
+          {sidebar && <span className="sidebar-label" aria-hidden="true">Light</span>}
+        </span>
+        <span className={theme === "dark" ? "selected" : ""}>
+          <Moon size={16} />
+          {sidebar && <span className="sidebar-label" aria-hidden="true">Dark</span>}
+        </span>
+      </button>
+    );
+  }
 
   if (drawer) {
     return (
@@ -25,9 +41,9 @@ export default function ThemeToggle({ drawer = false }) {
       onClick={toggleTheme}
     >
       {theme === "dark" ? (
-        <Sun size={20} aria-hidden="true" />
+        <Sun size={20} />
       ) : (
-        <Moon size={20} aria-hidden="true" />
+        <Moon size={20} />
       )}
     </button>
   );

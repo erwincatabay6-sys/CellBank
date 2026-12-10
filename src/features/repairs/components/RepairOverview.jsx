@@ -1,5 +1,7 @@
+import ExitPresence from "../../../components/ExitPresence.jsx";
 import { useEffect, useRef, useState } from "react";
 
+import { ClipboardList } from "../../../components/UiIcons.jsx";
 import FieldFeedback from "../../../components/FieldFeedback.jsx";
 import useFeedbackState from "../../../hooks/useFeedbackState.js";
 import FeedbackNotice from "../../../components/FeedbackNotice.jsx";
@@ -53,7 +55,6 @@ function formatTimestamp(value) {
 function RepairOverview({
   feedbackVersion,
   repair,
-  device,
   customer,
   coordinationRoles = [],
   estimatedCost,
@@ -66,7 +67,6 @@ function RepairOverview({
   disabled = false,
   categoryBlocked = false,
   categoryError = "",
-  categoryMessage = "",
 }) {
   const [categoryFormOpen, setCategoryFormOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState("");
@@ -169,17 +169,19 @@ function RepairOverview({
     }
   }
 
-  const fields = [
-    ["Reported Problem", repair.reportedProblem],
-    ["Service Type", serviceLabels[repair.serviceType] ?? repair.serviceType],
-    ["Estimated Cost", formatMoney(estimatedCost, "Not estimated")],
-    ["Agreed Price", formatMoney(agreedPrice, "Not recorded")],
+  const intakeFields = [
+    ["Service Type", serviceLabels[repair.serviceType] ?? (repair.serviceType || "Not recorded")],
     ["Accessories Received", repair.accessoriesReceived || "None recorded"],
     ["Intake Notes", repair.intakeNotes || "None recorded"],
+  ];
+  const pricingFields = [
+    ["Estimated Cost", formatMoney(estimatedCost, "Not estimated")],
+    ["Agreed Price", formatMoney(agreedPrice, "Not recorded")],
+  ];
+  const activityFields = [
     ["Created By", staffName(repair.createdById)],
     ["Created At", formatTimestamp(repair.createdAt)],
     ["Updated At", formatTimestamp(repair.updatedAt)],
-    ["Tracking Code", repair.trackingCode],
   ];
 
   const displayedError = (!localErrorField && localError) || categoryError;
@@ -187,56 +189,49 @@ function RepairOverview({
   return (
     <>
       <section className="page-content repair-overview">
-        <h3>Repair Overview</h3>
+        <h3 className="repair-overview-title">Repair Overview</h3>
 
-        <div className="repair-overview-grid">
-          {fields.map(([label, value]) => (
-            <div
-              key={label}
-              className={
-                label === "Reported Problem" || label === "Intake Notes"
-                  ? "overview-wide"
-                  : undefined
-              }
-            >
-              <span>{label}</span>
+        <div className="repair-overview-problem">
+          <h4><ClipboardList size={16} /> Reported Problem</h4>
+          <p>{repair.reportedProblem || "Not recorded"}</p>
+        </div>
 
-              {label === "Tracking Code" &&
-              typeof value === "string" &&
-              value.trim() ? (
-                <RepairTrackingCode
-                  key={`${repair.id}:${value}`}
-                  code={value}
-                  repairId={repair.id}
-                  customer={customer}
-                  canResend={coordinationRoles.some((role) =>
-                    ["ADMIN", "FRONT_DESK"].includes(role),
-                  )}
-                />
-              ) : (
-                <strong
-                  style={{
-                    whiteSpace: "pre-wrap",
-                    overflowWrap: "anywhere",
-                  }}
-                >
-                  {label === "Tracking Code" ? "Not available" : value}
-                </strong>
-              )}
-            </div>
-          ))}
+        <div className="repair-overview-details">
+          <div className="repair-overview-intake">
+            <h4>Intake Details</h4>
+            <OverviewFields fields={intakeFields} />
+          </div>
+
+          <div>
+            <h4>Pricing</h4>
+            <OverviewFields fields={pricingFields} />
+          </div>
+
+          <div className="repair-overview-tracking">
+            <h4>Tracking Code</h4>
+            {repair.trackingCode?.trim() ? (
+              <RepairTrackingCode
+                key={`${repair.id}:${repair.trackingCode}`}
+                code={repair.trackingCode}
+                repairId={repair.id}
+                customer={customer}
+                canResend={coordinationRoles.some((role) => ["ADMIN", "FRONT_DESK"].includes(role))}
+              />
+            ) : <p>Not available</p>}
+          </div>
+        </div>
+
+        <div className="repair-overview-activity">
+          <h4>Repair Activity</h4>
+          <OverviewFields fields={activityFields} />
         </div>
       </section>
 
       <section className="page-content repair-overview repair-category-section">
-        <div className="workspace-section-header">
+        <div className="workspace-section-header repair-category-header">
           <div>
-            <h3>Problem Category</h3>
-
-            <p className="workspace-section-description">
-              The primary problem recorded for this repair helps identify
-              similar problems across this device’s repair visits.
-            </p>
+            <h3 className="repair-overview-title">Problem Category</h3>
+            <strong className="repair-category-value">{getProblemCategoryLabel(repair.problemCategory)}</strong>
           </div>
 
           {canEditCategory && (
@@ -247,9 +242,7 @@ function RepairOverview({
               disabled={controlsDisabled}
               aria-expanded={categoryFormOpen}
             >
-              {repair.problemCategory == null
-                ? "Set Category"
-                : "Update Category"}
+              {repair.problemCategory == null ? "Set Category" : "Update Category"}
             </button>
           )}
         </div>
@@ -266,17 +259,10 @@ function RepairOverview({
           </FeedbackNotice>
         )}
 
-        <div className="repair-overview-grid">
-          <div>
-            <span>Current Category</span>
-            <strong>{getProblemCategoryLabel(repair.problemCategory)}</strong>
-          </div>
-        </div>
-
-        {categoryFormOpen && canEditCategory && (
+        <ExitPresence open={categoryFormOpen} enabled={canEditCategory} inline>
           <form
             className="repair-form"
-            onSubmit={handleCategorySubmit}
+            noValidate onSubmit={handleCategorySubmit}
             aria-busy={categorySaving}
           >
             <div className="repair-form-grid">
@@ -339,9 +325,22 @@ function RepairOverview({
               </button>
             </div>
           </form>
-        )}
+        </ExitPresence>
       </section>
     </>
+  );
+}
+
+function OverviewFields({ fields }) {
+  return (
+    <dl className="repair-overview-fields">
+      {fields.map(([label, value]) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 

@@ -156,13 +156,14 @@ async def main():
                 await page.mouse.move(0, 0)
                 await page.screenshot(path=output/'reports-after-mobile-390.png')
 
-            volume = page.get_by_role('img', name='Monthly repair volume')
-            await expect(volume).to_have_accessible_description('Jan 2026: 2; Feb 2026: 4; Mar 2026: 2')
-            await expect(volume.locator('.report-chart-point-value')).to_have_text(['2', '4', '2'])
-            baseline = await volume.locator('.report-chart-axis-line').bounding_box()
-            month_label = await volume.locator('.report-chart-x-label').first.bounding_box()
+            volume = page.get_by_role('region', name='Line chart showing repair volume over time')
+            for label in ['Jan 2026: 2 repairs', 'Feb 2026: 4 repairs', 'Mar 2026: 2 repairs']:
+                await expect(volume.get_by_role('img', name=label, exact=True)).to_be_visible()
+            await expect(volume.locator('.plot-point-value')).to_have_text(['2', '4', '2'])
+            baseline = await volume.locator('.plot-zero-axis').bounding_box()
+            month_label = await volume.locator('.plot-x-label').first.bounding_box()
             assert month_label['y'] - baseline['y'] >= 8
-            await expect(charts.get_by_text('View chart data')).to_have_count(0)
+            await expect(charts.get_by_role('button', name='View data')).to_have_count(0)
             await page.get_by_role('searchbox', name='Search repair records').fill('Pixel')
             await page.get_by_label('Filter by repair status').select_option('IN_PROGRESS')
             await page.get_by_label('Filter by technician').select_option('1')
@@ -183,18 +184,23 @@ async def main():
             await expect(finance.get_by_text('including payments recorded outside that period.', exact=False)).to_be_visible()
             await expect(finance.get_by_text('boundary months may cover only part of the month.', exact=False)).to_be_visible()
             await expect(finance.get_by_role('heading', name='Payments Received by Month — Jan 2026 – Mar 2026')).to_be_visible()
-            await expect(finance.locator('.report-column-bar')).to_have_count(3)
-            chart_data = finance.locator('.report-chart-data summary')
+            payments_chart = finance.get_by_role('region', name='Monthly payments received: Jan 2026 – Mar 2026')
+            await expect(payments_chart.get_by_role('img')).to_have_count(3)
+            chart_data = finance.get_by_role('button', name='View data')
             if width < 400:
                 await chart_data.tap()
             else:
                 await chart_data.focus()
                 await chart_data.press('Enter')
-            chart_table = finance.get_by_role('table', name='Monthly payments received: Jan 2026 – Mar 2026')
+            data_dialog = page.get_by_role('dialog', name='Payments Received by Month')
+            await expect(data_dialog).to_have_accessible_description('Jan 2026 – Mar 2026')
+            chart_table = data_dialog.get_by_role('table')
             await expect(chart_table.get_by_role('row', name='Feb ₱700.00')).to_be_visible()
             await expect(chart_table.get_by_role('row', name='Mar ₱2,500.00')).to_be_visible()
             await expect(chart_table.get_by_role('row', name='Apr', exact=False)).to_have_count(0)
-            await chart_data.click()
+            await page.keyboard.press('Escape')
+            await expect(data_dialog).to_have_count(0)
+            await expect(chart_data).to_be_focused()
             payment_filter = finance.get_by_label('Filter by payment status')
             await payment_filter.select_option('Partially Paid')
             await expect(finance.get_by_text('Showing 2 of 8 financial records')).to_be_visible()
@@ -207,14 +213,14 @@ async def main():
                 assert await wide_table.evaluate('(e) => e.scrollLeft') > 0
                 await wide_table.evaluate('(e) => { e.scrollLeft = 0; }')
                 assert await page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-                assert await finance.locator('.report-column-chart-wrapper').evaluate('(e) => e.scrollWidth <= e.clientWidth + 1')
+                assert await payments_chart.evaluate('(e) => e.scrollWidth <= e.clientWidth + 1')
 
             if width in (1440, 360):
                 if width == 360:
                     await page.mouse.move(0, 0)
                     await page.set_viewport_size({'width': width, 'height': 1040})
                 await page.evaluate('document.activeElement.blur()')
-                await finance.locator('.report-payment-chart-card').evaluate("(element) => element.scrollIntoView({block:'start'})")
+                await finance.locator('.payments-chart-header').evaluate("(element) => element.scrollIntoView({block:'start'})")
                 assert await page.evaluate('scrollY === 0')
                 await page.screenshot(path=output / f'reports-financial-{width}.png')
                 if width == 360:
@@ -253,7 +259,7 @@ async def main():
                 assert calls[-1] == (START, None)
                 await page.get_by_role('button', name='All Time').click()
                 await expect(page.locator('.report-selected-period')).to_have_text('All Time')
-                await expect(volume.locator('.report-chart-x-label')).to_have_text([
+                await expect(volume.locator('.plot-x-label')).to_have_text([
                     'Dec 2025', 'Jan 2026', 'Feb 2026', 'Mar 2026',
                 ])
                 await expect(finance.get_by_text('Monthly payments for the current year.', exact=False)).to_be_visible()
@@ -263,8 +269,8 @@ async def main():
                 await expect(page.get_by_role('alert').filter(has_text='Start Date cannot be later')).to_be_visible()
                 await expect(overview).to_have_count(0)
                 await dates(page, '2026-01-18', '2026-01-18')
-                await expect(page.locator('.report-chart-point')).to_have_count(1)
-                await expect(page.locator('.report-chart-point')).to_be_visible()
+                await expect(page.locator('.plot-trend-point')).to_have_count(1)
+                await expect(page.locator('.plot-trend-point')).to_be_visible()
                 await dates(page, '2026-05-01', '2026-05-31')
                 await expect(page.get_by_text('No data is available for the selected period.')).to_be_visible()
                 await expect(page.locator('.report-status-list dd')).to_have_text(['0']*7)

@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import FeedbackNotice from "../../../components/FeedbackNotice.jsx";
 import StatusBadge from "../../../components/StatusBadge.jsx";
 
-import { CalendarDays, RotateCcw, Search } from "lucide-react";
+import { CalendarDays, RotateCcw, Search } from "../../../components/UiIcons.jsx";
 
 import { getReport } from "../../../api/reportApi.js";
 import { hasAccess } from "../../../config/accessControl.js";
@@ -231,7 +231,7 @@ function ReportsContent({ user }) {
   });
 
   function handleRepairClick(repairId) {
-    navigate(`/repairs/${repairId}`);
+    navigate(`/repairs/${repairId}`, { viewTransition: true });
   }
 
   function handleClearPeriod() {

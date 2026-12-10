@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { Plus, Search } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { Plus, Search } from "../../../components/UiIcons.jsx";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 import useFeedbackState from "../../../hooks/useFeedbackState.js";
 import FeedbackNotice from "../../../components/FeedbackNotice.jsx";
@@ -10,7 +10,7 @@ import {
   getRepairTechnicians,
 } from "../../../api/repairApi.js";
 import { getCustomers } from "../../../api/customerApi.js";
-import { hasRole } from "../../../config/accessControl.js";
+import { hasAccess, hasRole } from "../../../config/accessControl.js";
 import { useAuth } from "../../auth/context/AuthContext.jsx";
 import RepairTable from "../components/RepairTable.jsx";
 
@@ -34,6 +34,9 @@ function RepairListPage() {
 }
 
 function RepairList({ user }) {
+  const [searchParams] = useSearchParams();
+  const choosingAssistantRepair = searchParams.get("view") === "assistant" &&
+    hasAccess(user?.roles, "aiTroubleshooting");
   const navigate = useNavigate();
 
   const canCreateRepair =
@@ -201,6 +204,9 @@ function RepairList({ user }) {
     <div className="repair-list-page">
       <section className="page-header">
         <h2>Repairs</h2>
+        {choosingAssistantRepair && (
+          <p role="status">Open a repair you can troubleshoot, then select AI Troubleshooting.</p>
+        )}
         <p>Manage and monitor Cellbank repair jobs.</p>
       </section>
 
@@ -247,7 +253,7 @@ function RepairList({ user }) {
           <button
             className="new-repair-button"
             type="button"
-            onClick={() => navigate("/repairs/new")}
+            onClick={() => navigate("/repairs/new", { viewTransition: true })}
           >
             <Plus size={18} />
             <span>New Repair</span>
@@ -268,7 +274,7 @@ function RepairList({ user }) {
             className="customer-form-error"
             role="alert"
             resetKey={[loadError, loadErrorVersion]}
-            actions={restricted ? <button type="button" onClick={() => navigate("/dashboard")}>Back to dashboard</button> :
+            actions={restricted ? <button type="button" onClick={() => navigate("/dashboard", { viewTransition: true })}>Back to dashboard</button> :
               <button
                 className="secondary-repair-button"
                 type="button"

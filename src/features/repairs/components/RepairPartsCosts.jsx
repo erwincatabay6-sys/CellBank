@@ -1,6 +1,7 @@
+import ExitPresence from "../../../components/ExitPresence.jsx";
 import PendingAction from "../../../components/PendingAction.jsx";
 import { useEffect, useRef, useState } from "react";
-import { Plus } from "lucide-react";
+import { Plus } from "../../../components/UiIcons.jsx";
 
 import FieldFeedback from "../../../components/FieldFeedback.jsx";
 import useFeedbackState from "../../../hooks/useFeedbackState.js";
@@ -457,10 +458,10 @@ function RepairPartsCosts({
           </div>
         </div>
 
-        {estimateFormOpen && canEditEstimatedCost && (
+        <ExitPresence open={estimateFormOpen} enabled={canEditEstimatedCost} inline>
           <form
             className="price-agreement-form"
-            onSubmit={handleEstimateSubmit}
+            noValidate onSubmit={handleEstimateSubmit}
             aria-busy={saving}
           >
             <div className="repair-form-group">
@@ -516,12 +517,12 @@ function RepairPartsCosts({
               </button>
             </div>
           </form>
-        )}
+        </ExitPresence>
 
-        {priceFormOpen && canEditAgreedPrice && (
+        <ExitPresence open={priceFormOpen} enabled={canEditAgreedPrice} inline>
           <form
             className="price-agreement-form"
-            onSubmit={handlePriceSubmit}
+            noValidate onSubmit={handlePriceSubmit}
             aria-busy={saving}
           >
             <div className="repair-form-group">
@@ -575,7 +576,7 @@ function RepairPartsCosts({
               </button>
             </div>
           </form>
-        )}
+        </ExitPresence>
       </div>
 
       <div className="parts-section-header">
@@ -598,10 +599,10 @@ function RepairPartsCosts({
         )}
       </div>
 
-      {partFormOpen && canEditPartsCosts && (
+      <ExitPresence open={partFormOpen} enabled={canEditPartsCosts} inline>
         <form
           className="part-form interaction-enter"
-          onSubmit={handlePartSubmit}
+          noValidate onSubmit={handlePartSubmit}
           aria-busy={saving}
         >
           <div className="repair-form-grid">
@@ -706,7 +707,7 @@ function RepairPartsCosts({
             </button>
           </div>
         </form>
-      )}
+      </ExitPresence>
 
       {parts.length > 0 ? (
         <>

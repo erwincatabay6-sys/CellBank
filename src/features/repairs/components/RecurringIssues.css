@@ -1,0 +1,41 @@
+.recurring-issues {
+  min-width: 0;
+}
+
+.recurring-issues .recurring-issues-heading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 4px;
+  font-size: 0.875rem;
+}
+
+.recurring-issues-heading .ui-icon {
+  color: var(--status-warning-text);
+}
+
+.recurring-issues-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recurring-issues-list li {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  max-width: 100%;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background-color: var(--surface);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.recurring-issues-list li span {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}

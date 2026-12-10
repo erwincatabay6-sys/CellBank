@@ -25,12 +25,15 @@ async def main():
             page.on('pageerror', lambda error: errors.append(str(error)))
             await page.goto(BASE)
             await expect(page.locator('html')).to_have_attribute('data-theme', theme)
+            logo = page.get_by_role('link', name='Cellbank home').get_by_role('img', name='Cellbank')
+            await expect(logo).to_be_visible()
+            logo_src = await logo.get_attribute('src')
             for width, height in [(1440,900), (1366,768), (768,1024), (390,844), (320,568), (844,390)]:
                 await page.set_viewport_size({'width':width, 'height':height})
                 await expect(page.get_by_role('link', name='Track Your Repair', exact=True)).to_have_count(1)
                 await expect(page.get_by_role('link', name='Staff Sign In', exact=True)).to_have_count(1)
-                await expect(page.locator('.header-brand-subtitle')).to_have_text('Repair Management System')
-                await expect(page.locator('.header-brand-icon')).to_be_visible()
+                await expect(page.locator('.landing-brand')).to_have_text('')
+                await expect(logo).to_be_visible()
                 await expect(page.get_by_role('heading', level=1)).to_have_count(1)
                 assert await page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (theme,width)
                 for selector in ['.landing-sign-in', '.landing-steps p', '.landing-hero p']:
@@ -40,7 +43,7 @@ async def main():
                     assert box['height'] >= 44 and box['width'] >= 44
                 if width <= 760:
                     action = await page.locator('.landing-track-link').bounding_box()
-                    art = await page.locator('.landing-illustration').bounding_box()
+                    art = await page.locator('.landing-hero-media').bounding_box()
                     assert art['y'] > action['y'] + action['height']
                     assert action['y'] + action['height'] <= height
                     steps = await page.locator('.landing-steps li').evaluate_all('(nodes) => nodes.map(e => e.getBoundingClientRect().top)')
@@ -68,13 +71,13 @@ async def main():
                 assert await page.locator(selector).evaluate('(e) => getComputedStyle(e).outlineStyle !== "none"')
             await page.keyboard.press('Enter')
             await expect(page).to_have_url(BASE+'/track')
-            await expect(page.locator('.header-brand-subtitle')).to_be_visible()
-            assert await page.locator('.landing-layout').count() == 0
+            await expect(page.get_by_role('banner').get_by_role('img', name='Cellbank')).to_have_attribute('src', logo_src)
+            await expect(page.locator('.landing-layout')).to_have_count(0)
             await page.goto(BASE)
             await page.get_by_role('link',name='Staff Sign In').click()
             await expect(page).to_have_url(BASE+'/login')
             await expect(page.locator('#login-identifier')).to_be_visible()
-            await expect(page.locator('.header-brand-subtitle')).to_be_visible()
+            await expect(page.locator('.login-brand-panel img')).to_have_attribute('src', logo_src)
             await page.goto(BASE)
             await page.locator('.theme-toggle').focus()
             await page.keyboard.press('Space')

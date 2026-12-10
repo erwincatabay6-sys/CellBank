@@ -1,6 +1,6 @@
 import  { LoadingStatus } from "./PendingAction.jsx";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Bell, CheckCheck } from "lucide-react";
+import { Bell, CheckCheck } from "../components/UiIcons.jsx";
 import { useNavigate } from "react-router-dom";
 
 import useFeedbackState from "../hooks/useFeedbackState.js";
@@ -177,7 +177,7 @@ export default function NotificationBell({ drawerOpen = false }) {
 
       if (notification?.repairJobId != null) {
         setOpen(false);
-        navigate(`/repairs/${notification.repairJobId}`);
+        navigate(`/repairs/${notification.repairJobId}`, { viewTransition: true });
       }
     } catch (requestError) {
       if (!controller.signal.aborted) {

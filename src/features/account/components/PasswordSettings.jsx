@@ -5,7 +5,7 @@ import { useFeedback } from "../../feedback/FeedbackProvider.jsx";
 import useFeedbackState from "../../../hooks/useFeedbackState.js";
 import FeedbackNotice from "../../../components/FeedbackNotice.jsx";
 
-import { Eye, EyeOff, LockKeyhole } from "lucide-react";
+import { Eye, EyeOff, LockKeyhole } from "../../../components/UiIcons.jsx";
 
 import { useAuth } from "../../auth/context/AuthContext.jsx";
 
@@ -151,7 +151,7 @@ function PasswordSettings() {
         </div>
       </div>
 
-      <form className="account-settings-form" onSubmit={handleSubmit}>
+      <form className="account-settings-form" noValidate onSubmit={handleSubmit}>
         {/* =========================
                     CURRENT PASSWORD
                 ========================== */}
