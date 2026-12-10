@@ -1415,15 +1415,13 @@ function RepairWorkspace({ repairId, user }) {
           )}
 
           <nav
-            className="repair-workspace-tabs"
+            className="pill-tab-list repair-workspace-tabs"
             aria-label="Repair workspace sections"
           >
             {visibleTabs.map(({ id, label, icon: Icon }) => (
               <button
                 key={id}
-                className={`workspace-tab ${
-                  activeTab === id ? "active" : ""
-                }`}
+                className="pill-tab"
                 type="button"
                 aria-pressed={activeTab === id}
                 onClick={() => setActiveTab(id)}

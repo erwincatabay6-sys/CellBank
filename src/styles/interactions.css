@@ -100,3 +100,20 @@
 ::view-transition-new(staff-page) {
   animation: interaction-fade-in 180ms ease-out both;
 }
+
+.workspace-panels {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (transition-behavior: allow-discrete) {
+    .workspace-panels .workspace-tab-content[hidden] {
+      position: absolute;
+      inset: 0 0 auto;
+      display: none;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 130ms ease-out, display 130ms allow-discrete;
+    }
+  }
+}

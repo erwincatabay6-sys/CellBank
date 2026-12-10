@@ -535,56 +535,17 @@
 }
 
 .repair-workspace-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
   max-width: 1120px;
   margin: 0 auto var(--workspace-card-gap);
-  padding: 6px;
-  border-radius: 28px;
-  background: var(--surface-muted);
-  box-shadow: var(--ui-inset);
 }
 
-.workspace-tab {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.repair-workspace-tabs .pill-tab {
   flex: 1 1 116px;
-  gap: 8px;
-  min-height: 44px;
-  padding: 8px 10px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--text-secondary);
-  font-weight: 650;
-  line-height: 1.2;
-  transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
-}
-
-.workspace-tab:hover {
-  color: var(--ui-blue);
-  background: var(--ui-blue-well);
-}
-
-.workspace-tab.active {
-  color: var(--ui-blue);
-  background: var(--ui-blue-well);
-  box-shadow: var(--ui-raised);
-}
-
-.workspace-tab:focus-visible {
-  outline-offset: 2px;
 }
 
 .repair-workspace-header .status-badge {
   align-self: flex-start;
   width: fit-content;
-}
-
-.workspace-panels {
-  position: relative;
 }
 
 .repair-overview-details {
@@ -744,7 +705,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .workspace-tab {
+  .repair-workspace-tabs .pill-tab {
     flex-basis: 27%;
     flex-direction: column;
     gap: 4px;
@@ -753,14 +714,8 @@
     font-size: 0.825rem;
   }
 
-  .repair-workspace-tabs:not(:has(.workspace-tab:nth-child(5))) .workspace-tab {
+  .repair-workspace-tabs:not(:has(.pill-tab:nth-child(5))) .pill-tab {
     flex-basis: 42%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .workspace-tab {
-    transition: none;
   }
 }
 
@@ -2124,18 +2079,5 @@
   .repair-list-receipt {
     min-width: 44px;
     min-height: 44px;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (transition-behavior: allow-discrete) {
-    .workspace-panels .workspace-tab-content[hidden] {
-      position: absolute;
-      inset: 0 0 auto;
-      display: none;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 130ms ease-out, display 130ms allow-discrete;
-    }
   }
 }

@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 
 import useFeedbackState from "../../../hooks/useFeedbackState.js";
 import FeedbackNotice from "../../../components/FeedbackNotice.jsx";
+import { ArrowLeft } from "../../../components/UiIcons.jsx";
 
 import { getTechnician } from "../../../api/technicianApi.js";
 import { hasAccess, canOpenTechnician } from "../../../config/accessControl.js";
@@ -168,45 +169,45 @@ function TechnicianDetails({ technicianId, user }) {
       {!loading && !error && details && (
         <>
           <nav className="technician-detail-breadcrumb" aria-label="Breadcrumb">
-            <Link viewTransition to="/technicians">Technicians</Link>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">Technician details</span>
+            <Link viewTransition to="/technicians"><ArrowLeft size={16} /> Technicians</Link>
           </nav>
 
-          <section className="page-content technician-detail-header">
-            <div className="technician-detail-identity">
-              <h2>{technician.name}</h2>
-              <div className="technician-detail-role">
-                <span>{technician.role}</span>
-                <span className={`technician-status ${technician.status === "ACTIVE" ? "active" : "inactive"}`}>
-                  {technician.status === "ACTIVE" ? "Active" : "Inactive"}
-                </span>
+          <div className="page-content technician-detail-summary">
+            <div className="technician-detail-header">
+              <div className="technician-detail-identity">
+                <h2>{technician.name}</h2>
+                <div className="technician-detail-role">
+                  <span>{technician.role}</span>
+                  <span className={`technician-status ${technician.status === "ACTIVE" ? "active" : "inactive"}`}>
+                    {technician.status === "ACTIVE" ? "Active" : "Inactive"}
+                  </span>
+                </div>
               </div>
+
+              <dl className="technician-detail-counts">
+                <div>
+                  <dt>Active Repairs</dt>
+                  <dd>{technician.activeRepairs}</dd>
+                </div>
+                <div>
+                  <dt>Total Assigned</dt>
+                  <dd>{technician.totalRepairs}</dd>
+                </div>
+              </dl>
             </div>
 
-            <dl className="technician-detail-counts">
-              <div>
-                <dt>Active Repairs</dt>
-                <dd>{technician.activeRepairs}</dd>
-              </div>
-              <div>
-                <dt>Total Assigned</dt>
-                <dd>{technician.totalRepairs}</dd>
-              </div>
-            </dl>
-          </section>
-
-          <section className="page-content technician-detail-workload" aria-labelledby="technician-workload-title">
-            <h3 id="technician-workload-title">Workload Summary</h3>
-            <dl className="technician-detail-status-counts">
-              {activeStatuses.map(([status, label]) => (
-                <div key={status}>
-                  <dt>{label}</dt>
-                  <dd>{details.statusCounts[status] ?? 0}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
+            <section className="technician-detail-workload" aria-labelledby="technician-workload-title">
+              <h3 id="technician-workload-title">Workload Summary</h3>
+              <dl className="technician-detail-status-counts">
+                {activeStatuses.map(([status, label]) => (
+                  <div key={status}>
+                    <dt>{label}</dt>
+                    <dd>{details.statusCounts[status] ?? 0}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          </div>
 
           <TechnicianRepairPanel
             activeRepairs={details.activeRepairs}

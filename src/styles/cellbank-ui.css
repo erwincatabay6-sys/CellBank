@@ -467,7 +467,7 @@
   :root:has(.cellbank-ui) :is(.device-modal, .page-content, .report-chart-card) { box-shadow: none; }
 }
 
-.cellbank-ui :is(.customer-detail-header, .technician-detail-header) {
+.cellbank-ui .customer-detail-header {
   padding-block: 20px;
 }
 
@@ -555,11 +555,11 @@
   color: var(--ui-blue);
 }
 
-.cellbank-ui :is(.notification-header, .notification-item, .notification-feedback, .account-information-item, .dashboard-attention-group, .dashboard-workload-item, .dashboard-skeleton-row, .finding-meta, .report-status-list > div, .tracking-result-header, .technician-detail-tabs, .customer-detail-device-mobile li, .device-history-mobile li, .technician-detail-mobile-repairs li) {
+.cellbank-ui :is(.notification-header, .notification-item, .notification-feedback, .account-information-item, .dashboard-attention-group, .dashboard-workload-item, .dashboard-skeleton-row, .finding-meta, .report-status-list > div, .tracking-result-header, .customer-detail-device-mobile li, .device-history-mobile li, .technician-detail-mobile-repairs li) {
   border-block: 0;
 }
 
-.cellbank-ui :is(.customer-info-grid > div, .device-info-grid > div, .technician-detail-counts > div, .technician-detail-status-counts > div, .dashboard-attention-records) {
+.cellbank-ui :is(.customer-info-grid > div, .device-info-grid > div, .dashboard-attention-records) {
   border-inline: 0;
 }
 
@@ -573,12 +573,53 @@
   background: var(--surface-muted);
 }
 
-.cellbank-ui :is(.report-tab-list, .customer-detail-tabs, .technician-detail-tabs) button {
+.cellbank-ui :is(.report-tab-list, .customer-detail-tabs) button {
   border-bottom: 0;
 }
 
-.cellbank-ui .technician-detail-tabs button:is([aria-selected="true"], .active) {
-  border-radius: 10px;
-  background: var(--ui-blue-well);
+.pill-tab-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 6px;
+  border-radius: 28px;
+  background: var(--surface-muted);
+  box-shadow: var(--ui-inset);
+}
+
+.pill-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 650;
+  line-height: 1.2;
+  transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.pill-tab:hover {
   color: var(--ui-blue);
+  background: var(--ui-blue-well);
+}
+
+.pill-tab:is([aria-pressed="true"], [aria-selected="true"]) {
+  color: var(--ui-blue);
+  background: var(--ui-blue-well);
+  box-shadow: var(--ui-raised);
+}
+
+.pill-tab:focus-visible {
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill-tab {
+    transition: none;
+  }
 }

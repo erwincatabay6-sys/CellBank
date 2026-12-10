@@ -1,21 +1,29 @@
 .technician-detail-breadcrumb {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 12px;
-  color: var(--text-secondary);
-  font-size: 0.875rem;
+  margin-bottom: 8px;
 }
 
 .technician-detail-breadcrumb a {
-  color: var(--primary-dark);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  color: var(--ui-blue);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.technician-detail-summary {
+  display: grid;
+  align-items: center;
+  gap: 16px clamp(18px, 2.5vw, 36px);
+  padding-block: 14px;
+  margin-bottom: 12px;
 }
 
 .technician-detail-header {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(15rem, 36%);
-  align-items: center;
-  gap: 14px 18px;
+  gap: 10px;
+  min-width: 0;
 }
 
 .technician-detail-identity {
@@ -58,22 +66,24 @@
 }
 
 .technician-detail-counts {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: fit-content;
+  max-width: 100%;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  gap: 10px 20px;
 }
 
-.technician-detail-counts > div,
-.technician-detail-status-counts > div {
+.technician-detail-counts > div {
   display: flex;
-  flex-direction: column;
+  align-items: baseline;
+  gap: 6px;
   min-width: 0;
-  padding: 3px 12px;
-  border-inline-start: 1px solid var(--border);
 }
 
 .technician-detail-counts dt,
 .technician-detail-status-counts dt {
   color: var(--text-secondary);
   font-size: 0.8rem;
+  line-height: 1.3;
   overflow-wrap: anywhere;
 }
 
@@ -82,55 +92,54 @@
   margin: 0;
   font-size: 1.125rem;
   font-weight: 700;
+  line-height: 1.2;
 }
 
 .technician-detail-counts dd {
   order: -1;
-  font-size: 1.45rem;
 }
 
 .technician-detail-workload {
   display: grid;
-  gap: 10px 14px;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
 }
 
 .technician-detail-workload h3 {
-  font-size: 1rem;
+  margin: 0;
+  font-size: 0.95rem;
 }
 
 .technician-detail-status-counts {
   grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.technician-detail-status-counts > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--surface-muted);
 }
 
 .technician-detail-tabs {
-  display: flex;
-  gap: 4px;
-  margin-bottom: 14px;
-  border-bottom: 1px solid var(--border);
+  max-width: 28rem;
+  margin: 0 auto 12px;
 }
 
-.technician-detail-tabs button {
+.technician-detail-tabs .pill-tab {
+  flex: 1 1 0;
   min-width: 0;
-  min-height: 44px;
-  padding: 8px 14px;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: transparent;
-  color: var(--text-secondary);
-  font-weight: 600;
+  text-align: center;
 }
 
-.technician-detail-tabs button[aria-selected="true"] {
-  border-bottom-color: var(--primary);
-  color: var(--primary-dark);
-}
-
-.technician-detail-tabs button:hover {
-  background-color: var(--surface-muted);
-}
-
-.technician-detail-tabs button:focus-visible {
-  outline-offset: -2px;
+.technician-detail-repairs {
+  padding-block: 12px;
 }
 
 .technician-detail-repair-table,
@@ -175,31 +184,15 @@
   display: none;
 }
 
-@media (min-width: 1150px) {
-  .technician-detail-workload {
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
+@media (min-width: 1120px) {
+  .technician-detail-summary {
+    grid-template-columns: minmax(15rem, 22%) minmax(0, 1fr);
   }
 }
 
 @media (max-width: 850px) {
-  .technician-detail-header {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .technician-detail-counts > div:first-child {
-    border-inline-start: 0;
-    padding-inline-start: 0;
-  }
-
   .technician-detail-status-counts {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    row-gap: 10px;
-  }
-
-  .technician-detail-status-counts > div:nth-child(3n+1) {
-    border-inline-start: 0;
-    padding-inline-start: 0;
   }
 
   .technician-detail-repair-table {
@@ -258,10 +251,12 @@
   }
 }
 
-@media (max-width: 650px) {
-  .technician-detail-tabs button {
-    flex: 1 1 auto;
-    padding-inline: 4px;
-    font-size: 0.875rem;
+@media (max-width: 420px) {
+  .technician-detail-tabs .pill-tab {
+    flex-direction: column;
+    gap: 4px;
+    min-height: 50px;
+    padding-inline: 6px;
+    font-size: 0.825rem;
   }
 }
