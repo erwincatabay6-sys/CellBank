@@ -194,14 +194,8 @@ function Sidebar({ collapsed, onToggle, currentRoles, currentUserName, drawer, o
 
       {hasAccess(currentRoles, "accountSettings") && (
         <nav className="profile-shortcuts" aria-label="Account destinations">
-          <button className="nav-item" type="button" aria-label="Profile" title={collapsed ? "Profile" : undefined}
-            aria-current={location.pathname === "/account" && location.hash === "#profile" ? "page" : undefined}
-            onClick={() => selectDestination("/account#profile")}>
-            <UserCircle size={19} />
-            <span className="sidebar-label" aria-hidden="true">Profile</span>
-          </button>
           <button className="nav-item" type="button" aria-label="Account Settings" title={collapsed ? "Settings" : undefined}
-            aria-current={location.pathname === "/account" && !location.hash ? "page" : undefined}
+            aria-current={isActivePath("/account") ? "page" : undefined}
             onClick={() => selectDestination("/account")}>
             <Settings size={19} />
             <span className="sidebar-label" aria-hidden="true">Settings</span>

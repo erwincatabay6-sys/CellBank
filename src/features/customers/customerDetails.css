@@ -87,11 +87,6 @@
   flex-shrink: 0;
 }
 
-.customer-detail-device-toolbar .customer-search:focus-within {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-
 .customer-detail-device-table {
   border-radius: 8px;
   overflow: hidden;
