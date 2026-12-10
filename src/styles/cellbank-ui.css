@@ -163,11 +163,19 @@
 
 @media screen and (min-width: 651px) and (min-height: 501px), screen and (min-width: 951px), screen and (min-width: 651px) and (pointer: fine) {
   .cellbank-ui .staff-layout {
-    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    --staff-shell-gap: 12px;
+    grid-template-columns: calc(var(--sidebar-width) + var(--staff-shell-gap)) minmax(0, 1fr);
+    column-gap: var(--staff-shell-gap);
   }
 
   .cellbank-ui .staff-body { display: contents; }
-  .cellbank-ui .sidebar { grid-area: 1 / 1 / span 2 / 2; }
+  .cellbank-ui .sidebar {
+    grid-area: 1 / 1 / span 2 / 2;
+    width: var(--sidebar-width);
+    margin-block: var(--staff-shell-gap);
+    margin-inline-start: var(--staff-shell-gap);
+    border-radius: 16px;
+  }
   .cellbank-ui .app-header { grid-area: 1 / 2; }
   .cellbank-ui .main-content { grid-area: 2 / 2; }
   .cellbank-ui .app-header > .shop-header-brand {
@@ -176,11 +184,13 @@
     padding: 0;
   }
 
-  .cellbank-ui .sidebar-top { min-height: 64px; align-items: center; justify-content: flex-start; padding: 0; }
+  .cellbank-ui .sidebar-top {
+    align-items: center;
+    justify-content: center;
+    padding: 10px 0 8px;
+  }
+  .cellbank-ui .sidebar-top .theme-choice { flex-direction: column; }
   .cellbank-ui .sidebar.collapsed { padding-inline: 7px; }
-  .cellbank-ui .sidebar.collapsed .sidebar-top { justify-content: center; }
-  .cellbank-ui .sidebar.collapsed .theme-choice { min-height: 44px; padding-inline: 3px; }
-  .cellbank-ui .sidebar.collapsed .theme-choice > span { width: 18px; }
   .cellbank-ui .sidebar-nav { padding-inline: 0; }
   .cellbank-ui .sidebar .nav-item, .cellbank-ui .sidebar-toggle { min-width: 44px; min-height: 44px; width: 100%; }
   .cellbank-ui .sidebar.collapsed .nav-item { border-radius: 50%; }
