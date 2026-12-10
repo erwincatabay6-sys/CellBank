@@ -1,8 +1,7 @@
 import PendingAction from "./PendingAction.jsx";
 import { useEffect, useRef, useState } from "react";
-import { Bot, LogOut, Menu } from "../components/UiIcons.jsx";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import { hasAccess } from "../config/accessControl.js";
+import { LogOut, Menu } from "../components/UiIcons.jsx";
+import { useLocation, useNavigate } from "react-router-dom";
 import { RequestError } from "../api/http.js";
 
 import useFeedbackState from "../hooks/useFeedbackState.js";
@@ -109,15 +108,6 @@ function Header({ currentRoles, currentUserName }) {
 
         <div className="header-actions">
           {user?.id != null && <NotificationBell key={user.id} drawerOpen={drawerOpen} />}
-          {hasAccess(currentRoles, "aiTroubleshooting") && (
-            <Link className="icon-button repair-assistant-link"
-              to={/^\/repairs\/\d+$/.test(location.pathname)
-                ? { pathname: location.pathname, search: "?view=assistant" }
-                : "/repairs?view=assistant"}
-              aria-label="Repair troubleshooting assistant" title="Repair troubleshooting assistant">
-              <Bot size={20} />
-            </Link>
-          )}
           {sessionNotice}
           {logoutButton}
         </div>

@@ -11,8 +11,8 @@ import {
   Shield,
   Settings,
   UserCircle,
-  ChevronLeft,
-  ChevronRight,
+  PanelLeftClose,
+  PanelLeftOpen,
 } from "../components/UiIcons.jsx";
 
 import {
@@ -129,7 +129,7 @@ function Sidebar({ collapsed, onToggle, currentRoles, currentUserName, drawer, o
                 SIDEBAR TOGGLE
             ========================== */}
       {!drawer && <div className="sidebar-top">
-        <ThemeToggle />
+        <ThemeToggle sidebar />
       </div>}
 
       {/* =========================
@@ -151,7 +151,7 @@ function Sidebar({ collapsed, onToggle, currentRoles, currentUserName, drawer, o
             >
               <Icon size={20} />
 
-              {!collapsed && <span>{item.label}</span>}
+              <span className="sidebar-label" aria-hidden="true">{item.label}</span>
             </button>
           );
         })}
@@ -163,9 +163,10 @@ function Sidebar({ collapsed, onToggle, currentRoles, currentUserName, drawer, o
           type="button"
           onClick={onToggle}
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           aria-expanded={!collapsed}
         >
-          {collapsed ? <ChevronRight size={20} /> : <ChevronLeft size={20} />}
+          {collapsed ? <PanelLeftOpen size={20} /> : <PanelLeftClose size={20} />}
         </button>
       </div>}
 
@@ -185,14 +186,10 @@ function Sidebar({ collapsed, onToggle, currentRoles, currentUserName, drawer, o
           <UserCircle className="profile-icon" size={34} />
         )}
 
-        {!collapsed && (
-          <div className="profile-details">
-            <strong>{displayUserName}</strong>
-
-            <span>{currentRoleLabel}</span>
-          </div>
-        )}
-
+        <div className="profile-details" aria-hidden={collapsed || undefined}>
+          <strong>{displayUserName}</strong>
+          <span>{currentRoleLabel}</span>
+        </div>
       </div>
 
       {hasAccess(currentRoles, "accountSettings") && (
@@ -201,13 +198,13 @@ function Sidebar({ collapsed, onToggle, currentRoles, currentUserName, drawer, o
             aria-current={location.pathname === "/account" && location.hash === "#profile" ? "page" : undefined}
             onClick={() => selectDestination("/account#profile")}>
             <UserCircle size={19} />
-            {!collapsed && "Profile"}
+            <span className="sidebar-label" aria-hidden="true">Profile</span>
           </button>
           <button className="nav-item" type="button" aria-label="Account Settings" title={collapsed ? "Settings" : undefined}
             aria-current={location.pathname === "/account" && !location.hash ? "page" : undefined}
             onClick={() => selectDestination("/account")}>
             <Settings size={19} />
-            {!collapsed && "Settings"}
+            <span className="sidebar-label" aria-hidden="true">Settings</span>
           </button>
         </nav>
       )}

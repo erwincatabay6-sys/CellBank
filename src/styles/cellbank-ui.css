@@ -165,42 +165,104 @@
 @media screen and (min-width: 651px) and (min-height: 501px), screen and (min-width: 951px), screen and (min-width: 651px) and (pointer: fine) {
   .cellbank-ui .staff-layout {
     --staff-shell-gap: 12px;
+    --sidebar-motion: 340ms cubic-bezier(.22, 1, .36, 1);
     grid-template-columns: calc(var(--sidebar-width) + var(--staff-shell-gap)) minmax(0, 1fr);
     column-gap: var(--staff-shell-gap);
+    transition: grid-template-columns var(--sidebar-motion);
   }
 
   .cellbank-ui .staff-body { display: contents; }
   .cellbank-ui .sidebar {
+    --label-gap: 10px;
+    --label-opacity: 1;
+    --label-shift: 0;
+    --label-delay: 55ms;
+    --theme-width: 132px;
     grid-area: 2 / 1;
-    width: var(--sidebar-width);
+    width: auto;
+    padding-inline: 7px;
     margin-block: var(--staff-shell-gap);
     margin-inline-start: var(--staff-shell-gap);
     border-radius: 16px;
   }
-  .cellbank-ui .app-header { grid-area: 1 / 2; }
+  .cellbank-ui .app-header {
+    grid-area: 1 / 1 / 2 / -1;
+    padding-inline-start: var(--staff-shell-gap);
+  }
   .cellbank-ui .main-content { grid-area: 2 / 2; }
   .cellbank-ui .app-header > .shop-header-brand {
     width: auto;
     margin: 0;
     padding: 0;
   }
+  .cellbank-ui .app-header .shop-wordmark { padding-inline-start: 0; }
 
   .cellbank-ui .sidebar-top {
     align-items: center;
     justify-content: center;
     padding: 10px 0 8px;
   }
-  .cellbank-ui .sidebar-top .theme-choice { flex-direction: column; }
-  .cellbank-ui .sidebar.collapsed { padding-inline: 7px; }
+  .cellbank-ui .sidebar-top .theme-choice {
+    flex-direction: column;
+    align-items: stretch;
+    width: var(--theme-width);
+    max-width: 100%;
+    transition: width var(--sidebar-motion);
+  }
+  .cellbank-ui .sidebar-top .theme-choice > span {
+    display: flex;
+    align-items: center;
+    width: auto;
+    padding-inline: 8px;
+    border-radius: 999px;
+  }
+  .cellbank-ui .sidebar.collapsed {
+    --label-gap: 0px;
+    --label-opacity: 0;
+    --label-shift: -4px;
+    --label-delay: 0ms;
+    --theme-width: 38px;
+  }
   .cellbank-ui .sidebar-nav { padding-inline: 0; }
-  .cellbank-ui .sidebar .nav-item, .cellbank-ui .sidebar-toggle { min-width: 44px; min-height: 44px; width: 100%; }
+  .cellbank-ui .sidebar .nav-item {
+    justify-content: flex-start;
+    gap: 0;
+    min-height: 44px;
+    width: 100%;
+    padding-inline: 12px;
+    transition: background-color 160ms ease, color 160ms ease, border-radius var(--sidebar-motion);
+  }
+  .cellbank-ui .sidebar-toggle {
+    width: 44px;
+    min-height: 44px;
+    color: var(--text-secondary);
+    border-radius: 12px;
+  }
+  .cellbank-ui .sidebar-toggle:hover { color: var(--ui-blue); background: var(--ui-blue-well); }
+  .cellbank-ui .sidebar .sidebar-label,
+  .cellbank-ui .sidebar .profile-details {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    margin-inline-start: var(--label-gap);
+    opacity: var(--label-opacity);
+    transform: translateX(var(--label-shift));
+    transition: opacity 135ms ease var(--label-delay), transform var(--sidebar-motion),
+      margin-inline-start var(--sidebar-motion);
+  }
   .cellbank-ui .sidebar.collapsed .nav-item { border-radius: 50%; }
   .cellbank-ui .sidebar.collapsed .sidebar-nav .nav-item.active {
     background: var(--button-primary);
     color: #fff;
     box-shadow: var(--ui-raised);
   }
-  .cellbank-ui .sidebar.collapsed .sidebar-profile { padding-inline: 0; }
+  .cellbank-ui .sidebar .sidebar-profile {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 14px 5px;
+  }
 }
 .theme-choice {
   display: flex;
@@ -389,6 +451,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .cellbank-ui .staff-layout,
+  .cellbank-ui .sidebar-top .theme-choice,
+  .cellbank-ui .sidebar .nav-item,
+  .cellbank-ui .sidebar .sidebar-label,
+  .cellbank-ui .sidebar .profile-details { transition: none; }
+
   .login-brand-panel { animation: none; }
   :is(.login-brand-panel, .login-form-panel, .login-input-shell)::before,
   :is(.login-brand-panel, .login-form-panel, .login-input-shell)::after { animation: none !important; opacity: 0; }
@@ -397,14 +465,6 @@
 
 @media print {
   :root:has(.cellbank-ui) :is(.device-modal, .page-content, .report-chart-card) { box-shadow: none; }
-}
-
-.cellbank-ui .repair-assistant-link {
-  display: inline-grid;
-  place-items: center;
-  min-width: 42px;
-  min-height: 42px;
-  color: var(--ui-blue);
 }
 
 .cellbank-ui :is(.customer-detail-header, .technician-detail-header) {
