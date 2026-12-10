@@ -164,7 +164,12 @@ async def main():
             month_label = await volume.locator('.plot-x-label').first.bounding_box()
             assert month_label['y'] - baseline['y'] >= 8
             await expect(charts.get_by_role('button', name='View data')).to_have_count(0)
-            await page.get_by_role('searchbox', name='Search repair records').fill('Pixel')
+            search = page.get_by_role('searchbox', name='Search repair records')
+            await search.focus()
+            await expect(search).to_have_css('outline-style', 'none')
+            await expect(search).to_have_css('background-color', 'rgba(0, 0, 0, 0)')
+            await expect(search.locator('..')).to_have_css('outline-style', 'solid')
+            await search.fill('Pixel')
             await page.get_by_label('Filter by repair status').select_option('IN_PROGRESS')
             await page.get_by_label('Filter by technician').select_option('1')
             await expect(page.get_by_text('Showing 1 of 8 repair records')).to_be_visible()

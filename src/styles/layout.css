@@ -923,7 +923,7 @@
   border-color: var(--control-border);
 }
 
-:is(.customer-search, .technician-search, .report-search, .administration-search):focus-within,
+:is(.repair-search, .customer-search, .technician-search, .report-search, .administration-search):focus-within,
 .report-date-field > div:focus-within {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;

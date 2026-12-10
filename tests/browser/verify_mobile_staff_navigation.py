@@ -134,6 +134,7 @@ async def main():
             await expect(close).to_be_focused()
             await expect(drawer).to_have_css("animation-name", "none")
             await expect(page.locator(".staff-menu-button")).to_have_attribute("aria-expanded", "true")
+            await expect(drawer.get_by_role("navigation", name="Account destinations").get_by_role("button")).to_have_text(["Settings"])
             await expect(drawer.get_by_role("button", name="Account Settings")).to_have_attribute("aria-current", "page")
             await expect(page.locator(".main-content")).to_have_css("overflow", "hidden")
             if width == 390:
@@ -210,7 +211,13 @@ async def main():
         await page.set_viewport_size({"width": 1440, "height": 900})
         await expect(page.locator(".staff-drawer")).to_have_count(0)
         await expect(page.locator(".sidebar")).to_be_visible()
-        await expect(page.get_by_role("button", name="Expand sidebar")).to_be_visible()
+        sidebar = page.locator(".sidebar")
+        settings = sidebar.get_by_role("navigation", name="Account destinations").get_by_role("button")
+        await expect(settings).to_have_text(["Settings"])
+        await page.get_by_role("button", name="Expand sidebar").click()
+        await expect(page.get_by_role("button", name="Collapse sidebar")).to_be_visible()
+        await expect(settings).to_have_text(["Settings"])
+        await expect(settings).to_have_attribute("aria-current", "page")
         await expect(page.locator(".header-actions").get_by_role("button", name="Logout")).to_be_visible()
         await expect(page.locator(".main-content")).to_have_css("overflow", "auto")
         await page.close()
@@ -258,6 +265,7 @@ async def main():
             "/administration": ".staff-table-wrapper",
             "/account": ".account-settings-grid",
         }
+        search_routes = {"/repairs", "/customers", "/customers/1", "/technicians", "/reports", "/administration"}
         for width, height, theme in [(360, 800, "light"), (390, 844, "dark")]:
             page = await setup(width, height, theme)
             errors = []
@@ -270,6 +278,15 @@ async def main():
                 await assert_no_page_overflow(page)
                 heading = page.locator(".main-content h2").first
                 await assert_in_view(heading, width, height)
+                if path in search_routes:
+                    search = page.get_by_role("searchbox")
+                    await search.focus()
+                    await expect(search).to_be_focused()
+                    await expect(search).to_have_css("outline-style", "none")
+                    await expect(search).to_have_css("box-shadow", "none")
+                    await expect(search).to_have_css("background-color", "rgba(0, 0, 0, 0)")
+                    await expect(search.locator("..")).to_have_css("outline-style", "solid")
+                    await assert_no_page_overflow(page)
                 if path == "/repairs/1":
                     sections = page.get_by_role("navigation", name="Repair workspace sections")
                     for section in await sections.get_by_role("button").all():

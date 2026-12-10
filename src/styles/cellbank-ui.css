@@ -84,7 +84,7 @@
 }
 
 :root:has(.cellbank-ui) :is(.form-group, .repair-form-group, .report-date-field, .repair-filters, .report-filters)
-  :is(input:not([type="checkbox"], [type="radio"], [type="file"]), select, textarea):not(.report-date-field input) {
+  :is(input:not([type="checkbox"], [type="radio"], [type="file"]), select, textarea):not(.report-date-field input, input[type="search"]) {
   background-color: var(--surface-muted);
   box-shadow: var(--ui-inset);
 }
@@ -93,6 +93,10 @@
   background: var(--surface-muted);
   border-radius: 12px;
   box-shadow: var(--ui-inset);
+}
+
+:root:has(.cellbank-ui) :is(.customer-search, .report-search, .repair-search, .administration-search, .technician-search) > input:focus-visible {
+  outline: none;
 }
 
 :root:has(.cellbank-ui) :is(.primary-action, .create-repair-button, .new-repair-button, .customer-new-button, .secondary-repair-button, .cancel-repair-button, .secondary-action) {
