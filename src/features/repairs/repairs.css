@@ -608,10 +608,13 @@
   overflow-wrap: anywhere;
 }
 
+.repair-overview .tracking-code-row {
+  align-items: center;
+}
+
 .repair-overview .tracking-code-row .tracking-code-value {
   flex: 0 1 auto;
   width: auto;
-  align-self: center;
   font-weight: 700;
 }
 
