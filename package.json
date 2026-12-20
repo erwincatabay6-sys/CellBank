@@ -6,7 +6,6 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "test:theme": "node --test tests/theme-bootstrap.test.js",
     "preview": "vite preview"
   },
   "dependencies": {

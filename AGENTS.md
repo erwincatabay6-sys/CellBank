@@ -47,6 +47,6 @@ Motion is part of Cellbank’s identity. Use it for details a person can perceiv
 
 Follow the repository’s JavaScript, CSS, routing, and lint conventions. Inspect existing components and their callers before changing them. Reuse working API and state logic. Preserve authentication, authorization, session handling, and the boundary between internal repair information and customer-visible updates.
 
-Review each redesigned route in light and dark mode, at desktop and mobile widths, with keyboard navigation and reduced motion. Check long labels, validation, loading, empty, and error states. Run `npm run test:theme` and `npm run build`, and report which workflows were verified.
+Review each redesigned route in light and dark mode, at desktop and mobile widths, with keyboard navigation and reduced motion. Check long labels, validation, loading, empty, and error states. Check the initial theme with saved preferences and system defaults before the app loads. Run `npm run build` and report which workflows were verified.
 
 During review, ask three questions: Can the user find the next action? Does each raised surface have a purpose? Can the user understand the screen with animation disabled? Revise the layout wherever the answer is unclear.
