@@ -9,33 +9,9 @@
 }
 
 .administration-search {
-  display: flex;
-  align-items: center;
-
-  gap: 8px;
-
   flex: 1;
-
   max-width: 420px;
   min-width: 0;
-
-  padding: 0 12px;
-
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-}
-
-.administration-search input {
-  width: 100%;
-  min-width: 0;
-
-  padding: 11px 0;
-
-  border: none;
-  outline: none;
-
-  background: transparent;
 }
 
 .administration-filters select {
@@ -52,40 +28,6 @@
   color: var(--text-secondary);
 
   font-size: 0.85rem;
-}
-
-.staff-table-wrapper {
-  width: 100%;
-
-  overflow-x: auto;
-}
-
-.staff-table {
-  width: 100%;
-
-  border-collapse: collapse;
-}
-
-.staff-table th,
-.staff-table td {
-  padding: 12px;
-
-  text-align: left;
-}
-
-.staff-table th {
-  background-color: var(--surface-muted);
-
-  color: var(--text-secondary);
-
-  font-size: 0.75rem;
-  text-transform: uppercase;
-}
-
-.staff-row {
-  cursor: pointer;
-
-  transition: background-color 0.2s ease;
 }
 
 .staff-row:hover {

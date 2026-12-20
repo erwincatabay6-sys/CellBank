@@ -391,8 +391,6 @@
 
 .login-brand-panel,
 .cellbank-ui .login-form-panel {
-  --perimeter-radius: 24px;
-  --perimeter-delay: var(--login-intro-duration);
   position: relative;
   overflow: hidden;
 
@@ -450,30 +448,6 @@
 @keyframes login-brand-reveal {
   0%, 38% { opacity: 0; transform: var(--login-brand-origin); }
   100% { opacity: 1; transform: none; }
-}
-
-@keyframes perimeter-pass {
-  0% { offset-distance: 0%; opacity: 0; }
-  13%, 83% { opacity: 1; }
-  100% { offset-distance: 100%; opacity: 0; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (offset-path: inset(1px round 11px)) {
-    .login-input-shell:focus-within::after {
-      content: "";
-      position: absolute;
-      z-index: 2;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      pointer-events: none;
-      background: #82d1ff;
-      box-shadow: 0 0 9px 2px #2a9cdb;
-      offset-path: inset(1px round 11px);
-      animation: perimeter-pass 650ms ease-in-out both;
-    }
-  }
 }
 
 .cellbank-ui .tracking-summary { gap: 0; border-radius: 14px; background: var(--surface-muted); }

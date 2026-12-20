@@ -1,3 +1,4 @@
+import accountKey from "../../auth/accountKey.js";
 import { useAuth } from "../../auth/context/AuthContext.jsx";
 import { useEffect, useState } from "react";
 
@@ -8,7 +9,6 @@ import {
 
 export default function useRepairHistory(customerId, deviceId = null) {
   const { user } = useAuth();
-  const accountKey = JSON.stringify([user?.id, user?.roles]);
   const [state, setState] = useState({
     key: null,
     repairs: [],
@@ -20,7 +20,7 @@ export default function useRepairHistory(customerId, deviceId = null) {
   const [retryVersion, setRetryVersion] = useState(0);
 
   const enabled = customerId != null;
-  const key = enabled ? `${accountKey}:${customerId}:${deviceId ?? "all"}` : null;
+  const key = enabled ? `${accountKey(user)}:${customerId}:${deviceId ?? "all"}` : null;
 
   useEffect(() => {
     if (!enabled) {

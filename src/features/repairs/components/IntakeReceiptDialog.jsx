@@ -4,7 +4,6 @@ import { createPortal } from "react-dom";
 import { Printer, X } from "../../../components/UiIcons.jsx";
 
 import IntakeReceipt from "./IntakeReceipt.jsx";
-import "./intakeReceipt.css";
 
 export default function IntakeReceiptDialog({ repair, device, trigger, onClose }) {
   const exitProps = useExitProps();

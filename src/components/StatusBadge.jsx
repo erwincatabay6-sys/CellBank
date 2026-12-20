@@ -1,3 +1,4 @@
+import { statusLabels } from "../features/repairs/repairOptions.js";
 import { CheckCheck, CircleCheck, CircleX, ClipboardCheck, Clock, Package, Wrench } from "../components/UiIcons.jsx";
 
 const statusIcons = {
@@ -11,23 +12,13 @@ const statusIcons = {
 };
 
 function StatusBadge({ status }) {
-  const labels = {
-    RECEIVED: "Received",
-    AWAITING_APPROVAL: "Awaiting Approval",
-    IN_PROGRESS: "In Progress",
-    AWAITING_PARTS: "Awaiting Parts",
-    READY_FOR_RELEASE: "Ready for Release",
-    COMPLETED: "Completed",
-    CANCELLED: "Cancelled",
-  };
-
   const statusClass = status.toLowerCase().replaceAll("_", "-");
   const Icon = statusIcons[status];
 
   return (
     <span className={`status-badge status-${statusClass}`}>
       {Icon && <Icon size={13} aria-hidden="true" />}
-      {labels[status] ?? status}
+      {statusLabels[status] ?? status}
     </span>
   );
 }

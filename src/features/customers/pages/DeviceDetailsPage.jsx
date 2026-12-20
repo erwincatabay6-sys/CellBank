@@ -13,8 +13,6 @@ import CustomerRecordLayout from "../components/CustomerRecordLayout.jsx";
 import CustomerRepairHistory from "../components/CustomerRepairHistory.jsx";
 import DeviceRegistrationModal from "../components/DeviceRegistrationModal.jsx";
 
-import "../deviceDetails.css";
-
 function DeviceDetailsPage() {
   const { customerId, deviceId } = useParams();
 

@@ -15,8 +15,6 @@ import CustomerRepairHistory from "../components/CustomerRepairHistory.jsx";
 import CustomerRegistrationModal from "../components/CustomerRegistrationModal.jsx";
 import DeviceRegistrationModal from "../components/DeviceRegistrationModal.jsx";
 
-import "../customerDetails.css";
-
 function CustomerDetailsPage() {
   const { customerId } = useParams();
 

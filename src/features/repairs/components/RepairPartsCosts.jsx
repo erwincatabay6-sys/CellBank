@@ -1,3 +1,4 @@
+import PriceForm from "./PriceForm.jsx";
 import ExitPresence from "../../../components/ExitPresence.jsx";
 import PendingAction from "../../../components/PendingAction.jsx";
 import { useEffect, useRef, useState } from "react";
@@ -9,33 +10,7 @@ import FeedbackNotice from "../../../components/FeedbackNotice.jsx";
 
 import { hasAccess } from "../../../config/accessControl.js";
 
-const MONEY_PATTERN = /^\d{1,10}(?:\.\d{1,2})?$/;
-
-function toCents(value) {
-  if (value == null || value === "") return null;
-
-  const text = String(value).trim();
-
-  if (!MONEY_PATTERN.test(text)) return null;
-
-  const [whole, fraction = ""] = text.split(".");
-
-  return BigInt(whole) * 100n + BigInt(fraction.padEnd(2, "0"));
-}
-
-function formatCents(cents) {
-  if (cents == null) return "—";
-
-  const whole = (cents / 100n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-
-  const fraction = (cents % 100n).toString().padStart(2, "0");
-
-  return `₱${whole}.${fraction}`;
-}
-
-function formatMoney(value) {
-  return formatCents(toCents(value));
-}
+import { formatCents, formatMoney, MONEY_PATTERN, toCents } from "../money.js";
 
 function getSubtotalCents(part) {
   const unitCents = toCents(part.unitCost);
@@ -458,123 +433,47 @@ function RepairPartsCosts({
         </div>
 
         <ExitPresence open={estimateFormOpen} enabled={canEditEstimatedCost} inline>
-          <form
-            className="price-agreement-form"
-            noValidate onSubmit={handleEstimateSubmit}
-            aria-busy={saving}
-          >
-            <div className="repair-form-group">
-              <label htmlFor="estimated-cost-workspace">
-                Estimated Repair Cost
-              </label>
-
-              <input
-                aria-invalid={localErrorField === "estimated-cost-workspace"}
-                aria-describedby={
-                  localErrorField === "estimated-cost-workspace"
-                    ? "estimated-cost-workspace-feedback"
-                    : undefined
-                }
-                id="estimated-cost-workspace"
-                type="number"
-                min="0"
-                max="9999999999.99"
-                step="0.01"
-                value={estimateInput}
-                onChange={(event) => setEstimateInput(event.target.value)}
-                placeholder="0.00"
-                disabled={controlsDisabled}
-                required
-              />
-              <FieldFeedback
-                id="estimated-cost-workspace"
-                field={localErrorField}
-                message={localError}
-              />
-            </div>
-
-            <div className="finding-form-actions">
-              <button
-                className="cancel-repair-button"
-                type="button"
-                disabled={saving}
-                onClick={() => {
-                  if (submittingRef.current) return;
-                  setEstimateFormOpen(false);
-                  setLocalError("");
-                }}
-              >
-                {cancelLabel}
-              </button>
-
-              <button
-                className="create-repair-button"
-                type="submit"
-                disabled={controlsDisabled}
-              >
-                <PendingAction pending={saving} label="Save Estimate" pendingLabel="Saving estimate" />
-              </button>
-            </div>
-          </form>
+          <PriceForm
+            id="estimated-cost-workspace"
+            label="Estimated Repair Cost"
+            submitLabel="Save Estimate"
+            pendingLabel="Saving estimate"
+            value={estimateInput}
+            onChange={setEstimateInput}
+            onSubmit={handleEstimateSubmit}
+            cancelLabel={cancelLabel}
+            onCancel={() => {
+              if (submittingRef.current) return;
+              setEstimateFormOpen(false);
+              setLocalError("");
+            }}
+            errorField={localErrorField}
+            error={localError}
+            disabled={controlsDisabled}
+            saving={saving}
+          />
         </ExitPresence>
 
         <ExitPresence open={priceFormOpen} enabled={canEditAgreedPrice} inline>
-          <form
-            className="price-agreement-form"
-            noValidate onSubmit={handlePriceSubmit}
-            aria-busy={saving}
-          >
-            <div className="repair-form-group">
-              <label htmlFor="agreed-price">Agreed Repair Price</label>
-
-              <input
-                aria-invalid={localErrorField === "agreed-price"}
-                aria-describedby={
-                  localErrorField === "agreed-price"
-                    ? "agreed-price-feedback"
-                    : undefined
-                }
-                id="agreed-price"
-                type="number"
-                min="0"
-                max="9999999999.99"
-                step="0.01"
-                value={priceInput}
-                onChange={(event) => setPriceInput(event.target.value)}
-                placeholder="0.00"
-                disabled={controlsDisabled}
-                required
-              />
-              <FieldFeedback
-                id="agreed-price"
-                field={localErrorField}
-                message={localError}
-              />
-            </div>
-
-            <div className="finding-form-actions">
-              <button
-                className="cancel-repair-button"
-                type="button"
-                disabled={saving}
-                onClick={() => {
-                  if (submittingRef.current) return;
-                  setPriceFormOpen(false);
-                  setLocalError("");
-                }}
-              >
-                {cancelLabel}
-              </button>
-
-              <button
-                className="create-repair-button"
-                type="submit"
-                disabled={controlsDisabled}
-              >
-                <PendingAction pending={saving} label="Confirm Agreement" pendingLabel="Saving agreement" />
-              </button>
-            </div>
-          </form>
+          <PriceForm
+            id="agreed-price"
+            label="Agreed Repair Price"
+            submitLabel="Confirm Agreement"
+            pendingLabel="Saving agreement"
+            value={priceInput}
+            onChange={setPriceInput}
+            onSubmit={handlePriceSubmit}
+            cancelLabel={cancelLabel}
+            onCancel={() => {
+              if (submittingRef.current) return;
+              setPriceFormOpen(false);
+              setLocalError("");
+            }}
+            errorField={localErrorField}
+            error={localError}
+            disabled={controlsDisabled}
+            saving={saving}
+          />
         </ExitPresence>
       </div>
 

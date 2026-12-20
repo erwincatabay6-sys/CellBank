@@ -1,8 +1,6 @@
 import { RotateCcw } from "../../../components/UiIcons.jsx";
 import { getProblemCategoryLabel } from "../problemCategories.js";
 
-import "./RecurringIssues.css";
-
 export default function RecurringIssues({ issues }) {
   return (
     <div className="recurring-issues">

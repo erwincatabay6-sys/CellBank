@@ -1,3 +1,4 @@
+import accountKey from "../../auth/accountKey.js";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Search } from "../../../components/UiIcons.jsx";
@@ -12,17 +13,10 @@ import { useAuth } from "../../auth/context/AuthContext.jsx";
 import TechnicianTable from "../components/TechnicianTable.jsx";
 import TechnicianTableSkeleton from "../components/TechnicianTableSkeleton.jsx";
 
-import "../technicians.css";
-
 function TechnicianPage() {
   const { user } = useAuth();
 
-  const accountKey = JSON.stringify([
-    user?.id,
-    [...(user?.roles ?? [])].sort(),
-  ]);
-
-  return <TechnicianList key={accountKey} user={user} />;
+  return <TechnicianList key={accountKey(user)} user={user} />;
 }
 
 function TechnicianList({ user }) {

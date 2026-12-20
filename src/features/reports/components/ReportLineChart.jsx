@@ -1,3 +1,4 @@
+import { memo } from "react";
 import useReportChartWidth from "../utils/useReportChartWidth.js";
 
 function formatCount(value) {
@@ -108,4 +109,4 @@ function LinePlot({ data, ariaLabel }) {
   );
 }
 
-export default ReportLineChart;
+export default memo(ReportLineChart);

@@ -3,8 +3,6 @@ import { useCustomers } from "../context/CustomersContext.jsx";
 
 import FeedbackNotice from "../../../components/FeedbackNotice.jsx";
 
-import "../customers.css";
-
 function CustomerRecordLayout({
   title,
   description,

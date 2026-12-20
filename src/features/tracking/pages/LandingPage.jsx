@@ -32,6 +32,7 @@ function LandingPage() {
           </h1>
           <p>Check your device’s repair status using the tracking code provided by Cellbank.</p>
           <Link className="primary-action landing-track-link perimeter-highlight perimeter-highlight-loop" to="/track">
+            <span className="perimeter-trail" aria-hidden="true" />
             Track Your Repair <ArrowRight size={20} aria-hidden="true" />
           </Link>
         </div>

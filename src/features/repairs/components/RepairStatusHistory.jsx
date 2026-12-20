@@ -13,24 +13,8 @@ import {
   canTransitionRepairStatus,
 } from "../../../config/accessControl.js";
 import PendingAction from "../../../components/PendingAction.jsx";
-
-const repairStatuses = [
-  { value: "RECEIVED", label: "Received" },
-  { value: "AWAITING_APPROVAL", label: "Awaiting Approval" },
-  { value: "IN_PROGRESS", label: "In Progress" },
-  { value: "AWAITING_PARTS", label: "Awaiting Parts" },
-  { value: "READY_FOR_RELEASE", label: "Ready for Release" },
-  { value: "COMPLETED", label: "Completed" },
-  { value: "CANCELLED", label: "Cancelled" },
-];
-
-function formatTimestamp(value) {
-  if (!value) return "—";
-
-  const date = new Date(value);
-
-  return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString();
-}
+import { repairStatuses } from "../repairOptions.js";
+import formatTimestamp from "../formatTimestamp.js";
 
 function RepairStatusHistory({
   feedbackVersion,

@@ -22,7 +22,6 @@ import {
 import StaffTable from "../components/StaffTable.jsx";
 import StaffAccountModal from "../components/StaffAccountModal.jsx";
 
-import "../administration.css";
 import StaffTableSkeleton from "../components/StaffTableSkeleton.jsx";
 
 function getErrorMessage(error) {

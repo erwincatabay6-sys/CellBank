@@ -1,0 +1,16 @@
+/* Shared across routes. Keep the cascade stable regardless of navigation order. */
+@import "./directories.css";
+@import "../features/dashboard/dashboard.css";
+@import "../features/repairs/components/intakeReceipt.css";
+@import "../features/customers/customers.css";
+@import "../features/repairs/repairs.css";
+@import "../features/repairs/components/RecurringIssues.css";
+@import "../features/customers/components/CustomerRecordPagination.css";
+@import "../features/customers/customerDetails.css";
+@import "../features/customers/deviceDetails.css";
+@import "../features/technicians/technicians.css";
+@import "../features/technicians/technicianDetails.css";
+@import "../features/reports/components/ReportColumnChart.css";
+@import "../features/reports/reports.css";
+@import "../features/administration/administration.css";
+@import "../features/account/account.css";
