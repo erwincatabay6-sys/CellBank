@@ -6,14 +6,7 @@ import PendingAction from "../../../components/PendingAction.jsx";
 
 import useFeedbackState from "../../../hooks/useFeedbackState.js";
 import FeedbackNotice from "../../../components/FeedbackNotice.jsx";
-
-function formatTimestamp(value) {
-  if (!value) return "—";
-
-  const date = new Date(value);
-
-  return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString();
-}
+import formatTimestamp from "../formatTimestamp.js";
 
 function RepairFindings({
   feedbackVersion,

@@ -10,8 +10,6 @@ import PasswordSettings from "../components/PasswordSettings.jsx";
 
 import EmailVerificationSettings from "../components/EmailVerificationSettings.jsx";
 
-import "../account.css";
-
 function AccountSettingsPage() {
   const { user: currentUser } = useAuth();
   const currentRoles = currentUser?.roles ?? [];

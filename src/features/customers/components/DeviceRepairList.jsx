@@ -1,3 +1,4 @@
+import { serviceLabels } from "../../repairs/repairOptions.js";
 import { useState } from "react";
 
 import StatusBadge from "../../../components/StatusBadge.jsx";
@@ -5,14 +6,6 @@ import { getProblemCategoryLabel } from "../../repairs/problemCategories.js";
 import CustomerRecordPagination from "./CustomerRecordPagination.jsx";
 
 const REPAIRS_PER_PAGE = 5;
-
-const serviceLabels = {
-  DIAGNOSTIC: "Diagnostic",
-  HARDWARE_REPAIR: "Hardware Repair",
-  SOFTWARE_REPAIR: "Software Repair",
-  MAINTENANCE: "Maintenance / Cleaning",
-  OTHER: "Other",
-};
 
 function RepairReference({ repair, disabled, onRepairClick }) {
   return (

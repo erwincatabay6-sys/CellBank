@@ -13,8 +13,6 @@ import { useCustomers } from "../context/CustomersContext.jsx";
 import CustomerTable from "../components/CustomerTable.jsx";
 import CustomerRegistrationModal from "../components/CustomerRegistrationModal.jsx";
 
-import "../customers.css";
-
 function CustomerListPage() {
   const navigate = useNavigate();
   const { user } = useAuth();

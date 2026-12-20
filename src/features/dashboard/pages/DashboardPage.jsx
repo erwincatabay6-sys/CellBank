@@ -1,3 +1,4 @@
+import accountKey from "../../auth/accountKey.js";
 import DashboardFrontDeskActivity from "../components/DashboardFrontDeskActivity.jsx";
 import { useEffect, useState } from "react";
 
@@ -19,18 +20,12 @@ import DashboardPersonalActivity from "../components/DashboardPersonalActivity.j
 import DashboardFinancialSnapshot from "../components/DashboardFinancialSnapshot.jsx";
 import DashboardSkeleton from "../components/DashboardSkeleton.jsx";
 
-import "../dashboard.css";
-
 function DashboardPage() {
   const { user } = useAuth();
 
   // Reset loaded data when the signed-in account or its roles change.
-  const accountKey = JSON.stringify([
-    user?.id,
-    [...(user?.roles ?? [])].sort(),
-  ]);
 
-  return <DashboardContent key={accountKey} user={user} />;
+  return <DashboardContent key={accountKey(user)} user={user} />;
 }
 
 function DashboardContent({ user }) {

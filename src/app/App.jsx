@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Outlet } from "react-router-dom";
 
 import StaffLayout from "../layouts/StaffLayout.jsx";
@@ -28,34 +29,42 @@ import AccessDeniedPage from "../features/auth/pages/AccessDeniedPage.jsx";
 // STAFF PAGES
 // =====================================================
 
-import DashboardPage from "../features/dashboard/pages/DashboardPage.jsx";
-
-import RepairListPage from "../features/repairs/pages/RepairListPage.jsx";
-
-import NewRepairPage from "../features/repairs/pages/NewRepairPage.jsx";
-
-import RepairWorkspacePage from "../features/repairs/pages/RepairWorkspacePage.jsx";
-
+import { LoadingStatus } from "../components/PendingAction.jsx";
 import { CustomersProvider } from "../features/customers/context/CustomersContext.jsx";
-import CustomerListPage from "../features/customers/pages/CustomerListPage.jsx";
-
-import CustomerDetailsPage from "../features/customers/pages/CustomerDetailsPage.jsx";
-
-import DeviceDetailsPage from "../features/customers/pages/DeviceDetailsPage.jsx";
-
-import TechnicianPage from "../features/technicians/pages/TechnicianPage.jsx";
-
-import TechnicianDetailsPage from "../features/technicians/pages/TechnicianDetailsPage.jsx";
-
-import ReportsPage from "../features/reports/pages/ReportsPage.jsx";
-
-import AdministrationPage from "../features/administration/pages/AdministrationPage.jsx";
-
-import AccountSettingsPage from "../features/account/pages/AccountSettingsPage.jsx";
+import "../styles/staff.css";
 
 import NotFoundPage from "../features/errors/pages/NotFoundPage.jsx";
 
 import { useAuth } from "../features/auth/context/AuthContext.jsx";
+
+// A tab left open across deployments may still refer to an old hashed bundle.
+function staffPage(load) {
+  return lazy(() => load().catch(() => ({ default: PageLoadError })));
+}
+
+function PageLoadError() {
+  return (
+    <section className="page-content" role="alert">
+      <h2>Unable to load this page</h2>
+      <button type="button" className="secondary-repair-button" onClick={() => window.location.reload()}>
+        Reload page
+      </button>
+    </section>
+  );
+}
+
+const DashboardPage = staffPage(() => import("../features/dashboard/pages/DashboardPage.jsx"));
+const RepairListPage = staffPage(() => import("../features/repairs/pages/RepairListPage.jsx"));
+const NewRepairPage = staffPage(() => import("../features/repairs/pages/NewRepairPage.jsx"));
+const RepairWorkspacePage = staffPage(() => import("../features/repairs/pages/RepairWorkspacePage.jsx"));
+const CustomerListPage = staffPage(() => import("../features/customers/pages/CustomerListPage.jsx"));
+const CustomerDetailsPage = staffPage(() => import("../features/customers/pages/CustomerDetailsPage.jsx"));
+const DeviceDetailsPage = staffPage(() => import("../features/customers/pages/DeviceDetailsPage.jsx"));
+const TechnicianPage = staffPage(() => import("../features/technicians/pages/TechnicianPage.jsx"));
+const TechnicianDetailsPage = staffPage(() => import("../features/technicians/pages/TechnicianDetailsPage.jsx"));
+const ReportsPage = staffPage(() => import("../features/reports/pages/ReportsPage.jsx"));
+const AdministrationPage = staffPage(() => import("../features/administration/pages/AdministrationPage.jsx"));
+const AccountSettingsPage = staffPage(() => import("../features/account/pages/AccountSettingsPage.jsx"));
 
 function App() {
   return <div className="cellbank-ui"><Outlet /></div>;
@@ -67,7 +76,9 @@ function StaffPage({ permission, withCustomers, children }) {
   return (
     <AccessGuard permission={permission}>
       <StaffLayout currentRoles={currentRoles} currentUserName={user?.name ?? ""}>
-        {withCustomers ? <CustomersProvider>{children}</CustomersProvider> : children}
+        <Suspense fallback={<LoadingStatus>Loading page</LoadingStatus>}>
+          {withCustomers ? <CustomersProvider>{children}</CustomersProvider> : children}
+        </Suspense>
       </StaffLayout>
     </AccessGuard>
   );

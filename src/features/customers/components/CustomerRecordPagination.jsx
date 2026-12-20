@@ -1,4 +1,3 @@
-import "./CustomerRecordPagination.css";
 
 export default function CustomerRecordPagination({
   label, page, pageCount, onPageChange, numbered = false, disabled = false, children,

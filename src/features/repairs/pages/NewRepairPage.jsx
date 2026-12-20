@@ -10,14 +10,12 @@ import FeedbackNotice from "../../../components/FeedbackNotice.jsx";
 import {
   createRepair,
   getRepairTechnicians,
-  getDeviceRepairHistory,
 } from "../../../api/repairApi.js";
 import { hasRole } from "../../../config/accessControl.js";
 import PendingAction, { LoadingStatus } from "../../../components/PendingAction.jsx";
 
 import {
   problemCategoryOptions,
-  isValidProblemCategory,
 } from "../problemCategories.js";
 
 import { useAuth } from "../../auth/context/AuthContext.jsx";
@@ -25,16 +23,9 @@ import { useCustomers } from "../../customers/context/CustomersContext.jsx";
 import CustomerRegistrationModal from "../../customers/components/CustomerRegistrationModal.jsx";
 import DeviceRegistrationModal from "../../customers/components/DeviceRegistrationModal.jsx";
 
-import "../../customers/customers.css";
-import "../repairs.css";
-
-const serviceTypes = [
-  ["DIAGNOSTIC", "Diagnostic"],
-  ["HARDWARE_REPAIR", "Hardware Repair"],
-  ["SOFTWARE_REPAIR", "Software Repair"],
-  ["MAINTENANCE", "Maintenance / Cleaning"],
-  ["OTHER", "Other"],
-];
+import { serviceTypes } from "../repairOptions.js";
+import prepareRepair from "../prepareRepair.js";
+import SelectedDevice from "../components/SelectedDevice.jsx";
 
 function getDeviceLabel(device) {
   const name = `${device.brand} ${device.model}`;
@@ -88,13 +79,6 @@ function NewRepairPage() {
   const [technicianError, setTechnicianError, technicianErrorVersion] =
     useFeedbackState("");
   const [technicianReload, setTechnicianReload] = useState(0);
-  const [deviceHistory, setDeviceHistory] = useState({
-    key: "",
-    count: null,
-    error: false,
-  });
-  const [deviceHistoryReload, setDeviceHistoryReload] = useState(0);
-
   const [saving, setSaving] = useState(false);
   const [savedRepair, setSavedRepair] = useState(null);
   const [fieldErrors, setFieldErrors] = useState({});
@@ -158,87 +142,6 @@ function NewRepairPage() {
   const selectedDevice = selectedCustomer?.devices.find(
     (device) => String(device.id) === values.deviceId,
   );
-
-  const historyCustomerId = selectedCustomer?.id ?? null;
-  const historyDeviceId = selectedDevice?.id ?? null;
-
-  const deviceHistoryKey =
-    historyCustomerId !== null && historyDeviceId !== null
-      ? `${historyCustomerId}:${historyDeviceId}`
-      : "";
-
-  useEffect(() => {
-    if (!canCreate || !deviceHistoryKey) {
-      return;
-    }
-
-    const controller = new AbortController();
-    let active = true;
-
-    setDeviceHistory({
-      key: deviceHistoryKey,
-      count: null,
-      error: false,
-    });
-
-    async function loadDeviceHistory() {
-      try {
-        const result = await getDeviceRepairHistory(
-          historyCustomerId,
-          historyDeviceId,
-          { signal: controller.signal },
-        );
-
-        if (!Array.isArray(result)) {
-          throw new Error("The server returned invalid repair history.");
-        }
-
-        if (active) {
-          setDeviceHistory({
-            key: deviceHistoryKey,
-            count: result.length,
-            error: false,
-          });
-        }
-      } catch (error) {
-        if (active && !controller.signal.aborted) {
-          setDeviceHistory({
-            key: deviceHistoryKey,
-            count: null,
-            error: error.message || "Unable to load repair history.",
-          });
-        }
-      }
-    }
-
-    void loadDeviceHistory();
-
-    return () => {
-      active = false;
-      controller.abort();
-    };
-  }, [
-    canCreate,
-    historyCustomerId,
-    historyDeviceId,
-    deviceHistoryKey,
-    deviceHistoryReload,
-  ]);
-
-  let previousRepairsText = <LoadingStatus>Loading previous repairs</LoadingStatus>;
-
-  if (deviceHistory.key === deviceHistoryKey) {
-    if (deviceHistory.error) {
-      previousRepairsText = "Unable to load previous repairs";
-    } else if (deviceHistory.count !== null) {
-      previousRepairsText =
-        deviceHistory.count === 0
-          ? "No previous repairs"
-          : `${deviceHistory.count} previous ${
-              deviceHistory.count === 1 ? "repair" : "repairs"
-            }`;
-    }
-  }
 
   const modalOpen = customerModalOpen || deviceModalOpen;
 
@@ -308,73 +211,13 @@ function NewRepairPage() {
       return;
     }
 
-    const data = {
-      customerId: selectedCustomer?.id,
-      deviceId: selectedDevice?.id,
-      reportedProblem: values.reportedProblem.trim(),
-      problemCategory: values.problemCategory,
-      serviceType: values.serviceType,
-      accessoriesReceived: values.accessoriesReceived.trim() || null,
-      intakeNotes: values.intakeNotes.trim() || null,
-      assignedTechnicianId: values.assignedTechnicianId
-        ? Number(values.assignedTechnicianId)
-        : null,
-      estimatedCost: values.estimatedCost.trim() || null,
-    };
-
-    const errors = {};
-
-    if (!selectedCustomer) {
-      errors.customerId = "Choose a customer to continue.";
-    }
-
-    if (!selectedDevice) {
-      errors.deviceId = "Select a device belonging to this customer.";
-    }
-
-    if (!isValidProblemCategory(data.problemCategory)) {
-      errors.problemCategory = "Select a problem category.";
-    }
-
-    if (!data.reportedProblem) {
-      errors.reportedProblem = "Reported problem is required.";
-    } else if (data.reportedProblem.length > 5000) {
-      errors.reportedProblem =
-        "Reported problem must not exceed 5000 characters.";
-    }
-
-    if (!serviceTypes.some(([value]) => value === data.serviceType)) {
-      errors.serviceType = "Select a supported service type.";
-    }
-
-    if ((data.accessoriesReceived?.length ?? 0) > 2000) {
-      errors.accessoriesReceived =
-        "Accessories received must not exceed 2000 characters.";
-    }
-
-    if ((data.intakeNotes?.length ?? 0) > 5000) {
-      errors.intakeNotes = "Intake notes must not exceed 5000 characters.";
-    }
-
-    if (
-      data.estimatedCost !== null &&
-      !/^\d{1,10}(\.\d{1,2})?$/.test(data.estimatedCost)
-    ) {
-      errors.estimatedCost =
-        "Enter a nonnegative amount with up to 10 whole digits and 2 decimal places.";
-    }
-
-    if (
-      data.assignedTechnicianId !== null &&
-      (techniciansLoading ||
-        technicianError ||
-        !technicians.some(
-          (technician) => technician.id === data.assignedTechnicianId,
-        ))
-    ) {
-      errors.assignedTechnicianId =
-        "Reload technicians and select an available account, or choose Assign later.";
-    }
+    const { data, errors } = prepareRepair(values, {
+      selectedCustomer,
+      selectedDevice,
+      technicians,
+      techniciansLoading,
+      technicianError,
+    });
 
     setFieldErrors(errors);
     setErrorMessage("");
@@ -624,66 +467,11 @@ function NewRepairPage() {
             </div>
 
             {selectedDevice && (
-              <div className="selected-device-summary">
-                <h4>Selected Device</h4>
-                <div className="selected-device-grid">
-                  {[
-                    ["Device Type", selectedDevice.type],
-                    [
-                      "Device",
-                      `${selectedDevice.brand} ${selectedDevice.model}`,
-                    ],
-                    [
-                      "Serial Number",
-                      selectedDevice.serialNumber || "Not recorded",
-                    ],
-                    ["IMEI", selectedDevice.imei || "Not recorded"],
-                    ["Previous Repairs", previousRepairsText],
-                    ["Notes", selectedDevice.notes || "Not recorded"],
-                  ].map(([label, value]) => (
-                    <div key={label}>
-                      <span>{label}</span>
-                      <strong>{value}</strong>
-
-                      {label === "Previous Repairs" &&
-                        deviceHistory.key === deviceHistoryKey &&
-                        deviceHistory.error && (
-                          <>
-                            <FeedbackNotice
-                              title="Unable to load repair history"
-                              className="customer-field-error"
-                              resetKey={[
-                                deviceHistoryKey,
-                                deviceHistory.error,
-                              ]}
-                              actions={
-                                <button
-                                  className="secondary-repair-button"
-                                  type="button"
-                                  disabled={formDisabled}
-                                  onClick={() => {
-                                    setDeviceHistory({
-                                      key: deviceHistoryKey,
-                                      count: null,
-                                      error: false,
-                                    });
-                                    setDeviceHistoryReload(
-                                      (current) => current + 1,
-                                    );
-                                  }}
-                                >
-                                  Retry
-                                </button>
-                              }
-                            >
-                              {deviceHistory.error}
-                            </FeedbackNotice>
-                          </>
-                        )}
-                    </div>
-                  ))}
-                </div>
-              </div>
+              <SelectedDevice
+                customerId={selectedCustomer.id}
+                device={selectedDevice}
+                disabled={formDisabled}
+              />
             )}
           </section>
 

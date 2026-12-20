@@ -1,3 +1,4 @@
+import { serviceLabels } from "../repairOptions.js";
 import ExitPresence from "../../../components/ExitPresence.jsx";
 import { useEffect, useRef, useState } from "react";
 
@@ -16,14 +17,6 @@ import {
   getProblemCategoryLabel,
   isValidProblemCategory,
 } from "../problemCategories.js";
-
-const serviceLabels = {
-  DIAGNOSTIC: "Diagnostic",
-  HARDWARE_REPAIR: "Hardware Repair",
-  SOFTWARE_REPAIR: "Software Repair",
-  MAINTENANCE: "Maintenance / Cleaning",
-  OTHER: "Other",
-};
 
 const moneyFormatter = new Intl.NumberFormat("en-PH", {
   style: "currency",

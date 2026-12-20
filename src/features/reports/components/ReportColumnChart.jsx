@@ -2,7 +2,6 @@ import { useEffect } from "react";
 
 import { formatRepairProfit } from "../../../utils/repairProfit.js";
 import useReportChartWidth from "../utils/useReportChartWidth.js";
-import "./ReportColumnChart.css";
 
 const axisFormatter = new Intl.NumberFormat("en-PH", {
   style: "currency",

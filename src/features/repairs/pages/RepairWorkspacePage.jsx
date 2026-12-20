@@ -1,3 +1,4 @@
+import accountKey from "../../auth/accountKey.js";
 import ExitPresence from "../../../components/ExitPresence.jsx";
 import PendingAction from "../../../components/PendingAction.jsx";
 import { useEffect, useRef, useState } from "react";
@@ -44,8 +45,6 @@ import RepairPartsCosts from "../components/RepairPartsCosts.jsx";
 import RepairPayments from "../components/RepairPayments.jsx";
 import RepairStatusHistory from "../components/RepairStatusHistory.jsx";
 import RepairAiTroubleshooting from "../components/RepairAiTroubleshooting.jsx";
-import "../../customers/customers.css";
-import "../repairs.css";
 
 const workspaceTabs = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
@@ -70,13 +69,7 @@ function RepairWorkspacePage() {
   const { repairId } = useParams();
   const { user } = useAuth();
 
-  const sessionKey = [
-    repairId,
-    user?.id ?? "signed-out",
-    ...[...(user?.roles ?? [])].sort(),
-  ].join(":");
-
-  return <RepairWorkspace key={sessionKey} repairId={repairId} user={user} />;
+  return <RepairWorkspace key={`${accountKey(user)}:${repairId}`} repairId={repairId} user={user} />;
 }
 
 function RepairWorkspace({ repairId, user }) {

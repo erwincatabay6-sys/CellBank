@@ -11,9 +11,6 @@ import { useAuth } from "../../auth/context/AuthContext.jsx";
 import TechnicianDetailsSkeleton from "../components/TechnicianDetailsSkeleton.jsx";
 import TechnicianRepairPanel from "../components/TechnicianRepairPanel.jsx";
 
-import "../technicians.css";
-import "../technicianDetails.css";
-
 const activeStatuses = [
   ["RECEIVED", "Received"],
   ["AWAITING_APPROVAL", "Awaiting Approval"],

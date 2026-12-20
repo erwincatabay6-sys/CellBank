@@ -1,4 +1,7 @@
-import { useEffect, useState } from "react";
+import accountKey from "../../auth/accountKey.js";
+import buildRepairList from "../buildRepairList.js";
+import { repairStatuses } from "../repairOptions.js";
+import { useEffect, useMemo, useState } from "react";
 import { Plus, Search } from "../../../components/UiIcons.jsx";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
@@ -14,23 +17,9 @@ import { hasAccess, hasRole } from "../../../config/accessControl.js";
 import { useAuth } from "../../auth/context/AuthContext.jsx";
 import RepairTable from "../components/RepairTable.jsx";
 
-import "../../customers/customers.css";
-import "../repairs.css";
-
-const statuses = [
-  ["RECEIVED", "Received"],
-  ["AWAITING_APPROVAL", "Awaiting Approval"],
-  ["IN_PROGRESS", "In Progress"],
-  ["AWAITING_PARTS", "Awaiting Parts"],
-  ["READY_FOR_RELEASE", "Ready for Release"],
-  ["COMPLETED", "Completed"],
-  ["CANCELLED", "Cancelled"],
-];
-
 function RepairListPage() {
   const { user } = useAuth();
-  const accountKey = JSON.stringify([user?.id, [...(user?.roles ?? [])].sort()]);
-  return <RepairList key={accountKey} user={user} />;
+  return <RepairList key={accountKey(user)} user={user} />;
 }
 
 function RepairList({ user }) {
@@ -118,75 +107,12 @@ function RepairList({ user }) {
     };
   }, [reloadVersion]);
 
-  const customersById = new Map(
-    data.customers.map((customer) => [customer.id, customer]),
-  );
-
-  const devicesById = new Map(
-    data.customers.flatMap((customer) =>
-      customer.devices.map((device) => [device.id, device]),
-    ),
-  );
-
-  const technicianNames = new Map(
-    data.technicians.map((technician) => [
-      technician.id,
-      technician.name,
-    ]),
-  );
-
-    for (const repair of data.repairs) {
-    const technicianId = repair.assignedTechnicianId;
-
-    if (technicianId != null && !technicianNames.has(technicianId)) {
-      technicianNames.set(
-        technicianId,
-        repair.assignedTechnicianName?.trim() || `Staff #${technicianId}`,
-      );
-    }
-  }
-
-  const technicianOptions = Array.from(
-    technicianNames,
-    ([id, name]) => ({ id, name }),
-  ).sort((a, b) => a.name.localeCompare(b.name));
-
-  const repairs = data.repairs.map((repair) => {
-    const customer = customersById.get(repair.customerId);
-    const device = devicesById.get(repair.deviceId);
-
-    return {
-      ...repair,
-      reference: repair.repairReference,
-      customer: customer?.name ?? `Customer #${repair.customerId}`,
-      device: device
-        ? `${device.brand} ${device.model}`
-        : `Device #${repair.deviceId}`,
-      receiptDevice: device,
-      technicianId: repair.assignedTechnicianId,
-      technician:
-        repair.assignedTechnicianId == null
-          ? "Unassigned"
-          : technicianNames.get(repair.assignedTechnicianId),
-    };
-  });
-
+  const { repairs, technicianOptions } = useMemo(() => buildRepairList(data), [data]);
   const normalizedSearch = searchTerm.trim().toLowerCase();
 
   const filteredRepairs = repairs.filter((repair) => {
-    const searchableText = [
-      repair.reference,
-      repair.customer,
-      repair.device,
-      repair.technician,
-      repair.reportedProblem,
-      repair.status.replaceAll("_", " "),
-    ]
-      .join(" ")
-      .toLowerCase();
-
     const matchesSearch =
-      !normalizedSearch || searchableText.includes(normalizedSearch);
+      !normalizedSearch || repair.searchText.includes(normalizedSearch);
 
     const matchesStatus =
       !statusFilter || repair.status === statusFilter;
@@ -228,7 +154,7 @@ function RepairList({ user }) {
           aria-label="Filter by repair status"
         >
           <option value="">All Statuses</option>
-          {statuses.map(([value, label]) => (
+          {repairStatuses.map(({ value, label }) => (
             <option key={value} value={value}>
               {label}
             </option>

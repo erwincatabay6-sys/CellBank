@@ -1,3 +1,4 @@
+import accountKey from "../../auth/accountKey.js";
 import {
   createContext,
   useCallback,
@@ -43,8 +44,7 @@ function sortCustomers(customers) {
 export function CustomersProvider({ children }) {
   const { user } = useAuth();
 
-  const sessionKey = `${user.id}:${[...user.roles].sort().join(",")}`;
-  return <CustomerStore key={sessionKey}>{children}</CustomerStore>;
+  return <CustomerStore key={accountKey(user)}>{children}</CustomerStore>;
 }
 
 function CustomerStore({ children }) {
