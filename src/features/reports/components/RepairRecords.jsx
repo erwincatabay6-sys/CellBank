@@ -100,6 +100,5 @@ export default memo(function RepairRecords({
         </div>
       )}
     </section>
-
   );
 });

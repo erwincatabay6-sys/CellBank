@@ -1,41 +1,20 @@
 import { lazy, Suspense } from "react";
 import { Outlet } from "react-router-dom";
-
 import StaffLayout from "../layouts/StaffLayout.jsx";
-
 import PublicLayout from "../layouts/PublicLayout.jsx";
-
 import AccessGuard from "../components/AccessGuard.jsx";
-
-// =====================================================
-// PUBLIC / AUTH PAGES
-// =====================================================
-
 import LandingPage from "../features/tracking/pages/LandingPage.jsx";
-
 import TrackingPage from "../features/tracking/pages/TrackingPage.jsx";
-
 import LoginPage from "../features/auth/pages/LoginPage.jsx";
-
 import ForgotPasswordPage from "../features/auth/pages/ForgotPasswordPage.jsx";
-
 import ResetPasswordPage from "../features/auth/pages/ResetPasswordPage.jsx";
-
 import VerifyEmailPage from "../features/auth/pages/VerifyEmailPage.jsx";
-
 import AccessDeniedPage from "../features/auth/pages/AccessDeniedPage.jsx";
-
-// =====================================================
-// STAFF PAGES
-// =====================================================
-
 import { LoadingStatus } from "../components/PendingAction.jsx";
 import { CustomersProvider } from "../features/customers/context/CustomersContext.jsx";
-import "../styles/staff.css";
-
 import NotFoundPage from "../features/errors/pages/NotFoundPage.jsx";
-
 import { useAuth } from "../features/auth/context/AuthContext.jsx";
+import "../styles/staff.css";
 
 // A tab left open across deployments may still refer to an old hashed bundle.
 function staffPage(load) {

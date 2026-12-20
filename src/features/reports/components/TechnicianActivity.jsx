@@ -52,6 +52,5 @@ export default memo(function TechnicianActivity({ technicianActivity }) {
         </div>
       )}
     </section>
-
   );
 });
