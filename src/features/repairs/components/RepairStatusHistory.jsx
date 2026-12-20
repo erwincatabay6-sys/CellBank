@@ -44,7 +44,6 @@ function RepairStatusHistory({
   disabled = false,
   blocked = false,
   error = "",
-  message = "",
   suggestedStatus = "",
   onSuggestionHandled,
 }) {

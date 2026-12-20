@@ -32,7 +32,7 @@ function ProfileSettings({ user }) {
   const { updateProfile, uploadProfileImage } = useAuth();
 
   const [saving, setSaving] = useState(false);
-  const [message, setMessage] = useFeedbackState("", {
+  const [, setMessage] = useFeedbackState("", {
     toast: { variant: "success", title: "Profile updated" },
   });
   const [error, setError, errorVersion, errorInline, errorField] =

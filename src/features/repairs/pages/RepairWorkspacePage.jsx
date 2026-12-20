@@ -44,7 +44,6 @@ import RepairPartsCosts from "../components/RepairPartsCosts.jsx";
 import RepairPayments from "../components/RepairPayments.jsx";
 import RepairStatusHistory from "../components/RepairStatusHistory.jsx";
 import RepairAiTroubleshooting from "../components/RepairAiTroubleshooting.jsx";
-import LoadingSpinner from "../../../components/LoadingSpinner.jsx";
 import "../../customers/customers.css";
 import "../repairs.css";
 
@@ -131,7 +130,7 @@ function RepairWorkspace({ repairId, user }) {
   const [statusError, setStatusError, statusErrorVersion, statusErrorInline] =
     useFeedbackState("");
   const [statusBlocked, setStatusBlocked] = useState(false);
-  const [statusMessage, setStatusMessage, statusMessageVersion] =
+  const [, setStatusMessage, statusMessageVersion] =
     useFeedbackState("", {
       toast: { variant: "success", title: "Repair status updated" },
     });
@@ -147,7 +146,7 @@ function RepairWorkspace({ repairId, user }) {
     findingErrorInline,
   ] = useFeedbackState("");
   const [findingBlocked, setFindingBlocked] = useState(false);
-  const [findingMessage, setFindingMessage, findingMessageVersion] =
+  const [, setFindingMessage, findingMessageVersion] =
     useFeedbackState("", {
       toast: { variant: "success", title: "Finding saved" },
     });
@@ -159,7 +158,7 @@ function RepairWorkspace({ repairId, user }) {
   const [costsError, setCostsError, costsErrorVersion, costsErrorInline] =
     useFeedbackState("");
   const [costsBlocked, setCostsBlocked] = useState(false);
-  const [costsMessage, setCostsMessage, costsMessageVersion] = useFeedbackState(
+  const [, setCostsMessage, costsMessageVersion] = useFeedbackState(
     "",
     { toast: { variant: "success", title: "Costs updated" } },
   );
@@ -175,7 +174,7 @@ function RepairWorkspace({ repairId, user }) {
     paymentErrorInline,
   ] = useFeedbackState("");
   const [paymentBlocked, setPaymentBlocked] = useState(false);
-  const [paymentMessage, setPaymentMessage, paymentMessageVersion] =
+  const [, setPaymentMessage, paymentMessageVersion] =
     useFeedbackState("", {
       toast: { variant: "success", title: "Payment recorded" },
     });
@@ -1470,7 +1469,6 @@ function RepairWorkspace({ repairId, user }) {
                   disabled={controlsDisabled}
                   blocked={findingBlocked}
                   error={findingErrorInline ? findingError : ""}
-                  message={findingMessage}
                   aiDraft={aiFindingDraft}
                   onDraftUsed={() => setAiFindingDraft("")}
                 />
@@ -1490,7 +1488,6 @@ function RepairWorkspace({ repairId, user }) {
                 disabled={controlsDisabled}
                 blocked={statusBlocked}
                 error={statusErrorInline ? statusError : ""}
-                message={statusMessage}
                 suggestedStatus={aiStatusDraft}
                 onSuggestionHandled={() => setAiStatusDraft("")}
               />
@@ -1512,7 +1509,6 @@ function RepairWorkspace({ repairId, user }) {
                 disabled={controlsDisabled}
                 blocked={costsBlocked}
                 error={costsErrorInline ? costsError : ""}
-                message={costsMessage}
                 suggestedPart={aiPartDraft}
                 onSuggestionHandled={() => setAiPartDraft("")}
               />
@@ -1531,7 +1527,6 @@ function RepairWorkspace({ repairId, user }) {
                 disabled={controlsDisabled}
                 blocked={paymentBlocked}
                 error={paymentErrorInline ? paymentError : ""}
-                message={paymentMessage}
               />
             </div>
 

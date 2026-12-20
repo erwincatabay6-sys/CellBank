@@ -63,7 +63,6 @@ function RepairPartsCosts({
   disabled = false,
   blocked = false,
   error = "",
-  message = "",
   suggestedPart = "",
   onSuggestionHandled,
 }) {

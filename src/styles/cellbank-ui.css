@@ -83,7 +83,7 @@
   accent-color: var(--button-primary);
 }
 
-:root:has(.cellbank-ui) :is(.form-group, .repair-form-group, .report-date-field, .repair-filters, .report-filters)
+:root:has(.cellbank-ui) :is(.form-group, .repair-form-group, .report-date-field, .report-filters)
   :is(input:not([type="checkbox"], [type="radio"], [type="file"]), select, textarea):not(.report-date-field input, input[type="search"]) {
   background-color: var(--surface-muted);
   box-shadow: var(--ui-inset);
@@ -99,7 +99,7 @@
   outline: none;
 }
 
-:root:has(.cellbank-ui) :is(.primary-action, .create-repair-button, .new-repair-button, .customer-new-button, .secondary-repair-button, .cancel-repair-button, .secondary-action) {
+:root:has(.cellbank-ui) :is(.primary-action, .create-repair-button, .new-repair-button, .customer-new-button, .secondary-repair-button, .cancel-repair-button) {
   border-radius: 12px;
   box-shadow: var(--ui-raised);
   transition: box-shadow 150ms ease, background-color 150ms ease, transform 150ms ease;
@@ -115,15 +115,15 @@
   background-color: var(--button-primary-hover);
 }
 
-:root:has(.cellbank-ui) :is(.secondary-action, .secondary-repair-button, .cancel-repair-button, .report-reset-button, .ai-finding-button, .ai-status-button, .ai-attachment-button, .ai-part-button) {
+:root:has(.cellbank-ui) :is(.secondary-repair-button, .cancel-repair-button, .report-reset-button, .ai-finding-button, .ai-status-button, .ai-attachment-button, .ai-part-button) {
   border-color: transparent;
 }
 
-:where(:root:has(.cellbank-ui)) :is(.secondary-action, .secondary-repair-button, .cancel-repair-button, .report-reset-button, .ai-finding-button, .ai-status-button, .ai-attachment-button, .ai-part-button):where(:not(:hover)) {
+:where(:root:has(.cellbank-ui)) :is(.secondary-repair-button, .cancel-repair-button, .report-reset-button, .ai-finding-button, .ai-status-button, .ai-attachment-button, .ai-part-button):where(:not(:hover)) {
   background-color: var(--surface-muted);
 }
 
-:root:has(.cellbank-ui) :is(.primary-action, .create-repair-button, .new-repair-button, .customer-new-button, .secondary-repair-button, .cancel-repair-button, .secondary-action):active:not(:disabled) {
+:root:has(.cellbank-ui) :is(.primary-action, .create-repair-button, .new-repair-button, .customer-new-button, .secondary-repair-button, .cancel-repair-button):active:not(:disabled) {
   box-shadow: var(--ui-inset);
   transform: translateY(1px);
 }
@@ -506,7 +506,7 @@
   .cellbank-ui .sidebar .sidebar-label,
   .cellbank-ui .sidebar .profile-details { transition: none; }
 
-  :root:has(.cellbank-ui) :is(.primary-action, .create-repair-button, .new-repair-button, .customer-new-button, .secondary-repair-button, .cancel-repair-button, .secondary-action) { transition: none; }
+  :root:has(.cellbank-ui) :is(.primary-action, .create-repair-button, .new-repair-button, .customer-new-button, .secondary-repair-button, .cancel-repair-button) { transition: none; }
 }
 
 @media print {

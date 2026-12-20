@@ -56,7 +56,7 @@
   object-fit: cover;
 }
 
-.profile-picture-preview :is(svg, .ui-icon) {
+.profile-picture-preview .ui-icon {
   color: var(--text-secondary);
 }
 
@@ -164,7 +164,7 @@
     height: 72px;
   }
 
-  .profile-picture-preview :is(svg, .ui-icon) {
+  .profile-picture-preview .ui-icon {
     width: 60px;
     height: 60px;
   }
@@ -216,7 +216,7 @@
   margin-bottom: var(--section-gap);
 }
 
-.account-security-heading :is(svg, .ui-icon) {
+.account-security-heading .ui-icon {
   flex-shrink: 0;
 
   color: var(--text-secondary);
