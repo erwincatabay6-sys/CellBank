@@ -71,7 +71,6 @@ function RepairPayments({
   disabled = false,
   blocked = false,
   error = "",
-  message = "",
 }) {
   const [formOpen, setFormOpen] = useState(false);
   const [amount, setAmount] = useState("");

@@ -200,7 +200,7 @@ function NewRepairPage() {
             error: false,
           });
         }
-      } catch {
+      } catch (error) {
         if (active && !controller.signal.aborted) {
           setDeviceHistory({
             key: deviceHistoryKey,

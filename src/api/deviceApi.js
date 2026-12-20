@@ -6,14 +6,6 @@ function devicePath(customerId, deviceId) {
   return deviceId == null ? base : `${base}/${encodeURIComponent(deviceId)}`;
 }
 
-export function getDevices(customerId, { signal } = {}) {
-  return apiRequest(devicePath(customerId), { signal });
-}
-
-export function getDevice(customerId, deviceId, { signal } = {}) {
-  return apiRequest(devicePath(customerId, deviceId), { signal });
-}
-
 export function createDevice(customerId, data) {
   return apiRequest(devicePath(customerId), {
     method: "POST",

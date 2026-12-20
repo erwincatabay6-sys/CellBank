@@ -194,23 +194,3 @@
 
   font-size: 0.8rem;
 }
-
-/* =====================================================
-   AUTH SUCCESS MESSAGE
-===================================================== */
-
-.public-form-success {
-  padding: 12px 14px;
-
-  border: 1px solid var(--verification-success-text);
-
-  border-radius: var(--border-radius);
-
-  background: var(--verification-success-bg);
-
-  color: var(--verification-success-text);
-
-  font-size: 0.88rem;
-
-  line-height: 1.5;
-}

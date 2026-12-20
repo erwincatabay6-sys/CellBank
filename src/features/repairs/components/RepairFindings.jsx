@@ -26,7 +26,6 @@ function RepairFindings({
   disabled = false,
   blocked = false,
   error = "",
-  message = "",
   aiDraft = "",
   onDraftUsed,
 }) {

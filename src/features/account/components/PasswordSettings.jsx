@@ -37,18 +37,6 @@ function PasswordSettings() {
     useFeedbackState("");
 
   // -----------------------------
-  // FORM RESET
-  // -----------------------------
-
-  function resetForm() {
-    setCurrentPassword("");
-
-    setNewPassword("");
-
-    setConfirmPassword("");
-  }
-
-  // -----------------------------
   // PASSWORD SUBMISSION
   // -----------------------------
 

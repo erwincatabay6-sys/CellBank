@@ -361,7 +361,7 @@
   gap: 8px;
 }
 
-.customer-new-button :is(svg, .ui-icon) {
+.customer-new-button .ui-icon {
   display: block;
   flex-shrink: 0;
 }

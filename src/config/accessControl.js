@@ -1,4 +1,4 @@
-export const ROLE_ACCESS = {
+const ROLE_ACCESS = {
   // =====================================================
   // ADMIN
   // Full system access
@@ -103,13 +103,13 @@ export const ROLE_ACCESS = {
 // VALID ROLE NAMES
 // =====================================================
 
-export const VALID_ROLES = ["ADMIN", "TECHNICIAN", "FRONT_DESK"];
+const VALID_ROLES = ["ADMIN", "TECHNICIAN", "FRONT_DESK"];
 
 // =====================================================
 // REPAIR STATUS PERMISSIONS
 // =====================================================
 
-export const REPAIR_STATUS_ACCESS = {
+const REPAIR_STATUS_ACCESS = {
   ADMIN: [
     "RECEIVED",
     "AWAITING_APPROVAL",
@@ -135,7 +135,7 @@ export const REPAIR_STATUS_ACCESS = {
 // =====================================================
 // Frontend mirror of the transitions enforced by Spring Boot.
 
-export const REPAIR_STATUS_TRANSITIONS = {
+const REPAIR_STATUS_TRANSITIONS = {
   RECEIVED: ["AWAITING_APPROVAL", "IN_PROGRESS", "CANCELLED"],
 
   AWAITING_APPROVAL: ["IN_PROGRESS", "CANCELLED"],

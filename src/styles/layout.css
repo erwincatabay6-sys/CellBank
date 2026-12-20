@@ -18,31 +18,6 @@
   gap: 10px;
 }
 
-.header-brand-icon {
-  flex-shrink: 0;
-  color: var(--primary);
-}
-
-.header-brand-text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.header-brand .header-brand-name {
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.2;
-  color: var(--primary);
-}
-
-.header-brand-subtitle {
-  font-size: 0.6875rem;
-  line-height: 1.3;
-  color: var(--text-secondary);
-}
-
 .app-header > .header-actions {
   display: flex;
   flex-direction: row;
@@ -144,8 +119,7 @@
 }
 
 .sidebar-toggle,
-.nav-item,
-.account-settings {
+.nav-item {
   border: none;
   background: none;
 
@@ -199,8 +173,8 @@
   color: var(--primary-dark);
 }
 
-.nav-item :is(svg, .ui-icon),
-.logout-button :is(svg, .ui-icon) {
+.nav-item .ui-icon,
+.logout-button .ui-icon {
   flex-shrink: 0;
 }
 
@@ -228,11 +202,6 @@
   padding: 14px 8px;
 }
 
-.account-settings.active {
-  background-color: var(--primary-soft);
-  color: var(--primary-dark);
-}
-
 .profile-details {
   min-width: 0;
 
@@ -253,21 +222,6 @@
 
   font-size: 0.8rem;
   color: var(--text-secondary);
-}
-
-.account-settings {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 6px;
-
-  border-radius: 6px;
-}
-
-.account-settings:hover {
-  background-color: var(--primary-soft);
-  color: var(--primary-dark);
 }
 
 .main-content {
@@ -352,8 +306,7 @@
   padding: 32px 24px;
 }
 
-.primary-action,
-.secondary-action {
+.primary-action {
   min-height: 48px;
 
   display: flex;
@@ -383,20 +336,7 @@
   border-color: var(--button-primary-hover);
 }
 
-.secondary-action {
-  border: 1px solid var(--border);
-  background-color: var(--surface);
-  color: var(--text-primary);
-}
-
-.secondary-action:hover {
-  border-color: var(--primary);
-  background-color: var(--primary-soft);
-  color: var(--primary-dark);
-}
-
-.primary-action:active,
-.secondary-action:active {
+.primary-action:active {
   transform: scale(0.98);
 }
 
@@ -681,7 +621,6 @@
 
 /* Smooth sidebar and Settings highlights */
 .nav-item,
-.account-settings,
 .sidebar-toggle {
   transition:
     background-color 160ms ease,
@@ -691,7 +630,6 @@
 /* Respect the user's reduced-motion preference */
 @media (prefers-reduced-motion: reduce) {
   .nav-item,
-  .account-settings,
   .sidebar-toggle,
   .sidebar {
     transition: none;
@@ -836,7 +774,7 @@
   min-width: 0;
 }
 
-.status-badge :is(svg, .ui-icon) {
+.status-badge .ui-icon {
   flex-shrink: 0;
 }
 
@@ -929,12 +867,12 @@
   outline-offset: 2px;
 }
 
-:is(.customer-search, .technician-search, .report-search, .administration-search) :is(svg, .ui-icon) {
+:is(.customer-search, .technician-search, .report-search, .administration-search) .ui-icon {
   flex-shrink: 0;
   color: var(--text-secondary);
 }
 
-:is(.customer-repair-item, .device-repair-item, .technician-repair-item) {
+:is(.customer-repair-item, .device-repair-item) {
   color: var(--text-primary);
 }
 
@@ -955,14 +893,12 @@
 
   .icon-button,
   .logout-button,
-  .sidebar-toggle,
-  .account-settings {
+  .sidebar-toggle {
     min-height: 44px;
   }
 
   .icon-button,
-  .sidebar-toggle,
-  .account-settings {
+  .sidebar-toggle {
     min-width: 44px;
   }
 
@@ -1013,10 +949,6 @@
   --sidebar-width: 72px;
 }
 
-.brand-name {
-  color: var(--text-primary);
-}
-
 .app-header > .header-brand {
   width: var(--sidebar-width);
   min-height: 56px;
@@ -1039,17 +971,6 @@
   align-items: center;
   margin: 0 calc(-1 * var(--panel-padding)) 16px;
   padding: 0 var(--panel-padding) 14px;
-}
-
-@media (min-width: 651px) {
-  .sidebar-is-collapsed .app-header .header-brand-text {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
 }
 
 /* Keep the desktop controls in their existing positions. */
@@ -1098,10 +1019,6 @@
   padding: 8px 10px 8px 16px;
 
   background: var(--surface);
-}
-
-.staff-drawer-heading .header-brand-name {
-  display: block;
 }
 
 .staff-drawer-heading > button {
@@ -1225,14 +1142,6 @@
     border-right: 0;
   }
 
-  .staff-layout .app-header .header-brand-text {
-    position: static;
-    width: auto;
-    height: auto;
-    clip-path: none;
-  }
-
-  .staff-layout .app-header .header-brand-subtitle,
   .staff-layout .header-actions > :is(.theme-toggle, .logout-button),
   .staff-body > .sidebar {
     display: none;

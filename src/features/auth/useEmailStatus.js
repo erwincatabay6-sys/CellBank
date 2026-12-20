@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-export function deadlineFromServer(timestamp, serverTime) {
+function deadlineFromServer(timestamp, serverTime) {
   const delta = Date.parse(timestamp) - Date.parse(serverTime);
   return Number.isFinite(delta) ? Date.now() + delta : 0;
 }

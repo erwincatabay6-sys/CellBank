@@ -36,6 +36,7 @@ import NewRepairPage from "../features/repairs/pages/NewRepairPage.jsx";
 
 import RepairWorkspacePage from "../features/repairs/pages/RepairWorkspacePage.jsx";
 
+import { CustomersProvider } from "../features/customers/context/CustomersContext.jsx";
 import CustomerListPage from "../features/customers/pages/CustomerListPage.jsx";
 
 import CustomerDetailsPage from "../features/customers/pages/CustomerDetailsPage.jsx";
@@ -60,13 +61,13 @@ function App() {
   return <div className="cellbank-ui"><Outlet /></div>;
 }
 
-function StaffPage({ permission, children }) {
+function StaffPage({ permission, withCustomers, children }) {
   const { user } = useAuth();
   const currentRoles = user?.roles ?? [];
   return (
-    <AccessGuard currentRoles={currentRoles} permission={permission}>
+    <AccessGuard permission={permission}>
       <StaffLayout currentRoles={currentRoles} currentUserName={user?.name ?? ""}>
-        {children}
+        {withCustomers ? <CustomersProvider>{children}</CustomersProvider> : children}
       </StaffLayout>
     </AccessGuard>
   );
@@ -87,11 +88,11 @@ export const appRoutes = [
   { path: "access-denied", element: <PublicLayout><AccessDenied /></PublicLayout> },
   { path: "dashboard", element: <StaffPage permission="dashboard"><DashboardPage /></StaffPage> },
   { path: "repairs", element: <StaffPage permission="repairs"><RepairListPage /></StaffPage> },
-  { path: "repairs/new", element: <StaffPage permission="createRepair"><NewRepairPage /></StaffPage> },
+  { path: "repairs/new", element: <StaffPage permission="createRepair" withCustomers><NewRepairPage /></StaffPage> },
   { path: "repairs/:repairId", element: <StaffPage permission="repairs"><RepairWorkspacePage /></StaffPage> },
-  { path: "customers", element: <StaffPage permission="customers"><CustomerListPage /></StaffPage> },
-  { path: "customers/:customerId", element: <StaffPage permission="customers"><CustomerDetailsPage /></StaffPage> },
-  { path: "customers/:customerId/devices/:deviceId", element: <StaffPage permission="customers"><DeviceDetailsPage /></StaffPage> },
+  { path: "customers", element: <StaffPage permission="customers" withCustomers><CustomerListPage /></StaffPage> },
+  { path: "customers/:customerId", element: <StaffPage permission="customers" withCustomers><CustomerDetailsPage /></StaffPage> },
+  { path: "customers/:customerId/devices/:deviceId", element: <StaffPage permission="customers" withCustomers><DeviceDetailsPage /></StaffPage> },
   { path: "technicians", element: <StaffPage permission="technicians"><TechnicianPage /></StaffPage> },
   { path: "technicians/:technicianId", element: <StaffPage permission="technicians"><TechnicianDetailsPage /></StaffPage> },
   { path: "reports", element: <StaffPage permission="reports"><ReportsPage /></StaffPage> },

@@ -4,7 +4,6 @@
   --primary-dark: #b53c44;
   --primary-soft: #fdecec;
 
-  --surface-dark: #1f2937;
   --background: #f7f9fc;
   --surface: #ffffff;
 
@@ -41,28 +40,16 @@
   --feedback-danger-bg: #fdeaea;
   --feedback-danger-text: #b42318;
   --feedback-danger-border: #f1b8b5;
-  --feedback-success-border: #b8dfc6;
   --verification-success-bg: #e8f5e9;
   --verification-success-text: #2e7d32;
   --verification-pending-bg: #fff3e0;
   --verification-pending-text: #8c5700;
-  --registration-success-border: #bbf7d0;
-  --ai-warning-border: #fde68a;
-  --success-border: #16a34a;
-  --success-bg: #f0fdf4;
-  --warning-panel-bg: #fff8e6;
-  --warning-panel-border: #f2d38b;
-  --warning-border: #f59e0b;
-  --warning-bg: #fffbeb;
-  --warning-text: #78350f;
   --chart-axis: #cbd5e1;
-  --chart-track: #e9edf2;
   --auth-error-bg: rgba(220, 38, 38, 0.06);
   --modal-backdrop: rgba(15, 23, 42, 0.45);
 
   /* Compatibility aliases used by feature styles. */
   --primary-color: var(--primary);
-  --border-color: var(--border);
   --background-color: var(--background);
   --border-radius: 8px;
   --panel-padding: 18px;
@@ -77,7 +64,6 @@
   --primary-dark: #ffadad;
   --primary-soft: #412a32;
 
-  --surface-dark: #0c121b;
   --background: #151f27;
   --surface: #202c36;
   --border: #364653;
@@ -112,22 +98,11 @@
   --feedback-danger-bg: #45252b;
   --feedback-danger-text: #ffb1aa;
   --feedback-danger-border: #a35b65;
-  --feedback-success-border: #568767;
   --verification-success-bg: #193d2b;
   --verification-success-text: #a2e2af;
   --verification-pending-bg: #44351f;
   --verification-pending-text: #f8d18b;
-  --registration-success-border: #568767;
-  --ai-warning-border: #907437;
-  --success-border: #64bf83;
-  --success-bg: #183b29;
-  --warning-panel-bg: #3c321f;
-  --warning-panel-border: #907437;
-  --warning-border: #c69b47;
-  --warning-bg: #3c321f;
-  --warning-text: #f4d49a;
   --chart-axis: #73849b;
-  --chart-track: #3b4b61;
   --auth-error-bg: #45252b;
   --modal-backdrop: rgba(3, 7, 18, 0.72);
 }
@@ -209,9 +184,7 @@ button {
 
 /* Content-width, left-aligned feedback messages */
 .customer-form-error,
-.repair-success-message,
 .public-form-error,
-.public-form-success,
 .public-form-message,
 .account-form-message,
 .administration-error {

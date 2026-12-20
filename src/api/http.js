@@ -11,11 +11,15 @@ export class ApiError extends Error {
 
     const numericHeader = retryAfterHeader?.trim() ? Number(retryAfterHeader) : NaN;
     const dateHeader = retryAfterHeader ? Date.parse(retryAfterHeader) : NaN;
+    const bodySeconds = data?.retryAfterSeconds;
+    const numericBody = typeof bodySeconds === "string" && bodySeconds.trim()
+      ? Number(bodySeconds)
+      : bodySeconds;
     const retryAfter = Number.isFinite(numericHeader)
       ? numericHeader
       : Number.isFinite(dateHeader)
         ? Math.max(0, (dateHeader - Date.now()) / 1000)
-        : Number(data?.retryAfterSeconds);
+        : numericBody;
     this.retryAfterSeconds = Number.isFinite(retryAfter) && retryAfter >= 0
       ? Math.ceil(retryAfter) : null;
   }
@@ -71,13 +75,13 @@ export async function apiRequest(path, options = {}) {
   }, timeoutMs);
 
   async function sendRequest(requestPath, fetchOptions) {
+    const usesSession = fetchOptions.credentials !== "omit";
     const response = await fetch(requestPath, {
       ...fetchOptions,
-      credentials: "same-origin",
       signal: controller.signal,
     });
 
-    if (response.status === 401 && requestPath !== "/api/auth/login") {
+    if (usesSession && response.status === 401 && requestPath !== "/api/auth/login") {
       window.dispatchEvent(new Event("cellbank:session-expired"));
     }
 
@@ -115,7 +119,7 @@ export async function apiRequest(path, options = {}) {
     }
 
     if (!response.ok) {
-      if (response.status === 403 && data?.code === "EMAIL_VERIFICATION_REQUIRED") {
+      if (usesSession && response.status === 403 && data?.code === "EMAIL_VERIFICATION_REQUIRED") {
         window.dispatchEvent(new Event("cellbank:email-verification-required"));
       }
 

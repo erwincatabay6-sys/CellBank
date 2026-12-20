@@ -32,7 +32,7 @@ function ProfileSettings({ user }) {
   const { updateProfile, uploadProfileImage } = useAuth();
 
   const [saving, setSaving] = useState(false);
-  const [message, setMessage] = useFeedbackState("", {
+  const [, setMessage] = useFeedbackState("", {
     toast: { variant: "success", title: "Profile updated" },
   });
   const [error, setError, errorVersion, errorInline, errorField] =
@@ -69,7 +69,8 @@ function ProfileSettings({ user }) {
     setUploadingImage(true);
 
     try {
-      await uploadProfileImage(file);
+      const updatedUser = await uploadProfileImage(file);
+      if (!updatedUser) return;
       setImageMessage("Profile picture updated successfully.");
     } catch (error) {
       setImageError(error.message || "Unable to upload your profile picture.", {
@@ -112,6 +113,7 @@ function ProfileSettings({ user }) {
 
     try {
       const updatedUser = await updateProfile(name);
+      if (!updatedUser) return;
 
       setFullName(updatedUser.name);
       setMessage("Full name updated successfully.");

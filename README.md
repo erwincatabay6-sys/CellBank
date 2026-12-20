@@ -11,7 +11,7 @@ Front desk staff can log a device and print an intake receipt. Technicians can r
 | Interface | React 19, JavaScript, CSS |
 | Navigation | React Router |
 | Development and production builds | Vite |
-| Icons and receipt QR codes | Lucide React, qrcode-generator |
+| Icons and receipt QR codes | Lucide PNG masks, qrcode-generator |
 
 ## Screenshots
 
