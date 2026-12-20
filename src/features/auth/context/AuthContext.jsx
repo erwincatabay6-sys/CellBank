@@ -28,14 +28,15 @@ export function AuthProvider({ children }) {
   const profileRequest = useRef(0);
 
   const refreshSession = useCallback(async () => {
-    profileRequest.current++;
+    const request = ++profileRequest.current;
     setLoading(true);
     setAuthError("");
 
     try {
       const currentUser = await getCurrentUser();
-      setUser(currentUser);
+      if (request === profileRequest.current) setUser(currentUser);
     } catch (error) {
+      if (request !== profileRequest.current) return;
       setUser(null);
 
       if (error.status !== 401) {
@@ -110,21 +111,19 @@ export function AuthProvider({ children }) {
     setSessionMessage("");
   }
 
-  async function updateProfile(name) {
-    const updatedUser = await updateProfileRequest(name);
+  async function saveProfile(pendingUpdate) {
+    // A response from an earlier session must never restore a signed-out user.
+    const request = profileRequest.current;
+    const updatedUser = await pendingUpdate;
+    if (request !== profileRequest.current) return null;
 
-    setUser(updatedUser);
-
-    return updatedUser;
-  }
-  async function uploadProfileImage(file) {
-    const updatedUser = await uploadProfileImageRequest(file);
     setUser(updatedUser);
     return updatedUser;
   }
 
   async function changePassword(currentPassword, newPassword) {
     await changePasswordRequest(currentPassword, newPassword);
+    profileRequest.current++;
 
     setSessionMessage(
       "Your password was changed successfully. Please sign in again.",
@@ -140,12 +139,11 @@ export function AuthProvider({ children }) {
         loading,
         authError,
         sessionMessage,
-        isAuthenticated: user !== null,
         login,
         logout,
         refreshSession,
-        updateProfile,
-        uploadProfileImage,
+        updateProfile: (name) => saveProfile(updateProfileRequest(name)),
+        uploadProfileImage: (file) => saveProfile(uploadProfileImageRequest(file)),
         changePassword,
         refreshUser,
       }}
