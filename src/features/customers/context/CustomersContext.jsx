@@ -43,20 +43,13 @@ function sortCustomers(customers) {
 export function CustomersProvider({ children }) {
   const { user } = useAuth();
 
-  const sessionKey = user
-    ? `${user.id}:${[...user.roles].sort().join(",")}`
-    : "signed-out";
-
-  return (
-    <CustomerStore key={sessionKey} enabled={Boolean(user)}>
-      {children}
-    </CustomerStore>
-  );
+  const sessionKey = `${user.id}:${[...user.roles].sort().join(",")}`;
+  return <CustomerStore key={sessionKey}>{children}</CustomerStore>;
 }
 
-function CustomerStore({ children, enabled }) {
+function CustomerStore({ children }) {
   const [customers, setCustomers] = useState([]);
-  const [loading, setLoading] = useState(enabled);
+  const [loading, setLoading] = useState(true);
   const [loaded, setLoaded] = useState(false);
   const [restricted, setRestricted] = useState(false);
   const [loadError, setLoadError] = useState("");
@@ -66,7 +59,7 @@ function CustomerStore({ children, enabled }) {
   const requestVersion = useRef(0);
 
   const reloadCustomers = useCallback(async () => {
-    if (!enabled || !mounted.current) {
+    if (!mounted.current) {
       return;
     }
 
@@ -118,7 +111,7 @@ function CustomerStore({ children, enabled }) {
         setLoading(false);
       }
     }
-  }, [enabled]);
+  }, []);
 
   useEffect(() => {
     mounted.current = true;

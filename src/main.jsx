@@ -4,7 +4,6 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
 import FeedbackProvider from "./features/feedback/FeedbackProvider.jsx";
 import App, { appRoutes } from "./app/App.jsx";
-import { CustomersProvider } from "./features/customers/context/CustomersContext.jsx";
 import { AuthProvider } from "./features/auth/context/AuthContext.jsx";
 import { ThemeProvider } from "./features/theme/ThemeContext.jsx";
 
@@ -20,9 +19,7 @@ const router = createBrowserRouter([{
     children: appRoutes,
     element: (
         <AuthProvider>
-            <CustomersProvider>
-                <App />
-            </CustomersProvider>
+            <App />
         </AuthProvider>
     ),
 }]);
