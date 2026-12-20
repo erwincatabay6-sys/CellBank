@@ -159,7 +159,9 @@
 @media (prefers-reduced-motion: no-preference) {
   @supports (offset-path: polygon(0 0, 100% 0, 100% 100%, 0 100%)) {
     .perimeter-highlight::before,
-    .perimeter-highlight::after {
+    .perimeter-highlight::after,
+    .perimeter-trail::before,
+    .perimeter-trail::after {
       --edge-radius: var(--perimeter-radius, 12px);
       --edge-arc: calc(var(--edge-radius) - 1px);
       --edge-diagonal: calc(1px + var(--edge-arc) * 0.293);
@@ -189,8 +191,38 @@
     }
 
     .perimeter-highlight-loop::before,
-    .perimeter-highlight-loop::after {
+    .perimeter-highlight-loop::after,
+    .perimeter-trail::before,
+    .perimeter-trail::after {
       animation: perimeter-highlight-orbit 5.2s linear infinite;
+    }
+
+    @supports (mask-composite: exclude) {
+      /* Clip the glow to the rim. Each half-disc turns with its dot at the corners. */
+      .perimeter-trail {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        padding: 3px;
+        mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);
+        mask-composite: exclude;
+      }
+
+      .perimeter-trail::before,
+      .perimeter-trail::after {
+        content: "";
+        position: absolute;
+        width: 68px;
+        height: 68px;
+        offset-rotate: auto;
+        clip-path: inset(0 50% 0 0);
+        background: radial-gradient(closest-side, #9be7ff, #52c3ffa8 42%, transparent);
+      }
+
+      .perimeter-trail::after {
+        --perimeter-phase: 50%;
+      }
     }
   }
 }
