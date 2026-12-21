@@ -23,18 +23,18 @@ The screenshots below use sample customer and repair records.
 
 Staff can switch between a customer's registered devices and repair history. Selecting a repair opens its workspace.
 
-![Customer details in dark mode with five repairs across three devices, including one in progress and one ready for release](docs/screenshots/customer-repair-history.png)
+![Customer details in dark mode with five repairs across three devices, including one in progress and one ready for release](docs/screenshots/customer-history-dark.png)
 
 ### Repair reports
 
 Administrators can select a date range to see how many repairs came in each month and how many are still open.
 
-![Reports in light mode showing January through June repair volume, payments received, and a breakdown by status](docs/screenshots/repair-reports.png)
+![Reports in light mode showing January through June repair volume, payments received, and a breakdown by status](docs/screenshots/reports-overview-light.png)
 
 ### Financial records
 
 The financial summary shows payments received and outstanding balances. Selecting a day on the Repair Profit chart shows the repairs completed that day, with the technician, agreed price, parts cost, and profit for each job.
 
-![Financial records in dark mode with monthly payments, daily profit, and two completed repairs totaling ₱3,600 in profit](docs/screenshots/payment-status.png)
+![Financial records in dark mode with monthly payments, daily profit, and two completed repairs totaling ₱3,600 in profit](docs/screenshots/financial-records-dark.png)
 
 [Backend repository](https://github.com/erwincatabay6-sys/backend-cb)
